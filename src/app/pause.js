@@ -12,12 +12,14 @@ export function pause() {
   releaseAll();
   stopMusic();
   saveProfile();
+  document.body.classList.add('is-paused'); // el tablero se aleja e inclina detrás del menú
   showOverlay('ov-pause');
 }
 
 export function resume() {
   if (app.screen !== 'pause' || app.device.phone && app.device.landscape) return;
   hideOverlays();
+  document.body.classList.remove('is-paused');
   countdown(() => { app.screen = 'play'; startMusic(); });
 }
 

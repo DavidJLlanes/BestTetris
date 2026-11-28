@@ -16,7 +16,7 @@
   font-weight: 900; background: linear-gradient(90deg, #ff5c7a, #ff9d4f, #ffd34f, #5cff9d, #46e6ff, #5c8bff, #c07bff);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-play { position: relative; width: 100%; display: flex; justify-content: center; }
+.hero-play { position: relative; width: 100%; max-width: 440px; display: flex; justify-content: center; }
 
 /* Botón Jugar: blanco sólido, el único así en la pantalla */
 .play-btn {
@@ -95,6 +95,7 @@ body:has(#ov-menu:not([hidden])) .topbar .logo { visibility: hidden; }
   .home .logo3d { max-height: 19vh; }
   .tagline { font-size: clamp(18px, 2vh, 24px); }
   .play-btn { max-width: 520px; padding: 14px 20px 18px 14px; border-radius: 24px; }
+  .hero-play { max-width: 520px; }
   .play-icon { width: 56px; height: 56px; border-radius: 18px; }
   .play-text b { font-size: 28px; }
   .play-text small { font-size: 14px; }

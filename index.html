@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="styles/player-chip.css">
   <link rel="stylesheet" href="styles/launch.css">
   <link rel="stylesheet" href="styles/mascot.css">
+  <link rel="stylesheet" href="styles/screens.css">
   <script type="module" src="src/boot.js"></script>
   <!-- modulepreload:start (generado: npm run preload) -->
   <link rel="modulepreload" href="src/achievements/catalog/journey.js">
@@ -584,6 +585,7 @@
   <link rel="modulepreload" href="src/ui/mascot/bindMascot.js">
   <link rel="modulepreload" href="src/ui/mascot/mascotLines.js">
   <link rel="modulepreload" href="src/ui/mascot/mascotSvg.js">
+  <link rel="modulepreload" href="src/ui/mascot/overMascot.js">
   <link rel="modulepreload" href="src/ui/menuNav.js">
   <link rel="modulepreload" href="src/ui/modeCards/bindCardTilt.js">
   <link rel="modulepreload" href="src/ui/modeCards/launchCard.js">
@@ -616,6 +618,7 @@
   <link rel="modulepreload" href="src/ui/resetZoom.js">
   <link rel="modulepreload" href="src/ui/screenLandscape.js">
   <link rel="modulepreload" href="src/ui/settingsPanel.js">
+  <link rel="modulepreload" href="src/ui/settingsPreview.js">
   <link rel="modulepreload" href="src/ui/sharePanel.js">
   <link rel="modulepreload" href="src/ui/sidePanels.js">
   <link rel="modulepreload" href="src/ui/starButton.js">
@@ -630,6 +633,7 @@
   <link rel="modulepreload" href="src/ui/watchViewport.js">
   <link rel="modulepreload" href="src/ui/watchVisibility.js">
   <link rel="modulepreload" href="src/ui/xpGain.js">
+  <link rel="modulepreload" href="src/util/countUp.js">
   <link rel="modulepreload" href="src/util/dailySeed.js">
   <link rel="modulepreload" href="src/util/damp.js">
   <link rel="modulepreload" href="src/util/dampedSpring.js">
@@ -760,22 +764,29 @@
         </div>
 
         <div class="overlay" id="ov-over" hidden>
-          <div class="card">
-            <h2 id="over-title">Fin de la partida</h2>
+          <div class="card over-card">
+            <div class="over-hero">
+              <span class="mascot over-pris" id="over-pris" aria-hidden="true"></span>
+              <small class="over-mode" id="over-mode"></small>
+              <h2 id="over-title">Fin de la partida</h2>
+              <b class="over-score" id="over-score">0</b>
+              <p class="newbest" id="over-best" hidden>¡Nuevo récord!</p>
+            </div>
             <div class="result" id="over-result"></div>
             <div class="journey" id="over-journey" hidden></div>
-            <p class="newbest" id="over-best" hidden>¡Nuevo récord!</p>
             <div class="xp-gain" id="over-xp" hidden><div class="xp-head"><span id="over-xp-level"></span><b id="over-xp-text"></b></div><div class="xp-bar"><i id="over-xp-bar"></i></div></div>
             <p class="challenge-result" id="over-challenge" hidden></p>
             <p class="tip" id="over-note" hidden></p>
-            <div class="menu">
+            <div class="menu over-actions">
               <button class="btn primary" id="btn-next" hidden>Siguiente puzle</button>
-              <button class="btn" id="btn-again">Otra vez</button>
-              <button class="btn ghost" id="btn-edit" hidden>Volver al editor</button>
-              <button class="btn ghost" id="btn-replay" hidden>▶ Ver repetición</button>
-              <button class="btn ghost" id="btn-challenge" hidden>⚔ Retar a alguien</button>
+              <button class="btn primary over-again" id="btn-again">Otra vez</button>
+              <div class="over-more">
+                <button class="btn ghost" id="btn-edit" hidden>Volver al editor</button>
+                <button class="btn ghost" id="btn-replay" hidden>▶ Ver repetición</button>
+                <button class="btn ghost" id="btn-challenge" hidden>⚔ Retar a alguien</button>
+                <button class="btn ghost" id="btn-menu">Menú principal</button>
+              </div>
               <p class="status" id="over-share-status" role="status"></p>
-              <button class="btn ghost" id="btn-menu">Menú principal</button>
             </div>
           </div>
         </div>
@@ -859,26 +870,35 @@
         <div class="overlay" id="ov-settings" hidden>
           <div class="card">
             <h2>Ajustes</h2>
+            <canvas class="set-preview" id="set-preview" aria-hidden="true"></canvas>
             <div class="settings">
-              <label>Música <input type="range" min="0" max="100" id="set-music"></label>
-              <label>Efectos <input type="range" min="0" max="100" id="set-sfx"></label>
-              <label>Retardo de desplazamiento <span class="val" id="val-das"></span><input type="range" min="50" max="300" step="5" id="set-das"></label>
-              <label>Velocidad de desplazamiento <span class="val" id="val-arr"></span><input type="range" min="0" max="100" step="5" id="set-arr"></label>
-              <label class="check"><input type="checkbox" id="set-musical"> Efectos musicales (cada jugada toca con la canción)</label>
-              <label class="check"><input type="checkbox" id="set-scenes"> Escenas que cambian durante la partida</label>
-              <label class="check"><input type="checkbox" id="set-particles"> Partículas y estelas de luz</label>
-              <label class="check"><input type="checkbox" id="set-ghost"> Pieza fantasma</label>
-              <label class="check"><input type="checkbox" id="set-shake"> Rebote y temblor</label>
-              <label class="check"><input type="checkbox" id="set-grid"> Cuadrícula</label>
-              <label class="check"><input type="checkbox" id="set-haptics"> Vibración</label>
-              <label class="check"><input type="checkbox" id="set-slowmo"> Cámara lenta en las grandes jugadas</label>
-              <label class="check"><input type="checkbox" id="set-colorblind"> Modo daltónico (colores seguros y símbolos)</label>
-              <label class="check"><input type="checkbox" id="set-focus"> Modo foco (menos distracciones)</label>
-              <details class="decor-settings">
-                <summary>Decoración</summary>
-                <label>Calidad de los efectos<select id="set-quality"></select></label>
-                <div id="decor-parts"></div>
-              </details>
+              <section class="set-group"><h4>Sonido</h4>
+                <label>Música <input type="range" min="0" max="100" id="set-music"></label>
+                <label>Efectos <input type="range" min="0" max="100" id="set-sfx"></label>
+                <label class="check"><input type="checkbox" id="set-musical"> Efectos musicales (cada jugada toca con la canción)</label>
+                <label class="check"><input type="checkbox" id="set-haptics"> Vibración</label>
+              </section>
+              <section class="set-group"><h4>Controles</h4>
+                <label>Retardo de desplazamiento <span class="val" id="val-das"></span><input type="range" min="50" max="300" step="5" id="set-das"></label>
+                <label>Velocidad de desplazamiento <span class="val" id="val-arr"></span><input type="range" min="0" max="100" step="5" id="set-arr"></label>
+              </section>
+              <section class="set-group"><h4>Juego</h4>
+                <label class="check"><input type="checkbox" id="set-ghost"> Pieza fantasma</label>
+                <label class="check"><input type="checkbox" id="set-grid"> Cuadrícula</label>
+                <label class="check"><input type="checkbox" id="set-scenes"> Escenas que cambian durante la partida</label>
+                <label class="check"><input type="checkbox" id="set-slowmo"> Cámara lenta en las grandes jugadas</label>
+              </section>
+              <section class="set-group"><h4>Pantalla</h4>
+                <label class="check"><input type="checkbox" id="set-particles"> Partículas y estelas de luz</label>
+                <label class="check"><input type="checkbox" id="set-shake"> Rebote y temblor</label>
+                <label class="check"><input type="checkbox" id="set-colorblind"> Modo daltónico (colores seguros y símbolos)</label>
+                <label class="check"><input type="checkbox" id="set-focus"> Modo foco (menos distracciones)</label>
+                <details class="decor-settings">
+                  <summary>Decoración</summary>
+                  <label>Calidad de los efectos<select id="set-quality"></select></label>
+                  <div id="decor-parts"></div>
+                </details>
+              </section>
             </div>
             <button class="btn ghost" data-back>Volver</button>
           </div>

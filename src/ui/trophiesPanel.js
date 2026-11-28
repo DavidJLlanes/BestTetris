@@ -15,18 +15,21 @@ function card(a, date) {
   </div>`;
 }
 
-/** Vitrina de trofeos con progreso total y por categoría. */
+/** Vitrina de trofeos: anillo de progreso total, categorías con su barra y los que faltan como siluetas. */
 export function bindTrophiesPanel() {
   onOpen('ov-trophies', () => {
     const got = getUnlocked();
     const count = ACHIEVEMENTS.filter((a) => got[a.id]).length;
     const points = ACHIEVEMENTS.filter((a) => got[a.id]).reduce((n, a) => n + TIERS[a.tier].points, 0);
     const total = ACHIEVEMENTS.reduce((n, a) => n + TIERS[a.tier].points, 0);
-    $('trophy-summary').innerHTML = `<b>${count}</b> de ${ACHIEVEMENTS.length} logros · <b>${points}</b>/${total} puntos
-      <div class="bar"><i style="transform:scaleX(${count / ACHIEVEMENTS.length})"></i></div>`;
+    const frac = count / ACHIEVEMENTS.length;
+    $('trophy-summary').innerHTML = `
+      <span class="trophy-ring" style="--p:${frac.toFixed(3)}"><b>${Math.round(frac * 100)}%</b></span>
+      <span class="trophy-count"><b>${count}</b><small>de ${ACHIEVEMENTS.length} logros</small><em>${points} de ${total} puntos</em></span>`;
     $('trophy-list').innerHTML = CATEGORIES.map((c) => {
       const n = c.list.filter((a) => got[a.id]).length;
-      return `<h4>${c.name} <small>${n}/${c.list.length}</small></h4>${c.list.map((a) => card(a, got[a.id])).join('')}`;
+      return `<section class="trophy-cat"><h4>${c.name} <small>${n}/${c.list.length}</small><i class="cat-bar"><em style="transform:scaleX(${(n / c.list.length).toFixed(3)})"></em></i></h4>
+        <div class="trophy-grid">${c.list.map((a) => card(a, got[a.id])).join('')}</div></section>`;
     }).join('');
   });
 }

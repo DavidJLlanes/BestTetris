@@ -7,8 +7,10 @@ import { decor } from '../decor/state.js';
 
 const IDLE = [5, 9];             // segundos de calma entre movimientos (el nombre se lee bien casi siempre)
 const PUSH_RADIUS = 3.2;        // en bloques
-const L = { blocks: [], ctx: null, w: 0, h: 0, dpr: 1, k: 8, cam: 70, rx: 0, ry: 0, tx: 0, ty: 0, anim: null, wait: 3, last: 0, t: 0, raf: 0, running: false, prev: -1 };
+const L = { blocks: [], ctx: null, w: 0, h: 0, dpr: 1, k: 8, cam: 70, rx: 0, ry: 0, tx: 0, ty: 0, anim: null, wait: 3, last: 0, t: 0, raf: 0, running: false, prev: -1, intro: 0 };
+const INTRO = { fall: 0.55, stagger: 0.022, height: 9 }; // al cargar, el nombre se arma bloque a bloque
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const easeOutBack = (p) => 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2;
 
 function size(canvas, model) {
   const r = canvas.getBoundingClientRect();
@@ -36,6 +38,13 @@ function step(dt) {
     const g = L.anim.def.global(p, L.t); rx = g.rx; ry = g.ry;
     for (const b of L.blocks) { const o = L.anim.def.block(b, p, L.t); [b.ax, b.ay, b.az] = o || [0, 0, 0]; }
     if (p >= 1) { L.anim = null; L.wait = IDLE[0] + Math.random() * (IDLE[1] - IDLE[0]); }
+  } else if (L.intro < 3) {
+    L.intro += dt; // cada columna cae y encaja con un pequeño rebote, de izquierda a derecha
+    for (const b of L.blocks) {
+      const p = Math.min(1, Math.max(0, (L.intro - (b.col * INTRO.stagger + (6 - b.row) * 0.012)) / INTRO.fall));
+      b.ax = 0; b.az = 0; b.ay = p >= 1 ? 0 : -(1 - easeOutBack(p)) * INTRO.height;
+    }
+    if (calm()) L.intro = 3;
   } else {
     for (const b of L.blocks) { b.ax = 0; b.ay = 0; b.az = 0; }
     L.wait -= dt;
@@ -69,7 +78,8 @@ export function startLogo3d() {
   const menu = document.getElementById('ov-menu');
   if (!canvas || !canvas.getContext) return;
   const model = buildBlocks();
-  L.blocks = model.blocks.map((b) => ({ ...b, ax: 0, ay: 0, az: 0 }));
+  L.blocks = model.blocks.map((b) => ({ ...b, ax: 0, ay: 0, az: 0, col: b.hx + model.cols / 2, row: b.hy + model.rows / 2 }));
+  L.wait = 3.5; // el primer movimiento espera a que el nombre esté armado
   L.ctx = canvas.getContext('2d');
   const frame = (now) => {
     if (!L.running) return;

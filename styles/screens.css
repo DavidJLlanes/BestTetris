@@ -1,0 +1,69 @@
+/*
+ * Otras pantallas con la misma personalidad que el menú: fin de partida como cartel, pausa con
+ * el tablero inclinado detrás, vitrina de trofeos y ajustes agrupados con vista previa.
+ * Solo transform y opacity en lo que se mueve; sin desenfoques.
+ */
+
+/* Fin de partida: la puntuación, enorme, es la protagonista */
+.over-hero {
+  position: relative; display: grid; justify-items: center; gap: 2px; padding: 20px 14px 16px; border-radius: 22px; overflow: visible;
+  background:
+    radial-gradient(90% 80% at 20% 0%, color-mix(in srgb, var(--au1, #46e6ff) 30%, transparent), transparent 70%),
+    radial-gradient(80% 80% at 90% 100%, color-mix(in srgb, var(--au2, #ff4fd8) 26%, transparent), transparent 70%),
+    rgba(18, 13, 50, .7);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.over-hero h2 { margin: 0; font-size: 17px; letter-spacing: .06em; position: static !important; background: none !important; padding: 0 !important; }
+.over-mode { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, var(--au1, #46e6ff) 70%, #fff); }
+.over-score {
+  font-size: clamp(46px, 9vh, 76px); font-weight: 900; line-height: 1.02; letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff 30%, #cbbcff); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.over-pris { --size: 56px; position: absolute; top: 10px; right: 10px; }
+.over-pris .pris-say { bottom: auto; top: 0; right: calc(100% + 4px); max-width: min(220px, 48vw); font-size: 12px; border-radius: 14px 4px 14px 14px; transform-origin: 100% 0; }
+.over-card .result { grid-template-columns: repeat(2, minmax(0, 1fr) auto); gap: 6px 10px; font-size: 13px; padding: 2px 4px; }
+.over-actions { gap: 10px; }
+.over-again { font-size: 19px; padding: 15px 12px; border-radius: 16px; color: #120d33 !important; background: linear-gradient(180deg, #fff, #e9e6ff) !important; border: 0 !important; box-shadow: 0 12px 28px -12px var(--au1, #46e6ff); }
+.over-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.over-more .btn { flex: 1 1 auto; min-width: 0; }
+.over-more .btn[hidden] { display: none; }
+
+/* Pausa: el tablero se aleja e inclina; el menú queda a un lado (tablet en horizontal y PC) */
+#board, .board-frame { transition: transform .6s var(--ease-out), opacity .4s; transform-origin: 50% 50%; }
+body.layout-side.is-paused #board, body.layout-side.is-paused .board-frame { transform: perspective(1400px) translate3d(-8%, 0, 0) rotateY(16deg) scale(.88); opacity: .8; }
+body:not(.is-phone).layout-side #ov-pause { justify-content: flex-end; align-items: center; padding-right: max(6vw, 40px); }
+body:not(.is-phone).layout-side #ov-pause .card { max-width: 340px; margin: 0; }
+#ov-pause .card h2 { font-size: 30px; letter-spacing: .14em; background: none !important; position: static !important; margin: 0 0 4px !important; padding: 0 !important; }
+body.layout-side #ov-pause .card { padding: 22px; border-radius: 24px; background: rgba(14, 10, 40, .9); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); }
+@media (prefers-reduced-motion: reduce) { body.is-paused #board, body.is-paused .board-frame { transform: none; } }
+
+/* Trofeos: anillo de progreso y vitrina por categorías */
+.trophy-summary { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 0 4px; }
+.trophy-ring {
+  --p: 0; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: radial-gradient(closest-side, #120d33 78%, transparent 80% 100%), conic-gradient(var(--gold) calc(var(--p) * 1turn), rgba(255, 255, 255, .1) 0);
+}
+.trophy-ring b { font-size: 20px; font-weight: 900; }
+.trophy-count { display: grid; text-align: left; line-height: 1.15; }
+.trophy-count b { font-size: 34px; font-weight: 900; }
+.trophy-count small { font-size: 13px; color: var(--muted); }
+.trophy-count em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--gold); margin-top: 4px; }
+.trophy-cat h4 { display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.trophy-cat h4 small { order: 3; }
+.cat-bar { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.cat-bar em { display: block; height: 100%; transform-origin: left; background: linear-gradient(90deg, var(--accent2), var(--gold)); }
+.trophy-grid { display: grid; gap: 6px; }
+@media (min-width: 700px) { .trophy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #ov-trophies .card { max-width: 860px; } }
+.trophy.locked { opacity: .62; }
+.trophy.locked .trophy-icon img { filter: brightness(0); opacity: .55; } /* silueta: se adivina la forma */
+.trophy.got { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tier) 35%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--tier) 10%, transparent), rgba(255, 255, 255, .03)); }
+
+/* Ajustes: grupos y vista previa */
+.set-preview { display: block; width: 100%; height: 112px; border-radius: 16px; background: radial-gradient(90% 90% at 50% 0%, rgba(90, 60, 200, .25), transparent 70%), rgba(10, 7, 30, .7); border: 1px solid var(--line); }
+.set-group { display: grid; gap: 10px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
+.set-group h4 { margin: 0; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent2); }
+@media (min-width: 700px) { #ov-settings .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } #ov-settings .card { max-width: 860px; } }
+/* Móvil y tablet en vertical: el cartel crece para llenar la pantalla, sin hueco debajo */
+.layout-stacked #ov-over > .card { min-height: 100%; }
+.layout-stacked .over-hero { flex: 1 1 auto; align-content: center; min-height: 170px; }
+.layout-stacked .over-score { font-size: clamp(56px, 11vh, 96px); }

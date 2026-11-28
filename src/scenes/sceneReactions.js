@@ -9,6 +9,11 @@ import { sceneIndex } from './sceneIndex.js';
 import { resetTrail, enterScene } from './sceneTrail.js';
 
 const SKIP = new Set(['seasons', 'tutorial']); // estos modos ya tienen su propio ambiente
+
+/** Al empezar, el nombre de la escena aparece como un rótulo, cuando acaba la cuenta atrás. */
+const announce = (scene, game) => setTimeout(() => {
+  if (!game.over) floatText(scene.name.toUpperCase(), game.hooks.name || '', scene.tint || '#fff', 0.9, -1.2);
+}, 3300);
 let current = -1, start = 0;
 
 /**
@@ -41,12 +46,13 @@ export function sceneReactions() {
     off();
     resetTrail();
     const drive = game.hooks.sceneDrive;
-    if (game.hooks.scene) { current = 0; applyScene(game.hooks.scene); enterScene(game.hooks.scene, game); return; } // escena fija (Viaje)
+    if (game.hooks.scene) { current = 0; applyScene(game.hooks.scene); enterScene(game.hooks.scene, game); announce(game.hooks.scene, game); return; } // escena fija (Viaje)
     if (game.hooks.spectate || (!drive && (!app.settings.scenes || SKIP.has(app.modeId)))) return;
     start = drive === 'journey' ? 0 : Math.floor(Math.random() * SCENES.length);
     current = sceneIndex(game, start);
     applyScene(SCENES[current]);
     enterScene(SCENES[current], game);
+    announce(SCENES[current], game);
   });
   on('score', update);
   on('sceneStep', update);
