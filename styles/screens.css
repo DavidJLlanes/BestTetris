@@ -31,6 +31,8 @@
 /* Pausa: el tablero se aleja e inclina; el menú queda a un lado (tablet en horizontal y PC) */
 #board, .board-frame { transition: transform .6s var(--ease-out), opacity .4s; transform-origin: 50% 50%; }
 body.layout-side.is-paused #board, body.layout-side.is-paused .board-frame { transform: perspective(1400px) translate3d(-8%, 0, 0) rotateY(16deg) scale(.88); opacity: .8; }
+/* En táctil, sin giro 3D: en la tablet Android el tablero inclinado podía parpadear */
+body.is-touch.layout-side.is-paused #board, body.is-touch.layout-side.is-paused .board-frame { transform: translate3d(-8%, 0, 0) scale(.88); }
 body:not(.is-phone).layout-side #ov-pause { justify-content: flex-end; align-items: center; padding-right: max(6vw, 40px); }
 body:not(.is-phone).layout-side #ov-pause .card { max-width: 340px; margin: 0; }
 #ov-pause .card h2 { font-size: 30px; letter-spacing: .14em; background: none !important; position: static !important; margin: 0 0 4px !important; padding: 0 !important; }

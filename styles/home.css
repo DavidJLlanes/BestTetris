@@ -72,6 +72,8 @@ body:not(.is-touch).q-high .play-glow { animation: play-sheen 5.5s 1.2s ease-in-
 .mode-grid.swap-l { animation: fam-in-l .38s var(--ease-out); }
 @keyframes fam-in-r { from { opacity: 0; transform: translate3d(22px, 0, 0); } }
 @keyframes fam-in-l { from { opacity: 0; transform: translate3d(-22px, 0, 0); } }
+/* En táctil con calidad baja (la tablet) el cambio es directo: mover toda la rejilla de tarjetas parpadeaba */
+.is-touch.q-low .mode-grid.swap-r, .is-touch.q-low .mode-grid.swap-l { animation: none; }
 
 /* Accesos de abajo: icono y nombre */
 .home-links { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }

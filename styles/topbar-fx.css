@@ -1,0 +1,153 @@
+/*
+ * Barra superior viva: cada icono tiene su animación propia al pasar el ratón o al tocarlo
+ * (clase .play, src/ui/topbar/tapPlay.js), un barrido de luz y una onda al pulsar. Tu foto gira
+ * en 3D con chispas y tu nombre hace la ola. Solo transform y opacity: sin desenfoques.
+ */
+.icon-btn {
+  position: relative; overflow: hidden; isolation: isolate; place-items: center; padding: 0; color: var(--ink);
+  transition: transform .4s var(--ease-spring), border-color .25s, background .25s, box-shadow .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mute-btn, .pause-btn { display: grid; }
+.icon-btn svg { width: 19px; height: 19px; overflow: visible; }
+.icon-btn svg * { transform-box: fill-box; transform-origin: center; }
+/* barrido de luz y onda */
+.icon-btn::before {
+  content: ""; position: absolute; inset: -2px; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); transform: translate3d(-120%, 0, 0);
+}
+.icon-btn::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(70, 230, 255, .45), transparent 70%); opacity: 0; transform: scale(0);
+}
+.icon-btn.play::before { animation: tb-sweep .7s var(--ease-out); }
+.icon-btn.play::after { animation: tb-ripple .6s var(--ease-out); }
+.icon-btn:active { transform: scale(.88); transition-duration: .1s; }
+@keyframes tb-sweep { to { transform: translate3d(120%, 0, 0); } }
+@keyframes tb-ripple { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* Inicio: el tejado salta, la puerta se abre y brilla una estrella */
+.home-btn { display: flex; align-items: center; justify-content: center; gap: 0; width: auto; min-width: 38px; padding: 0 9px; }
+body:has(#ov-menu:not([hidden])) .home-btn { display: none; }
+.h-spark { opacity: 0; }
+.home-btn.play .h-roof { animation: h-roof .7s var(--ease-spring); }
+.home-btn.play .h-door { animation: h-door .7s var(--ease-out); }
+.home-btn.play .h-spark { animation: h-spark .8s ease-out; }
+@keyframes h-roof { 35% { transform: translateY(-3px) scaleX(1.08); } }
+@keyframes h-door { 0% { transform: scaleY(1); } 30% { transform: scaleX(.25); } 100% { transform: none; } }
+@keyframes h-spark { 0% { opacity: 0; transform: scale(0) rotate(0); } 40% { opacity: 1; transform: scale(1.6) rotate(90deg); } 100% { opacity: 0; transform: scale(0) rotate(180deg); } }
+.home-ask { max-width: 0; overflow: hidden; white-space: nowrap; font: 800 12px var(--font); opacity: 0; transition: max-width .35s var(--ease-out), opacity .25s, margin .35s; }
+.home-btn.armed { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, var(--glass)); box-shadow: 0 0 18px -4px var(--accent); }
+.home-btn.armed .home-ask { max-width: 70px; opacity: 1; margin-left: 6px; }
+.home-btn.armed svg { animation: h-shake .5s ease-in-out; }
+@keyframes h-shake { 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
+.home-btn.going svg { animation: h-go .6s var(--ease-spring); }
+@keyframes h-go { 40% { transform: translateY(-4px) scale(1.2); } }
+
+/* Actualizar: una vuelta completa con rebote */
+.update-btn.play svg { animation: tb-spin .8s var(--ease-spring); }
+@keyframes tb-spin { to { transform: rotate(360deg); } }
+
+/* Pantalla completa: las cuatro esquinas se abren y vuelven */
+.fs-btn.play .c-tl { animation: c-tl .7s var(--ease-spring); }
+.fs-btn.play .c-tr { animation: c-tr .7s var(--ease-spring); }
+.fs-btn.play .c-br { animation: c-br .7s var(--ease-spring); }
+.fs-btn.play .c-bl { animation: c-bl .7s var(--ease-spring); }
+@keyframes c-tl { 40% { transform: translate(-2.5px, -2.5px); } }
+@keyframes c-tr { 40% { transform: translate(2.5px, -2.5px); } }
+@keyframes c-br { 40% { transform: translate(2.5px, 2.5px); } }
+@keyframes c-bl { 40% { transform: translate(-2.5px, 2.5px); } }
+
+/* Sonido: las ondas salen del altavoz; silenciado, una X que se dibuja */
+.mute-btn .m-x { opacity: 0; stroke: var(--accent); }
+.mute-btn.play .m-body { animation: m-body .5s var(--ease-spring); }
+.mute-btn.play .m-w1 { animation: m-wave .45s ease-out 2; }
+.mute-btn.play .m-w2 { animation: m-wave .45s .12s ease-out 2; }
+@keyframes m-body { 40% { transform: scale(.85, 1.1); } }
+@keyframes m-wave { 0% { opacity: .2; transform: translateX(-2px) scale(.8); } 60% { opacity: 1; } 100% { opacity: .6; transform: translateX(1.5px) scale(1.08); } }
+.icon-btn.off { opacity: .8; text-decoration: none; }
+.mute-btn.off .m-w1, .mute-btn.off .m-w2 { opacity: 0; }
+.mute-btn.off .m-x { opacity: 1; stroke-dasharray: 8; animation: m-x .4s ease-out; }
+@keyframes m-x { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
+
+/* Pausa: las barras bailan como un ecualizador; en pausa, el triángulo de seguir */
+.p-play { opacity: 0; }
+.pause-btn.play .p-l { animation: p-l .35s ease-in-out 2; }
+.pause-btn.play .p-r { animation: p-r .35s ease-in-out 2; }
+@keyframes p-l { 50% { transform: scaleY(.55); } }
+@keyframes p-r { 50% { transform: scaleY(1.25); } }
+body.is-paused .pause-btn .p-l, body.is-paused .pause-btn .p-r { opacity: 0; }
+body.is-paused .pause-btn .p-play { opacity: 1; animation: p-beat 1.2s ease-in-out infinite; }
+body.is-touch.q-low.is-paused .pause-btn .p-play { animation: none; }
+@keyframes p-beat { 50% { transform: scale(1.14); } }
+
+/* Entrada escalonada de los iconos al cargar */
+.ready .topbar-actions > .icon-btn { animation: tb-in .55s var(--ease-spring) backwards; }
+.ready .topbar-actions > .icon-btn:nth-child(2) { animation-delay: .05s; }
+.ready .topbar-actions > .icon-btn:nth-child(3) { animation-delay: .1s; }
+.ready .topbar-actions > .icon-btn:nth-child(4) { animation-delay: .15s; }
+.ready .topbar-actions > .icon-btn:nth-child(5) { animation-delay: .2s; }
+.ready .topbar-actions > .icon-btn:nth-child(6) { animation-delay: .25s; }
+.ready .topbar-actions > .icon-btn:nth-child(7) { animation-delay: .3s; }
+.ready .topbar-actions > .icon-btn:nth-child(8) { animation-delay: .35s; }
+@keyframes tb-in { from { opacity: 0; transform: translate3d(0, -10px, 0) scale(.7); } }
+
+/* Tu foto y tu nombre: la foto da una vuelta en 3D, el anillo destella, saltan chispas y el nombre hace la ola */
+.badge { position: relative; -webkit-tap-highlight-color: transparent; }
+.avatar-ring { position: relative; isolation: isolate; perspective: 300px; }
+.avatar-ring::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 55%, #fff 70%, var(--accent2) 78%, transparent 90%);
+}
+.avatar { transition: transform .5s var(--ease-spring); }
+.badge.play .avatar { animation: av-flip .9s var(--ease-out); }
+.badge.play .avatar-ring::before { animation: av-sheen .9s linear; }
+@keyframes av-flip { 0% { transform: rotateY(0) scale(1); } 50% { transform: rotateY(200deg) scale(1.12); } 100% { transform: rotateY(360deg) scale(1); } }
+@keyframes av-sheen { 0% { opacity: 1; transform: rotate(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: rotate(360deg); } }
+.badge-sparks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.badge-sparks i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0; }
+.badge-sparks i:nth-child(1) { --a: 0deg; background: #46e6ff; }
+.badge-sparks i:nth-child(2) { --a: 60deg; background: #ffd34f; }
+.badge-sparks i:nth-child(3) { --a: 120deg; background: #ff4fd8; }
+.badge-sparks i:nth-child(4) { --a: 180deg; background: #5cff9d; }
+.badge-sparks i:nth-child(5) { --a: 240deg; background: #c07bff; }
+.badge-sparks i:nth-child(6) { --a: 300deg; background: #ff9d4f; }
+.badge.play .badge-sparks i { animation: av-spark .8s .1s var(--ease-out); }
+@keyframes av-spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(10px) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(30px) scale(.3); }
+}
+.badge-name .wl { display: inline-block; }
+.badge.play .badge-name .wl { animation: name-wave .6s calc(var(--i) * 35ms) var(--ease-spring); }
+@keyframes name-wave { 40% { transform: translateY(-4px); color: var(--accent2); } }
+.badge.play .badge-line { animation: line-slide .7s var(--ease-spring); }
+@keyframes line-slide { 40% { transform: translateX(4px); } }
+
+/* Con ratón, pasar por encima basta (en táctil, el toque lo hace con .play) */
+@media (hover: hover) {
+  .icon-btn:hover { transform: translate3d(0, -2px, 0); border-color: rgba(70, 230, 255, .45); box-shadow: 0 6px 16px -8px rgba(70, 230, 255, .6); }
+  .icon-btn:hover::before { animation: tb-sweep .7s var(--ease-out); }
+  .home-btn:hover .h-roof { animation: h-roof .7s var(--ease-spring); }
+  .home-btn:hover .h-door { animation: h-door .7s var(--ease-out); }
+  .home-btn:hover .h-spark { animation: h-spark .8s ease-out; }
+  .update-btn:hover svg { animation: tb-spin .8s var(--ease-spring); }
+  .fs-btn:hover .c-tl { animation: c-tl .7s var(--ease-spring); }
+  .fs-btn:hover .c-tr { animation: c-tr .7s var(--ease-spring); }
+  .fs-btn:hover .c-br { animation: c-br .7s var(--ease-spring); }
+  .fs-btn:hover .c-bl { animation: c-bl .7s var(--ease-spring); }
+  .mute-btn:not(.off):hover .m-w1 { animation: m-wave .45s ease-out 2; }
+  .mute-btn:not(.off):hover .m-w2 { animation: m-wave .45s .12s ease-out 2; }
+  .pause-btn:hover .p-l { animation: p-l .35s ease-in-out 2; }
+  .pause-btn:hover .p-r { animation: p-r .35s ease-in-out 2; }
+  .badge:hover .avatar { animation: av-flip .9s var(--ease-out); }
+  .badge:hover .avatar-ring::before { animation: av-sheen .9s linear; }
+  .badge:hover .badge-sparks i { animation: av-spark .8s .1s var(--ease-out); }
+  .badge:hover .badge-name .wl { animation: name-wave .6s calc(var(--i) * 35ms) var(--ease-spring); }
+  .badge:hover .badge-line { animation: line-slide .7s var(--ease-spring); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-btn *, .icon-btn::before, .icon-btn::after, .badge * , .avatar-ring::before { animation: none !important; }
+}
+/* Deshacer y poder llevan un contador que asoma por la esquina: no se recortan ni llevan barrido */
+.undo-btn, .power-btn { overflow: visible; }
+.undo-btn::before, .power-btn::before { content: none; }

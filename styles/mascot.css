@@ -8,8 +8,10 @@
   padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .pris-svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.pris-body { transform-box: view-box; transform-origin: 50% 90%; animation: pris-float 3.4s ease-in-out infinite; }
-.pris-shadow { fill: rgba(0, 0, 0, .35); transform-box: view-box; transform-origin: 50% 94%; animation: pris-shadow 3.4s ease-in-out infinite; }
+.pris-body { transform-box: view-box; transform-origin: 50% 90%; }
+body:not(.is-touch) .pris-body { animation: pris-float 3.4s ease-in-out infinite; } /* en táctil quieta: la GPU de la tablet parpadeaba */
+.pris-shadow { fill: rgba(0, 0, 0, .35); transform-box: view-box; transform-origin: 50% 94%; }
+body:not(.is-touch) .pris-shadow { animation: pris-shadow 3.4s ease-in-out infinite; }
 @keyframes pris-float { 50% { transform: translateY(-4px); } }
 @keyframes pris-shadow { 50% { transform: scaleX(.85); opacity: .7; } }
 .pris-pupil { transform: translate(calc(var(--lx) * 2.6px), calc(var(--ly) * 2.4px)); transition: transform .25s var(--ease-out); }

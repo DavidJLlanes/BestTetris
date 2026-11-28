@@ -47,6 +47,7 @@
   <link rel="stylesheet" href="styles/launch.css">
   <link rel="stylesheet" href="styles/mascot.css">
   <link rel="stylesheet" href="styles/screens.css">
+  <link rel="stylesheet" href="styles/topbar-fx.css">
   <script type="module" src="src/boot.js"></script>
   <!-- modulepreload:start (generado: npm run preload) -->
   <link rel="modulepreload" href="src/achievements/catalog/journey.js">
@@ -626,6 +627,9 @@
   <link rel="modulepreload" href="src/ui/themes/themeSwatch.js">
   <link rel="modulepreload" href="src/ui/themes/themesPanel.js">
   <link rel="modulepreload" href="src/ui/toast.js">
+  <link rel="modulepreload" href="src/ui/topbar/badgeName.js">
+  <link rel="modulepreload" href="src/ui/topbar/homeButton.js">
+  <link rel="modulepreload" href="src/ui/topbar/tapPlay.js">
   <link rel="modulepreload" href="src/ui/trophiesPanel.js">
   <link rel="modulepreload" href="src/ui/undoButton.js">
   <link rel="modulepreload" href="src/ui/updateButton.js">
@@ -684,16 +688,17 @@
 
   <div id="app">
     <header class="topbar">
-      <button class="badge" id="badge" aria-label="Perfil"><span class="avatar-ring" id="badge-ring"><span class="avatar" id="badge-avatar"></span></span><span class="badge-text"><span class="badge-name" id="badge-name"></span><span class="badge-line"><small class="badge-level" id="badge-level"></small><small class="badge-streak" id="badge-streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.8 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.3-.1 2 .7 3.3 2 3.8-.6-3.6.4-6.6.9-9.5z" fill="currentColor"/></svg><b></b></small></span></span><small class="badge-next" id="badge-next"></small></button>
+      <button class="badge" id="badge" aria-label="Perfil"><span class="avatar-ring" id="badge-ring"><span class="avatar" id="badge-avatar"></span><span class="badge-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="badge-text"><span class="badge-name" id="badge-name"></span><span class="badge-line"><small class="badge-level" id="badge-level"></small><small class="badge-streak" id="badge-streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.8 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.3-.1 2 .7 3.3 2 3.8-.6-3.6.4-6.6.9-9.5z" fill="currentColor"/></svg><b></b></small></span></span><small class="badge-next" id="badge-next"></small></button>
       <div class="logo">BestTris</div>
       <div class="topbar-actions">
+        <button class="icon-btn home-btn" id="btn-home" title="Inicio" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h-roof" d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="h-walls" d="M6 10v9.5h12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect class="h-door" x="10.2" y="14" width="3.6" height="5.5" rx="1" fill="currentColor"/><circle class="h-spark" cx="17.5" cy="5.5" r="1.3" fill="currentColor"/></svg><span class="home-ask">¿Salir?</span></button>
         <button class="icon-btn update-btn" id="btn-update" title="Actualizar a la última versión" aria-label="Actualizar a la última versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.6 4.2v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="icon-btn star-btn" id="btn-star" title="Momento estelar (V)" aria-label="Momento estelar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.3 5.2 5.7.5-4.3 3.8 1.3 5.6L12 15.7l-5 2.9 1.3-5.6L4 9.2l5.7-.5z" fill="currentColor"/></svg></button>
         <button class="icon-btn power-btn" id="btn-power" title="Usar poder (V)" aria-label="Usar poder" hidden><span id="power-icon">✦</span></button>
         <button class="icon-btn undo-btn" id="btn-undo" title="Deshacer (Retroceso)" aria-label="Deshacer la última pieza" hidden>↶<small id="undo-left"></small></button>
-        <button class="icon-btn fs-btn" id="btn-fullscreen" title="Pantalla completa" aria-label="Pantalla completa"><svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="icon-btn" id="btn-mute" title="Silenciar (M)" aria-label="Silenciar">♪</button>
-        <button class="icon-btn" id="btn-pause" title="Pausa (Esc)" aria-label="Pausa">❚❚</button>
+        <button class="icon-btn fs-btn" id="btn-fullscreen" title="Pantalla completa" aria-label="Pantalla completa"><svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path class="c-tl" d="M4 9V4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="c-tr" d="M15 4h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="c-br" d="M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="c-bl" d="M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path class="c-tl" d="M9 4v5H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="c-tr" d="M20 9h-5V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="c-br" d="M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="c-bl" d="M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn mute-btn" id="btn-mute" title="Silenciar (M)" aria-label="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-body" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="m-w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="m-w2" d="M18 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="m-x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn pause-btn" id="btn-pause" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="p-l" x="6.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect class="p-r" x="13.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><path class="p-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
       </div>
     </header>
 
