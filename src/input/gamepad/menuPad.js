@@ -2,6 +2,7 @@ import { PAD_MENU, MENU_REPEAT } from '../../config/controls.js';
 import { pad } from './state.js';
 import { button } from './readPad.js';
 import { STICK } from '../../config/controls.js';
+import { decor } from '../../decor/state.js';
 
 // En menús el stick responde igual en las cuatro direcciones (en partida, arriba pide más recorrido)
 const menuStick = (gp) => { const x = gp.axes[0] || 0, y = gp.axes[1] || 0, d = STICK.deadzone; return { left: x < -d, right: x > d, up: y < -d, down: y > d }; };
@@ -17,6 +18,8 @@ export function menuPad(gp, dt, entering) {
     prevTab: button(gp, PAD_MENU.prevTab), nextTab: button(gp, PAD_MENU.nextTab),
   };
   if (entering) { pad.menuHeld = st; return; }
+  const rx = gp.axes[2] || 0, ry = gp.axes[3] || 0; // stick derecho: el fondo se mueve en paralaje, como con el ratón
+  if (Math.abs(rx) > 0.2 || Math.abs(ry) > 0.2) { decor.tx = rx; decor.ty = ry; }
   const edge = (k) => st[k] && !pad.menuHeld[k];
 
   let repeat = false;

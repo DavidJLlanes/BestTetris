@@ -1,0 +1,34 @@
+/*
+ * Elegir un modo: una pieza cae sobre la tarjeta y la completa con un destello; después una
+ * lámina con los colores de la tarjeta crece hasta el tablero (src/ui/modeCards/portal.js).
+ * Solo transform y opacity.
+ */
+.drop-piece {
+  position: absolute; z-index: 3; left: 50%; top: 0; width: 30px; height: 20px; margin-left: -15px; pointer-events: none;
+  background:
+    linear-gradient(var(--c1, #fff), var(--c1, #fff)) 0 0 / 10px 10px no-repeat,
+    linear-gradient(var(--c1, #fff), var(--c1, #fff)) 0 10px / 30px 10px no-repeat;
+  border-radius: 2px; opacity: 0;
+  animation: drop-piece .26s cubic-bezier(.55, 0, 1, .45) forwards;
+}
+@keyframes drop-piece {
+  0% { opacity: 0; transform: translate3d(0, -40px, 0); }
+  30% { opacity: 1; }
+  100% { opacity: 1; transform: translate3d(0, 14px, 0); }
+}
+.mode.launch::after, .play-btn.launch::after, .hero-sky.launch::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+  opacity: 0; animation: launch-flash .32s .2s ease-out;
+}
+@keyframes launch-flash { 0% { opacity: 0; transform: scaleX(.2); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.1); } }
+.hero-sky { position: relative; }
+.card-portal {
+  position: fixed; z-index: 60; pointer-events: none; transform-origin: 0 0; border-radius: 18px;
+  background:
+    radial-gradient(80% 60% at 30% 20%, color-mix(in srgb, var(--c1) 55%, transparent), transparent 70%),
+    radial-gradient(80% 70% at 80% 90%, color-mix(in srgb, var(--c2) 50%, transparent), transparent 70%),
+    #120d33;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 70%, #fff);
+}
+@media (prefers-reduced-motion: reduce) { .drop-piece, .mode.launch::after { animation: none; display: none; } }

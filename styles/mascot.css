@@ -1,0 +1,37 @@
+/*
+ * Pris, la mascota (src/ui/mascot): flota sobre el borde del botón Jugar, parpadea, mira lo que
+ * eliges, salta y a veces dice algo en un bocadillo. Solo transform y opacity.
+ */
+.mascot {
+  --lx: 0; --ly: 0; --size: 58px;
+  position: absolute; z-index: 3; right: 10px; top: calc(var(--size) * -0.62); width: var(--size); height: var(--size);
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.pris-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pris-body { transform-box: view-box; transform-origin: 50% 90%; animation: pris-float 3.4s ease-in-out infinite; }
+.pris-shadow { fill: rgba(0, 0, 0, .35); transform-box: view-box; transform-origin: 50% 94%; animation: pris-shadow 3.4s ease-in-out infinite; }
+@keyframes pris-float { 50% { transform: translateY(-4px); } }
+@keyframes pris-shadow { 50% { transform: scaleX(.85); opacity: .7; } }
+.pris-pupil { transform: translate(calc(var(--lx) * 2.6px), calc(var(--ly) * 2.4px)); transition: transform .25s var(--ease-out); }
+.pris-eye ellipse { transform-box: fill-box; transform-origin: center; transition: transform .07s; }
+.pris.blink .pris-eye ellipse { transform: scaleY(.12); }
+.pris.blink .pris-pupil { opacity: 0; }
+.pris.hop .pris-svg { animation: pris-hop .6s var(--ease-spring); }
+@keyframes pris-hop { 30% { transform: translateY(-14px) rotate(-6deg) scale(1.06, .96); } 60% { transform: translateY(0) scale(1.08, .9); } }
+.pris.cheer .pris-svg { animation: pris-cheer .9s ease-in-out 3; }
+@keyframes pris-cheer { 25% { transform: translateY(-12px) rotate(-10deg); } 75% { transform: translateY(-12px) rotate(10deg); } }
+
+/* Bocadillo */
+.pris-say {
+  position: absolute; right: calc(100% + 6px); bottom: 58%; width: max-content; max-width: min(250px, 62vw);
+  padding: 8px 12px; border-radius: 14px 14px 4px 14px; text-align: left; white-space: normal;
+  font: 700 12.5px/1.35 var(--font); color: #160f3a; background: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translate3d(8px, 6px, 0) scale(.92); transform-origin: 100% 100%; pointer-events: none;
+  transition: opacity .25s, transform .35s var(--ease-spring);
+}
+.pris.talk .pris-say { opacity: 1; transform: none; }
+.pad-nav .mascot:focus { outline-offset: 4px; border-radius: 50%; }
+
+@media (min-width: 700px) { .mascot { --size: 74px; right: 16px; } .pris-say { font-size: 14px; max-width: 300px; } }
+@media (prefers-reduced-motion: reduce) { .pris-body, .pris-shadow, .pris.hop .pris-svg, .pris.cheer .pris-svg { animation: none; } }
+.q-low .pris-body, .q-low .pris-shadow { animation: none; }

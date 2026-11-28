@@ -9,6 +9,7 @@ import { startGame } from '../../app/startGame.js';
 import { setMenuKey, menuChord } from '../../audio/index.js';
 import { launchCard } from '../modeCards/launchCard.js';
 import { renderHeroSky } from './heroSky.js';
+import { paintMenuSky } from '../../menuScene/paintSky.js';
 
 /**
  * El botón grande de la pantalla principal. La primera vez lleva al tutorial; después, al Viaje,
@@ -29,13 +30,14 @@ export function refreshPlayButton() {
   document.getElementById('ov-menu').style.setProperty('--tramo2', tramo.nebula[1]);
   setMenuKey(tramo.transpose);
   renderHeroSky(front);
+  requestAnimationFrame(() => paintMenuSky(front)); // tras mostrarse, con su tamaño ya medido
 }
 
 export function bindPlayButton() {
   const btn = $('btn-play');
-  $('hero-sky').addEventListener('click', () => { menuChord(); launchCard($('hero-sky'), openJourney); });
+  $('hero-sky').addEventListener('click', () => { menuChord(); launchCard($('hero-sky'), openJourney, { to: 'screen' }); });
   btn.addEventListener('click', () => {
     menuChord();
-    launchCard(btn, () => (btn.dataset.target === 'tutorial' ? startGame('tutorial') : openJourney()));
+    launchCard(btn, () => (btn.dataset.target === 'tutorial' ? startGame('tutorial') : openJourney()), { to: btn.dataset.target === 'tutorial' ? 'board' : 'screen' });
   });
 }

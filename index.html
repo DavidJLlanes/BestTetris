@@ -44,6 +44,8 @@
   <link rel="stylesheet" href="styles/tablet.css">
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/player-chip.css">
+  <link rel="stylesheet" href="styles/launch.css">
+  <link rel="stylesheet" href="styles/mascot.css">
   <script type="module" src="src/boot.js"></script>
   <!-- modulepreload:start (generado: npm run preload) -->
   <link rel="modulepreload" href="src/achievements/catalog/journey.js">
@@ -351,9 +353,11 @@
   <link rel="modulepreload" href="src/main.js">
   <link rel="modulepreload" href="src/menuScene/drawScene.js">
   <link rel="modulepreload" href="src/menuScene/index.js">
+  <link rel="modulepreload" href="src/menuScene/paintSky.js">
   <link rel="modulepreload" href="src/menuScene/spawnScenePiece.js">
   <link rel="modulepreload" href="src/menuScene/state.js">
   <link rel="modulepreload" href="src/menuScene/stepScene.js">
+  <link rel="modulepreload" href="src/menuScene/watchFocus.js">
   <link rel="modulepreload" href="src/modes/list/chaos.js">
   <link rel="modulepreload" href="src/modes/list/daily.js">
   <link rel="modulepreload" href="src/modes/list/dig.js">
@@ -577,6 +581,9 @@
   <link rel="modulepreload" href="src/ui/journeyResults.js">
   <link rel="modulepreload" href="src/ui/layout.js">
   <link rel="modulepreload" href="src/ui/levelBadge.js">
+  <link rel="modulepreload" href="src/ui/mascot/bindMascot.js">
+  <link rel="modulepreload" href="src/ui/mascot/mascotLines.js">
+  <link rel="modulepreload" href="src/ui/mascot/mascotSvg.js">
   <link rel="modulepreload" href="src/ui/menuNav.js">
   <link rel="modulepreload" href="src/ui/modeCards/bindCardTilt.js">
   <link rel="modulepreload" href="src/ui/modeCards/launchCard.js">
@@ -584,6 +591,7 @@
   <link rel="modulepreload" href="src/ui/modeCards/modeCardHtml.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeIcons.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeStyle.js">
+  <link rel="modulepreload" href="src/ui/modeCards/portal.js">
   <link rel="modulepreload" href="src/ui/modeMenu.js">
   <link rel="modulepreload" href="src/ui/nav/navHandlers.js">
   <link rel="modulepreload" href="src/ui/nav/navItems.js">
@@ -704,6 +712,7 @@
         <div class="board-frame" aria-hidden="true"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i><i class="sheen" id="board-sheen"></i></div>
 
         <div class="overlay" id="ov-menu">
+          <canvas class="menu-sky" id="menu-sky" aria-hidden="true"></canvas>
           <canvas class="menu-scene" id="menu-scene" aria-hidden="true"></canvas>
           <div class="card home">
             <section class="home-hero">
@@ -711,6 +720,7 @@
               <canvas class="logo3d" id="logo3d" aria-hidden="true"></canvas>
               <p class="tagline">Encaja la luz. <b>Rompe el prisma.</b></p>
               <div class="hero-play">
+                <button class="mascot" id="mascot" aria-label="Pris, tu compañera"></button>
                 <button class="play-btn" id="btn-play" autofocus>
                   <span class="play-glow" aria-hidden="true"></span>
                   <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>

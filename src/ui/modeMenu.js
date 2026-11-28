@@ -18,6 +18,7 @@ import { bindPlayButton, refreshPlayButton } from './home/playButton.js';
 import { refreshPlayerChip } from './home/playerChip.js';
 import { watchAmbience } from './home/watchAmbience.js';
 import { focusNote } from './home/focusNote.js';
+import { bindMenuMascot } from './mascot/bindMascot.js';
 import { totalStars, maxStars } from '../journey/progress/stars.js';
 import { getJourney } from '../journey/progress/journeyStore.js';
 
@@ -41,12 +42,17 @@ export function bindModeMenu() {
   swipeFamilies(list);
   bindPlayButton();
   watchAmbience();
+  bindMenuMascot();
   list.addEventListener('click', (e) => {
     if (list.dataset.swiped) return;
     const b = e.target.closest('button[data-mode]'); // body también lleva data-mode
-    if (b) { menuChord(); launchCard(b, () => (getMode(b.dataset.mode).opensMap ? openJourney() : startGame(b.dataset.mode))); }
+    if (b) {
+      menuChord();
+      const map = getMode(b.dataset.mode).opensMap;
+      launchCard(b, () => (map ? openJourney() : startGame(b.dataset.mode)), { to: map ? 'screen' : 'board' });
+    }
     const pz = e.target.closest('[data-open-puzzles]');
-    if (pz) launchCard(pz, () => { playSfx('ui'); pushOverlay('ov-puzzles'); });
+    if (pz) launchCard(pz, () => { playSfx('ui'); pushOverlay('ov-puzzles'); }, { to: 'screen' });
   });
   // con ratón, pasar por encima de una tarjeta suena como moverse con el mando
   list.addEventListener('pointerover', (e) => {

@@ -10,6 +10,13 @@ export function drawScene(s, time) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
   const beat = 1 + musicPulse() * 0.08;
+  const f = s.focus;
+  if (f.amt > 0.02) { // luz suave del color de lo elegido
+    const g = glowSprite(f.color), gs = Math.min(w, h) * 0.9;
+    ctx.globalAlpha = 0.22 * f.amt;
+    ctx.drawImage(g, f.x - gs / 2, f.y - gs / 2, gs, gs);
+    ctx.globalAlpha = 1;
+  }
   for (const p of s.pieces) {
     const cell = Math.round(8 + p.z * 14);
     const px = Math.round(cell * dpr);

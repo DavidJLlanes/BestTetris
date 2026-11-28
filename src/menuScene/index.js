@@ -3,6 +3,8 @@ import { stepScene } from './stepScene.js';
 import { drawScene } from './drawScene.js';
 import { decor } from '../decor/state.js';
 import { QUALITY } from '../config/decor.js';
+import { watchSceneFocus } from './watchFocus.js';
+import { watchMenuSky } from './paintSky.js';
 
 /** Piezas en pantalla según la calidad (en baja, la escena queda quieta y casi vacía). */
 const COUNT = { high: 22, medium: 14, low: 6 };
@@ -42,5 +44,7 @@ export function startMenuScene() {
   new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('visibilitychange', sync);
   addEventListener('resize', () => { if (scene.running) size(); });
+  watchSceneFocus();
+  watchMenuSky();
   sync();
 }
