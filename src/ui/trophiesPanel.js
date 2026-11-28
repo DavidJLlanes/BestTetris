@@ -9,7 +9,7 @@ function card(a, date) {
   const tier = TIERS[a.tier];
   const hidden = a.secret && !date;
   return `<div class="trophy ${date ? 'got' : 'locked'}" style="--tier:${tier.color}">
-    <span class="trophy-icon">${hidden ? '?' : a.icon}</span>
+    <span class="trophy-icon">${hidden ? '?' : `<img src="assets/achievements/${a.id}.webp" alt="" loading="lazy">`}</span>
     <span class="trophy-text"><b>${hidden ? 'Logro secreto' : a.name}</b><small>${hidden ? 'Sigue jugando para descubrirlo' : a.desc}</small></span>
     <span class="trophy-tier" style="color:${RARITY[a.tier].color}">${date ? date : RARITY[a.tier].name}</span>
   </div>`;

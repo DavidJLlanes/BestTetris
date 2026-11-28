@@ -6,6 +6,8 @@
 .trophy-list h4 { margin: 10px 0 2px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
 .trophy { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
 .trophy-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #120c33; background: radial-gradient(circle at 35% 30%, #fff, var(--tier) 45%, color-mix(in srgb, var(--tier) 50%, #000)); }
+.trophy-icon img, .toast-icon img { width: 100%; height: 100%; object-fit: contain; }
+.trophy-icon:has(img), .toast-icon:has(img) { background: none; }
 .trophy-text b { display: block; font-size: 13px; }
 .trophy-text small { font-size: 11px; color: var(--muted); }
 .trophy-tier { font-size: 10px; color: var(--tier); text-transform: uppercase; letter-spacing: .08em; }

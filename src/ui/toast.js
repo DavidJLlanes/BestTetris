@@ -19,7 +19,7 @@ function next() {
   const el = document.createElement('div');
   el.className = 'toast';
   el.style.setProperty('--tier', color);
-  el.innerHTML = `<span class="toast-icon">${a.icon}</span><span class="toast-text"><small>${kicker}</small><b>${a.name}</b><em>${a.desc}</em></span>`;
+  el.innerHTML = `<span class="toast-icon"><img src="assets/achievements/${a.id}.webp" alt=""></span><span class="toast-text"><small>${kicker}</small><b>${a.name}</b><em>${a.desc}</em></span>`;
   $('toasts').appendChild(el);
   playSfx('achievement', { tier: a.tier });
   vibrate([10, 40, 10]);

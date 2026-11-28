@@ -17,7 +17,7 @@ export async function buildCard() {
   await drawCardHeader(ctx, d.identity, d.progress.rank.color);
   drawCardRank(ctx, d.progress, 560);
   drawCardStats(ctx, d.stats, 600);
-  drawCardTrophies(ctx, d.tierCounts, 790);
+  await drawCardTrophies(ctx, d.tierCounts, 790);
   drawCardRecords(ctx, d.records, 1040);
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(236,235,255,0.55)';
