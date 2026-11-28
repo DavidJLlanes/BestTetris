@@ -1,0 +1,22 @@
+/*
+ * Ficha del jugador en la barra superior: anillo de nivel que se llena con la experiencia (color
+ * del rango), racha de días con su llama y, en pantallas anchas, lo que falta para el siguiente nivel.
+ */
+.avatar-ring {
+  --lv: 0; flex: none; display: grid; padding: 2.5px; border-radius: 50%;
+  background: conic-gradient(var(--rank, var(--accent2)) calc(var(--lv) * 1turn), rgba(255, 255, 255, .14) 0);
+}
+.avatar-ring .avatar { box-shadow: 0 0 0 2px #0b0820; }
+.badge { max-width: 46%; }
+.badge-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.badge-streak { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 900; color: #ffb13d; }
+.badge-streak svg { width: 11px; height: 11px; }
+.badge-streak.cold { color: var(--muted); }
+.badge-streak[hidden] { display: none; }
+.badge-next {
+  display: none; flex: none; margin-left: 4px; padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+  font-size: 11px; font-weight: 700; color: var(--next, var(--accent2));
+  background: color-mix(in srgb, var(--next, var(--accent2)) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--next, var(--accent2)) 38%, transparent);
+}
+@media (min-width: 900px) { body:has(#ov-menu:not([hidden])) .badge-next { display: block; } }

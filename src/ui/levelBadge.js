@@ -4,6 +4,7 @@ import { getProfile } from '../storage/profile.js';
 import { levelFromXp } from '../progress/levels.js';
 import { rankFor } from '../progress/ranks.js';
 import { showToast } from './toast.js';
+import { refreshPlayerChip } from './home/playerChip.js';
 
 /** Nivel y rango junto al avatar; el anillo del avatar toma el color del rango. */
 export function refreshLevelBadge() {
@@ -11,6 +12,7 @@ export function refreshLevelBadge() {
   const rank = rankFor(level);
   $('badge-level').textContent = `Nv ${level} · ${rank.name}`;
   document.documentElement.style.setProperty('--rank', rank.color);
+  refreshPlayerChip();
 }
 
 export function bindLevelBadge() {

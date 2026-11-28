@@ -1,3 +1,5 @@
+import { drawBeam, drawPrism } from './drawBeam.js';
+
 /**
  * Pinta el logotipo como cubos de verdad: cada bloque gira con el conjunto, se proyecta en
  * perspectiva y sus caras visibles se iluminan según hacia dónde miran (luz arriba-izquierda-delante).
@@ -40,8 +42,12 @@ export function drawLogo(L) {
     const p = rot([b.hx + b.ax + b.d[0], b.hy + b.ay + b.d[1], b.hz + b.az + b.d[2]]);
     return { b, p };
   }).sort((a, b) => b.p[2] - a.p[2]);
+  const prism = items.find((it) => it.b.prism);
+  const pp = prism && proj(prism.p);
+  if (pp) drawBeam(ctx, w, h, pp, k, L.glow ?? 1);
 
   for (const { b, p } of items) {
+    if (b.prism) continue;
     for (let i = 0; i < faces.length; i++) {
       const f = faces[i];
       const view = [-p[0], -p[1], -cam - p[2]];
@@ -63,4 +69,5 @@ export function drawLogo(L) {
       }
     }
   }
+  if (pp) drawPrism(ctx, pp, (k * cam) / (cam + prism.p[2]));
 }

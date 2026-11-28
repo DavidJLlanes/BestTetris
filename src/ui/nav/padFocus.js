@@ -1,4 +1,4 @@
-import { playSfx } from '../../audio/index.js';
+import { focusNote } from '../home/focusNote.js';
 
 /**
  * Enfoca un elemento elegido con mando o flechas y lo deja a la vista. La clase pad-nav en
@@ -9,7 +9,7 @@ export function padFocus(el, sound = true) {
   document.documentElement.classList.add('pad-nav');
   el.focus({ preventScroll: true });
   el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-  if (sound) playSfx('focus');
+  if (sound) focusNote(el);
 }
 
 /** Al tocar la pantalla o usar el ratón, fuera el aro de foco. */

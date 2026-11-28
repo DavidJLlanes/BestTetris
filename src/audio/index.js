@@ -10,3 +10,6 @@ export { duckMusic } from './music/duckMusic.js';
 export function setVolumes(music, sfx) { audio.musicVol = music; audio.sfxVol = sfx; applyVolumes(); }
 export function setMuted(m) { audio.muted = m; applyVolumes(); }
 export function isMuted() { return audio.muted; }
+export { startMenuAmbience, stopMenuAmbience, menuAmbienceOn } from './ambient/menuAmbience.js';
+export { menuNote, menuChord } from './ambient/menuNote.js';
+export { setMenuKey } from './ambient/menuKey.js';

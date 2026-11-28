@@ -1,16 +1,20 @@
 import { GLYPHS, WORD, ROWS } from './font.js';
+import { COLORS } from '../config/colors.js';
 
-// Colores de la marca a lo largo del nombre: cian → violeta → rosa → oro
-const STOPS = [[70, 230, 255], [169, 139, 255], [255, 79, 216], [255, 211, 79]];
+const TYPES = ['I', 'J', 'T', 'Z', 'L', 'O', 'S']; // los colores de las piezas, como un espectro
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
-function brand(k) {
-  const f = k * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(f)), u = f - i;
-  return STOPS[i].map((c, j) => Math.round(c + (STOPS[i + 1][j] - c) * u));
+/** Color del espectro en k (0..1) a lo largo del nombre, mezclando los colores de las piezas. */
+function spectrum(k) {
+  const f = k * (TYPES.length - 1), i = Math.min(TYPES.length - 2, Math.floor(f)), u = f - i;
+  const a = hex(COLORS[TYPES[i]][0]), b = hex(COLORS[TYPES[i + 1]][0]);
+  return a.map((c, j) => Math.round(c + (b[j] - c) * u));
 }
 
 /**
- * Bloques del logotipo, centrados en el origen (unidades = un bloque).
- * Cada uno guarda su letra, su color y un desplazamiento con muelle (para apartarlo al tocar).
+ * Bloques del logotipo, centrados en el origen (unidades = un bloque). Cada uno guarda su letra,
+ * su color y un desplazamiento con muelle (para apartarlo al tocar). El punto de la «i» es el
+ * prisma: un bloque de cristal blanco que el dibujo trata aparte.
  */
 export function buildBlocks() {
   const blocks = [];
@@ -19,9 +23,10 @@ export function buildBlocks() {
   [...WORD].forEach((ch, letter) => {
     const g = GLYPHS[ch];
     g.forEach((row, y) => [...row].forEach((v, x) => {
-      if (v !== '1') return;
-      const hx = col + x - (cols - 1) / 2, hy = y - (ROWS - 1) / 2;
-      blocks.push({ hx, hy, hz: 0, letter, rgb: brand((col + x) / (cols - 1)), d: [0, 0, 0], v: [0, 0, 0], dir: null });
+      if (v === '.') return;
+      const prism = v === 'p';
+      const hx = col + x + (prism ? 0.5 : 0) - (cols - 1) / 2, hy = y - (ROWS - 1) / 2;
+      blocks.push({ hx, hy, hz: 0, letter, prism, rgb: prism ? [236, 240, 255] : spectrum((col + x) / (cols - 1)), d: [0, 0, 0], v: [0, 0, 0], dir: null });
     }));
     col += g[0].length + 1;
   });

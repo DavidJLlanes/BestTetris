@@ -15,7 +15,7 @@ function size(canvas, model) {
   L.dpr = Math.min(window.devicePixelRatio || 1, decor.quality === 'high' ? 3 : 2);
   L.w = r.width; L.h = r.height;
   canvas.width = Math.round(r.width * L.dpr); canvas.height = Math.round(r.height * L.dpr);
-  L.k = Math.min((L.w * 0.9) / (model.cols + 2), (L.h * 0.62) / model.rows);
+  L.k = Math.min((L.w * 0.92) / (model.cols + 1), (L.h * 0.78) / model.rows);
 }
 
 /** Elige uno de los 5 movimientos al azar, sin repetir el anterior (o el pedido, para pruebas). */

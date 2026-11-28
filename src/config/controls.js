@@ -15,7 +15,7 @@ export const PAD_MAP = [
 ];
 
 /** Mando en menús. */
-export const PAD_MENU = { up: 12, down: 13, left: 14, right: 15, confirm: 0, back: 1, start: 9 };
+export const PAD_MENU = { up: 12, down: 13, left: 14, right: 15, confirm: 0, back: 1, start: 9, prevTab: 4, nextTab: 5 };
 
 export const STICK = { deadzone: 0.5, softDrop: 0.6, up: 0.75 };
 export const MENU_REPEAT = { first: 0.35, next: 0.1 };

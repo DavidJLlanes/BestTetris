@@ -1,14 +1,20 @@
 import { modeIcon } from './modeIcons.js';
 import { modeStyle } from './modeStyle.js';
+import { modeArtSvg } from './modeArtSvg.js';
+import { familyOf } from '../../config/families.js';
 
-/** Una tarjeta de modo: cristal con el color del modo, icono propio, textos e insignia de récord. */
+/**
+ * Una tarjeta de modo, tipo póster: icono y nombre arriba, la descripción, la insignia de récord
+ * y la ilustración del modo abajo a la derecha. Lleva su familia para el menú por pestañas.
+ */
 export function modeCardHtml({ id, name, description, attrs = `data-mode="${id}"`, best = `data-best="${id}"`, featured = false, ribbon = '' }, i) {
   const [c1, c2, anim] = modeStyle(id);
   return `
-    <button class="mode${featured ? ' featured' : ''}" ${attrs} data-anim="${anim}" style="--c1:${c1};--c2:${c2};--i:${i}">
+    <button class="mode${featured ? ' featured' : ''}" ${attrs} data-family="${familyOf(id)}" data-anim="${anim}" style="--c1:${c1};--c2:${c2};--i:${i}">
       <span class="mode-glow" aria-hidden="true"></span>
-      <span class="mode-icon">${modeIcon(id)}</span>
-      <span class="mode-name">${name}${ribbon ? `<em class="mode-ribbon">${ribbon}</em>` : ''}</span>
+      ${modeArtSvg(id)}
+      <span class="mode-head"><span class="mode-icon">${modeIcon(id)}</span><span class="mode-name">${name}</span></span>
+      ${ribbon ? `<em class="mode-ribbon">${ribbon}</em>` : ''}
       <small class="mode-desc">${description}</small>
       <small class="mode-best" ${best}></small>
       <span class="mode-sheen" aria-hidden="true"></span>

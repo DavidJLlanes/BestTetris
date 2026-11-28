@@ -3,43 +3,66 @@ import { MODES, getMode } from '../modes/registry.js';
 import { openJourney } from '../journey/ui/openJourney.js';
 import { bestLabel } from '../storage/records.js';
 import { onOpen, pushOverlay } from './overlays.js';
-import { playSfx } from '../audio/index.js';
+import { playSfx, menuChord } from '../audio/index.js';
 import { getProfile } from '../storage/profile.js';
 import { ALL_PUZZLES } from '../puzzles/registry.js';
 import { startGame } from '../app/startGame.js';
 import { load } from '../storage/store.js';
+import { FAMILIES } from '../config/families.js';
 import { modeCardHtml } from './modeCards/modeCardHtml.js';
 import { bindCardTilt } from './modeCards/bindCardTilt.js';
 import { launchCard } from './modeCards/launchCard.js';
+import { bindFamilyTabs } from './home/familyTabs.js';
+import { swipeFamilies } from './home/swipeFamilies.js';
+import { bindPlayButton, refreshPlayButton } from './home/playButton.js';
+import { refreshPlayerChip } from './home/playerChip.js';
+import { watchAmbience } from './home/watchAmbience.js';
+import { focusNote } from './home/focusNote.js';
+import { totalStars, maxStars } from '../journey/progress/stars.js';
+import { getJourney } from '../journey/progress/journeyStore.js';
 
 const FEATURED = 'journey'; // el modo destacado del menú
 const BADGE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5h16M4.5 16 3 7l5 4 4-7 4 7 5-4-1.5 9z" fill="currentColor"/></svg>';
+const PUZZLES = { id: 'puzzles', name: 'Puzles', description: 'Retos con solución, entrenador y editor', attrs: 'data-open-puzzles', best: 'id="puzzle-count"' };
 
-/** Genera las tarjetas de modo a partir del registro: un modo nuevo aparece solo. */
+/** Modos en el orden de sus familias (un modo nuevo que no esté en ninguna va al final). */
+function ordered() {
+  const all = [...MODES, PUZZLES];
+  const listed = FAMILIES.flatMap((f) => f.modes).map((id) => all.find((m) => m.id === id)).filter(Boolean);
+  return [...listed, ...all.filter((m) => !listed.includes(m))];
+}
+
+/** Pantalla principal: botón Jugar, pestañas de familias y tarjetas de modo generadas del registro. */
 export function bindModeMenu() {
   const list = $('mode-list');
-  const first = MODES.filter((m) => m.id === 'tutorial' || m.id === FEATURED).sort((a) => (a.id === 'tutorial' ? -1 : 1));
-  const ordered = [...first, ...MODES.filter((m) => !first.includes(m))];
-  list.innerHTML = ordered.map((m, i) => modeCardHtml({ ...m, featured: m.id === FEATURED, ribbon: m.id === FEATURED ? 'Recomendado' : '' }, i)).join('')
-    + modeCardHtml({ id: 'puzzles', name: 'Puzles', description: 'Retos con solución, entrenador y editor', attrs: 'data-open-puzzles', best: 'id="puzzle-count"' }, ordered.length);
+  list.innerHTML = ordered().map((m, i) => modeCardHtml({ ...m, featured: m.id === FEATURED, ribbon: m.id === FEATURED ? 'Recomendado' : '' }, i)).join('');
+  bindFamilyTabs();
   bindCardTilt(list);
+  swipeFamilies(list);
+  bindPlayButton();
+  watchAmbience();
   list.addEventListener('click', (e) => {
+    if (list.dataset.swiped) return;
     const b = e.target.closest('button[data-mode]'); // body también lleva data-mode
-    if (b) launchCard(b, () => (getMode(b.dataset.mode).opensMap ? openJourney() : startGame(b.dataset.mode)));
+    if (b) { menuChord(); launchCard(b, () => (getMode(b.dataset.mode).opensMap ? openJourney() : startGame(b.dataset.mode))); }
     const pz = e.target.closest('[data-open-puzzles]');
     if (pz) launchCard(pz, () => { playSfx('ui'); pushOverlay('ov-puzzles'); });
+  });
+  // con ratón, pasar por encima de una tarjeta suena como moverse con el mando
+  list.addEventListener('pointerover', (e) => {
+    const c = e.pointerType === 'mouse' && e.target.closest('.mode');
+    if (c && !c.contains(e.relatedTarget)) focusNote(c, true);
   });
   onOpen('ov-menu', () => {
     const solved = getProfile().puzzles;
     const n = ALL_PUZZLES.filter((p) => solved[p.id] !== undefined).length;
     $('puzzle-count').innerHTML = n ? `${BADGE}${n}/${ALL_PUZZLES.length}` : '';
-    const tut = list.querySelector('[data-mode=tutorial]');
-    const suggest = !load('tutorialDone', false);
-    tut.classList.toggle('suggested', suggest);
-    tut.classList.toggle('wide', suggest);
+    list.querySelector('[data-mode=tutorial]').classList.toggle('suggested', !load('tutorialDone', false));
     list.querySelectorAll('[data-best]').forEach((el) => {
-      const best = bestLabel(el.dataset.best);
+      const best = el.dataset.best === FEATURED ? `${totalStars(getJourney())}/${maxStars()}` : bestLabel(el.dataset.best);
       el.innerHTML = best === '—' ? '' : `${BADGE}${best}`;
     });
+    refreshPlayButton();
+    refreshPlayerChip();
   });
 }

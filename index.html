@@ -42,6 +42,8 @@
   <link rel="stylesheet" href="styles/journey-map.css">
   <link rel="stylesheet" href="styles/journey-cards.css">
   <link rel="stylesheet" href="styles/tablet.css">
+  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/player-chip.css">
   <script type="module" src="src/boot.js"></script>
   <!-- modulepreload:start (generado: npm run preload) -->
   <link rel="modulepreload" href="src/achievements/catalog/journey.js">
@@ -82,6 +84,9 @@
   <link rel="modulepreload" href="src/app/startGame.js">
   <link rel="modulepreload" href="src/app/state.js">
   <link rel="modulepreload" href="src/app/toggleMute.js">
+  <link rel="modulepreload" href="src/audio/ambient/menuAmbience.js">
+  <link rel="modulepreload" href="src/audio/ambient/menuKey.js">
+  <link rel="modulepreload" href="src/audio/ambient/menuNote.js">
   <link rel="modulepreload" href="src/audio/audioSession.js">
   <link rel="modulepreload" href="src/audio/context.js">
   <link rel="modulepreload" href="src/audio/index.js">
@@ -111,8 +116,10 @@
   <link rel="modulepreload" href="src/config/controls.js">
   <link rel="modulepreload" href="src/config/decor.js">
   <link rel="modulepreload" href="src/config/defaults.js">
+  <link rel="modulepreload" href="src/config/families.js">
   <link rel="modulepreload" href="src/config/gestures.js">
   <link rel="modulepreload" href="src/config/kicks.js">
+  <link rel="modulepreload" href="src/config/modeArt.js">
   <link rel="modulepreload" href="src/config/palettes.js">
   <link rel="modulepreload" href="src/config/rules.js">
   <link rel="modulepreload" href="src/config/scoring.js">
@@ -337,6 +344,7 @@
   <link rel="modulepreload" href="src/journey/watchJourney.js">
   <link rel="modulepreload" href="src/logo3d/animations.js">
   <link rel="modulepreload" href="src/logo3d/buildBlocks.js">
+  <link rel="modulepreload" href="src/logo3d/drawBeam.js">
   <link rel="modulepreload" href="src/logo3d/drawLogo.js">
   <link rel="modulepreload" href="src/logo3d/font.js">
   <link rel="modulepreload" href="src/logo3d/index.js">
@@ -552,6 +560,13 @@
   <link rel="modulepreload" href="src/ui/fields/scrollParent.js">
   <link rel="modulepreload" href="src/ui/fullscreen.js">
   <link rel="modulepreload" href="src/ui/gameOverPanel.js">
+  <link rel="modulepreload" href="src/ui/home/familyTabs.js">
+  <link rel="modulepreload" href="src/ui/home/focusNote.js">
+  <link rel="modulepreload" href="src/ui/home/heroSky.js">
+  <link rel="modulepreload" href="src/ui/home/playButton.js">
+  <link rel="modulepreload" href="src/ui/home/playerChip.js">
+  <link rel="modulepreload" href="src/ui/home/swipeFamilies.js">
+  <link rel="modulepreload" href="src/ui/home/watchAmbience.js">
   <link rel="modulepreload" href="src/ui/hud.js">
   <link rel="modulepreload" href="src/ui/identityBadge.js">
   <link rel="modulepreload" href="src/ui/install/canFullscreen.js">
@@ -565,6 +580,7 @@
   <link rel="modulepreload" href="src/ui/menuNav.js">
   <link rel="modulepreload" href="src/ui/modeCards/bindCardTilt.js">
   <link rel="modulepreload" href="src/ui/modeCards/launchCard.js">
+  <link rel="modulepreload" href="src/ui/modeCards/modeArtSvg.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeCardHtml.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeIcons.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeStyle.js">
@@ -656,7 +672,7 @@
 
   <div id="app">
     <header class="topbar">
-      <button class="badge" id="badge" aria-label="Perfil"><span class="avatar" id="badge-avatar"></span><span class="badge-text"><span class="badge-name" id="badge-name"></span><small class="badge-level" id="badge-level"></small></span></button>
+      <button class="badge" id="badge" aria-label="Perfil"><span class="avatar-ring" id="badge-ring"><span class="avatar" id="badge-avatar"></span></span><span class="badge-text"><span class="badge-name" id="badge-name"></span><span class="badge-line"><small class="badge-level" id="badge-level"></small><small class="badge-streak" id="badge-streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.8 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.3-.1 2 .7 3.3 2 3.8-.6-3.6.4-6.6.9-9.5z" fill="currentColor"/></svg><b></b></small></span></span><small class="badge-next" id="badge-next"></small></button>
       <div class="logo">BestTris</div>
       <div class="topbar-actions">
         <button class="icon-btn update-btn" id="btn-update" title="Actualizar a la última versión" aria-label="Actualizar a la última versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.6 4.2v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -689,20 +705,35 @@
 
         <div class="overlay" id="ov-menu">
           <canvas class="menu-scene" id="menu-scene" aria-hidden="true"></canvas>
-          <div class="card">
-            <h1 class="title sr-only">BestTris</h1>
-            <canvas class="logo3d" id="logo3d" aria-hidden="true"></canvas>
-            <p class="subtitle">Encaja la luz. Rompe el prisma.</p>
-            <div class="mode-grid" id="mode-list"></div>
-            <div class="menu-row">
-              <button class="btn ghost" data-open="ov-trophies">Trofeos</button>
-              <button class="btn ghost" data-open="ov-profile">Perfil</button>
-              <button class="btn ghost" data-open="ov-records">Récords</button>
-              <button class="btn ghost vs-entry" data-open="ov-versus">2 jugadores</button>
-              <button class="btn ghost" data-open="ov-settings">Ajustes</button>
-              <button class="btn ghost" data-open="ov-help">Controles</button>
-              <button class="btn ghost" id="btn-install" hidden>Instalar</button>
-            </div>
+          <div class="card home">
+            <section class="home-hero">
+              <h1 class="title sr-only">BestTris</h1>
+              <canvas class="logo3d" id="logo3d" aria-hidden="true"></canvas>
+              <p class="tagline">Encaja la luz. <b>Rompe el prisma.</b></p>
+              <div class="hero-play">
+                <button class="play-btn" id="btn-play" autofocus>
+                  <span class="play-glow" aria-hidden="true"></span>
+                  <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+                  <span class="play-text"><b>Jugar</b><small id="play-sub"></small></span>
+                  <span class="play-stars" id="play-stars"></span>
+                  <i class="play-bar" aria-hidden="true"><em id="play-bar"></em></i>
+                </button>
+              </div>
+              <button class="hero-sky" id="hero-sky" aria-label="Abrir el Viaje"></button>
+            </section>
+            <section class="home-modes" aria-label="Modos de juego">
+              <div class="families" id="families" role="tablist"></div>
+              <div class="mode-grid" id="mode-list"></div>
+            </section>
+            <nav class="home-links">
+              <button class="home-link" data-open="ov-trophies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trofeos</span></button>
+              <button class="home-link" data-open="ov-profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Perfil</span></button>
+              <button class="home-link" data-open="ov-records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Récords</span></button>
+              <button class="home-link vs-entry" data-open="ov-versus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17.5 14.5a5.5 5.5 0 0 1 4 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 jugadores</span></button>
+              <button class="home-link" data-open="ov-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5l1.6 1-2 3.4-1.8-.6a7 7 0 0 1-2 1.2L15 20.5h-4l-.3-2a7 7 0 0 1-2-1.2l-1.8.6-2-3.4 1.6-1a7 7 0 0 1 0-3l-1.6-1 2-3.4 1.8.6a7 7 0 0 1 2-1.2L11 3.5h4l.3 2a7 7 0 0 1 2 1.2l1.8-.6 2 3.4-1.6 1a7 7 0 0 1 0 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ajustes</span></button>
+              <button class="home-link" data-open="ov-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-1a4 4 0 0 1 4-4zM8 11.5v3M6.5 13h3M16 12.5h.01M18 14h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Controles</span></button>
+              <button class="home-link" id="btn-install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Instalar</span></button>
+            </nav>
           </div>
         </div>
 

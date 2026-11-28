@@ -22,7 +22,7 @@ const { chromium, devices } = require('playwright');
     // los márgenes simulados se leen con la sonda de safeArea: se sustituye env() por variables
     await p.route('**/src/util/safeArea.js', (r) => r.fulfill({ contentType: 'text/javascript', body: `export function safeArea(){return {top:${top},bottom:${bot},left:0,right:0};}` }));
     await p.goto('http://localhost:8123/'); await p.waitForTimeout(800);
-    await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
+    await p.click('[data-family=clasicos]'); await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
     const r = await p.evaluate(() => { const q = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
       return { top: q('.topbar'), board: q('#board'), hold: q('.hold-box'), next: q('.next-box'), touch: q('#touch'), sw: document.documentElement.scrollWidth }; });
     // lo visible en coordenadas de la página es la franja [margen superior, margen superior + alto visible]

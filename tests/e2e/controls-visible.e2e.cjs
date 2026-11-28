@@ -19,7 +19,7 @@ const clear = (r, top, bottom) => r && r.top >= top - 1 && r.bottom <= bottom + 
     const p = await ctx.newPage();
     await p.goto('http://localhost:8123/');
     await p.waitForTimeout(700);
-    await p.click('button[data-mode=marathon]');
+    await p.click('[data-family=clasicos]'); await p.click('button[data-mode=marathon]');
     await p.waitForTimeout(2600);
     // Safari esconde y enseña su barra, y la página se desplaza; al final, márgenes seguros
     // grandes arriba y abajo (isla dinámica y barra flotante de iOS 26)

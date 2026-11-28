@@ -29,7 +29,7 @@ const CASES = [
     const menu = await p.evaluate(() => {
       const ov = document.getElementById('ov-menu'); const bg = getComputedStyle(ov).backgroundImage + getComputedStyle(ov).backgroundColor;
       const card = ov.querySelector('.card').getBoundingClientRect();
-      const broken = [...document.querySelectorAll('#mode-list .mode')].filter((m) => { const r = m.getBoundingClientRect(); const n = m.querySelector('.mode-name').getBoundingClientRect(); const i = m.querySelector('.mode-icon').getBoundingClientRect(); return !n.width || !i.width || n.right > r.right + 1 || r.right > card.right + 1; }).map((m) => m.dataset.mode || 'puzles');
+      const broken = [...document.querySelectorAll('#mode-list .mode:not([hidden])')].filter((m) => { const r = m.getBoundingClientRect(); const n = m.querySelector('.mode-name').getBoundingClientRect(); const i = m.querySelector('.mode-icon').getBoundingClientRect(); return !n.width || !i.width || n.right > r.right + 1 || r.right > card.right + 1; }).map((m) => m.dataset.mode || 'puzles');
       return { opaque: /gradient/.test(bg), broken };
     });
     if (!menu.opaque) bad.push(`${name}: menú transparente`);

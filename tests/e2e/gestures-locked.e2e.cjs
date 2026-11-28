@@ -13,7 +13,7 @@ const W = 440, H = 733;
   const ctx = await b.newContext({ viewport: { width: W, height: H }, screen: { width: W, height: 956 }, isMobile: true, hasTouch: true, userAgent: devices['iPhone 13'].userAgent });
   const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);
   await p.goto('http://localhost:8123/'); await p.waitForTimeout(800);
-  await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
+  await p.click('[data-family=clasicos]'); await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
   const drag = async (pts, to, steps = 6) => {
     await touch('touchStart', pts);

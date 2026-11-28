@@ -8,7 +8,7 @@ const { chromium, devices } = require('playwright');
   const b = await chromium.launch(); let fail = 0;
   const p = await (await b.newContext({ viewport: { width: 440, height: 733 }, screen: { width: 440, height: 956 }, isMobile: true, hasTouch: true, userAgent: devices['iPhone 13'].userAgent })).newPage();
   await p.goto('http://localhost:8123/'); await p.waitForTimeout(800);
-  await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
+  await p.click('[data-family=clasicos]'); await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
   await p.evaluate(() => { const c = document.getElementById('board'); window.__clears = 0; const d = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'width'); Object.defineProperty(c, 'width', { get() { return d.get.call(this); }, set(v) { window.__clears++; d.set.call(this, v); } }); });
   const st = () => p.evaluate(async () => { const { app } = await import('/src/app/state.js'); const g = app.game; return { t: g.cur.type, x: g.cur.x, y: g.cur.y, r: g.cur.rot, hold: g.hold }; });
   const checks = {
