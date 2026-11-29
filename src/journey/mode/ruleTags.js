@@ -2,6 +2,7 @@
 export function ruleTags(level) {
   const s = level.spec, r = s.rules || {}, b = s.board || {}, tags = [];
   if (r.rotate === false) tags.push(['↻̸', 'Sin girar']);
+  if (r.pieces) tags.push(['◇', `Solo ${[...r.pieces].join(' ')}`]);
   if (r.hold === false) tags.push(['⊘', 'Sin reserva']);
   if (r.holdLimit != null) tags.push(['⊙', `Reserva ${r.holdLimit} ${r.holdLimit === 1 ? 'vez' : 'veces'}`]);
   if (r.stackAlpha != null) tags.push(['◐', 'Niebla']);

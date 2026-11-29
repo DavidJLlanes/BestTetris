@@ -16,5 +16,6 @@ export const DEFAULT_RULES = {
   stackAlpha: 1,        // opacidad de los bloques fijos (modo sombra)
   rotate: true,         // false = las piezas no giran (retos del Viaje)
   holdLimit: null,      // reservas por partida (null = sin límite)
+  pieces: null,         // piezas que salen, p. ej. 'IOTJL' (null = las 7)
   star: false,          // momento estelar: medidor que se llena con líneas y congela el tiempo
 };

@@ -26,7 +26,8 @@ export function makeLevelMode(level, bag = []) {
     countdown: 3,
     powers: bag.length > 0,
     progressLabel: goal.label,
-    recordKey: () => `journey-${level.id}`,
+    // v: versión de las reglas; si cambian, la marca y el fantasma de antes ya no valen (otras piezas)
+    recordKey: () => `journey-${level.id}${level.spec.v ? `-v${level.spec.v}` : ''}`,
     bestLabel: () => bestLabelFor(level),
     scene: { id: `j-${t.id}`, name: t.name, colors: t.colors, particle: t.particle, tint: t.tint, style: t.style, transpose: t.transpose },
     rules: levelRules(level),

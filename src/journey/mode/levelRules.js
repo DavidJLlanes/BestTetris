@@ -10,6 +10,7 @@ export function levelRules(level) {
     star: false,
     hold: r.hold !== false,
     rotate: r.rotate !== false,
+    pieces: r.pieces ?? null,
     holdLimit: r.holdLimit ?? null,
     stackAlpha: r.stackAlpha ?? 1,
     timeLimit: level.spec.goal.type === 'survive' ? level.spec.goal.n : null,

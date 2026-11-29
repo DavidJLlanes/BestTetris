@@ -14,7 +14,7 @@ const noop = () => {};
 export function createGame(mode, { emit = noop, rng = null } = {}) {
   const rules = { ...DEFAULT_RULES, ...mode.rules };
   const random = rng || (mode.createRng ? mode.createRng() : Math.random);
-  const next = createBag(random);
+  const next = createBag(random, rules.pieces ? [...rules.pieces] : undefined);
   const g = {
     mode: mode.id,
     hooks: mode,
