@@ -5,6 +5,7 @@ import { pushOverlay, backOverlay } from './overlays.js';
 import { playAgain } from '../app/playAgain.js';
 import { resume, togglePause } from '../app/pause.js';
 import { goMenu } from '../app/goMenu.js';
+import { endGame } from '../app/endGame.js';
 import { toggleMute } from '../app/toggleMute.js';
 import { bindFullscreenButton } from './install/fullscreenButton.js';
 import { bindUpdateButton } from './updateButton.js';
@@ -18,6 +19,7 @@ export function bindButtons() {
   $('btn-restart').addEventListener('click', again);
   $('btn-again').addEventListener('click', again);
   $('btn-quit').addEventListener('click', goMenu);
+  $('btn-end').addEventListener('click', () => { playSfx('ui'); endGame(); });
   $('btn-menu').addEventListener('click', goMenu);
   $('btn-pause').addEventListener('click', () => { initAudio(); togglePause(); });
   $('btn-mute').addEventListener('click', () => { initAudio(); toggleMute(); });

@@ -4,6 +4,7 @@ import { RARITY } from '../progress/rarity.js';
 import { playSfx } from '../audio/index.js';
 import { vibrate } from '../input/haptics.js';
 import { rumble } from '../input/gamepad/rumble.js';
+import { toastIcon } from './toastIcon.js';
 
 const SHOW_MS = 3200;
 const queue = [];
@@ -16,6 +17,7 @@ function next() {
   const tier = TIERS[a.tier] || TIERS.gold;
   const color = a.color || tier.color;
   const kicker = a.kicker || `Logro desbloqueado · ${RARITY[a.tier].name}`;
+  if (!a.id) { show(a, color, kicker); return; } // aviso sin medalla: su icono es texto
   const img = new Image();
   img.src = `assets/achievements/${a.id}.webp`;
   // la medalla se descodifica antes de mostrarse: así nunca aparece el hueco vacío un instante
@@ -26,7 +28,7 @@ function show(a, color, kicker) {
   const el = document.createElement('div');
   el.className = 'toast';
   el.style.setProperty('--tier', color);
-  el.innerHTML = `<span class="toast-icon"><img src="assets/achievements/${a.id}.webp" alt=""></span><span class="toast-text"><small>${kicker}</small><b>${a.name}</b><em>${a.desc}</em></span>`;
+  el.innerHTML = `<span class="toast-icon">${toastIcon(a)}</span><span class="toast-text"><small>${kicker}</small><b>${a.name}</b><em>${a.desc}</em></span>`;
   $('toasts').appendChild(el);
   playSfx('achievement', { tier: a.tier });
   vibrate([10, 40, 10]);

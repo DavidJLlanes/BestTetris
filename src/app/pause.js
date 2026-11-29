@@ -4,6 +4,7 @@ import { showOverlay, hideOverlays } from '../ui/overlays.js';
 import { countdown } from '../ui/countdown.js';
 import { releaseAll } from '../input/state.js';
 import { saveProfile } from '../storage/profile.js';
+import { isEndless } from './isEndless.js';
 
 export function pause() {
   if (app.screen !== 'play' && app.screen !== 'countdown') return;
@@ -13,6 +14,7 @@ export function pause() {
   stopMusic();
   saveProfile();
   document.body.classList.add('is-paused'); // el tablero se aleja e inclina detrás del menú
+  document.getElementById('btn-end').hidden = !isEndless(app.game); // Zen y Deriva se terminan desde aquí
   showOverlay('ov-pause');
 }
 
