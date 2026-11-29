@@ -27,10 +27,8 @@ export function effectReactions() {
     }
     impact(Math.min(9, 2 + distance * 0.35), shakeOn());
   });
-  on('lock', ({ cells, hard, type }) => {
+  on('lock', ({ cells, hard }) => {
     fx.lockFlash = { cells, t: LOCK_FLASH_TIME };
-    const n = cells.length || 1, cx = cells.reduce((a, c) => a + c[0], 0) / n + 0.5, cy = cells.reduce((a, c) => a + c[1], 0) / n + 0.5;
-    fx.lockLight = { x: cx, y: cy - HIDDEN, color: COLORS[type][0], t: 0.45, life: 0.45 };
     if (!hard) impact(1.2, shakeOn());
   });
   on('clear', ({ rows, types }) => {

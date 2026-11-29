@@ -5,7 +5,6 @@ export const fx = {
   lockFlash: null,      // { cells, t }
   intro: null,          // { t }: el tablero se ensambla durante la cuenta atrás
   danger: 0,            // 0..1: pila cerca del techo (la pieza en juego tiembla)
-  lockLight: null,      // { x, y, color, t, life }: luz que suelta la pieza al fijarse sobre sus vecinas
   levelFlash: 0,        // 0..1
   bounce: { x: 0, v: 0 }, // rebote vertical del tablero, en píxeles
   shake: 0,             // temblor lateral residual

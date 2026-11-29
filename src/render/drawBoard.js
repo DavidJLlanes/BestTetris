@@ -20,7 +20,6 @@ import { drawRings } from './layers/drawRings.js';
 import { drawSweeps } from './layers/drawSweeps.js';
 import { drawStar } from './layers/drawStar.js';
 import { drawIntro } from './layers/drawIntro.js';
-import { drawPieceLight } from './layers/drawPieceLight.js';
 import { musicPulse } from '../audio/index.js';
 
 /** Compone el tablero por capas, de atrás hacia delante. */
@@ -48,7 +47,6 @@ export function drawBoard(g, settings, now) {
     if (g.hooks.drawLayer) g.hooks.drawLayer(ctx, g, now); // capas propias del modo (elementos del Viaje)
     drawStar(ctx, g, now);
     drawAfterimages(ctx);
-    drawPieceLight(ctx, g, settings);
     if (g.cur && !g.over) {
       drawTarget(ctx, g, now);
       if (settings.ghost && g.rules.ghost) drawGhost(ctx, g);
