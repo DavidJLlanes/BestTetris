@@ -1,0 +1,13 @@
+/*
+ * Tipografía única en todos los dispositivos: Inter (licencia OFL, servida desde el propio juego,
+ * sin pedir nada a terceros). Antes cada sistema ponía la suya (San Francisco, Roboto, Segoe) y
+ * las medidas cambiaban de uno a otro. Cifras de ancho fijo para que los números no bailen.
+ */
+@font-face {
+  font-family: "Inter BT";
+  src: url("../assets/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+:root { --font: "Inter BT", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.stat b, .result b, .mode-best, #s-score, #s-time, #s-lines, #s-level { font-variant-numeric: tabular-nums; }

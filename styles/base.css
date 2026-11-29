@@ -35,3 +35,6 @@ input, select, textarea { touch-action: manipulation; -webkit-user-select: text;
  */
 html.installed, html.installed body { height: var(--fill-h, 100%); }
 html.installed .aurora, html.installed .decor { bottom: auto; height: var(--fill-h, 100%); }
+
+/* Reducir efectos: fuera las animaciones de adorno y las transiciones largas */
+.calm *, .calm *::before, .calm *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }

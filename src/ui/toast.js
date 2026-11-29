@@ -16,6 +16,13 @@ function next() {
   const tier = TIERS[a.tier] || TIERS.gold;
   const color = a.color || tier.color;
   const kicker = a.kicker || `Logro desbloqueado · ${RARITY[a.tier].name}`;
+  const img = new Image();
+  img.src = `assets/achievements/${a.id}.webp`;
+  // la medalla se descodifica antes de mostrarse: así nunca aparece el hueco vacío un instante
+  Promise.race([img.decode ? img.decode().catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 350))]).then(() => show(a, color, kicker));
+}
+
+function show(a, color, kicker) {
   const el = document.createElement('div');
   el.className = 'toast';
   el.style.setProperty('--tier', color);

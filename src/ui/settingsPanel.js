@@ -4,6 +4,7 @@ import { saveSettings } from '../storage/settings.js';
 import { setVolumes, playSfx } from '../audio/index.js';
 import { applyTheme } from './themes/applyTheme.js';
 import { applyDecor } from '../decor/applyDecor.js';
+import { toggleCalm } from './toggleCalm.js';
 
 const SLIDERS = ['music', 'sfx', 'das', 'arr'];
 const CHECKS = ['ghost', 'shake', 'grid', 'haptics', 'colorblind', 'focus', 'slowmo', 'musical', 'particles', 'scenes'];
@@ -12,7 +13,8 @@ const CHECKS = ['ghost', 'shake', 'grid', 'haptics', 'colorblind', 'focus', 'slo
 export function bindSettingsPanel() {
   const s = app.settings;
   SLIDERS.forEach((k) => { $(`set-${k}`).value = s[k]; });
-  CHECKS.forEach((k) => { $(`set-${k}`).checked = s[k]; });
+  const sync = () => { CHECKS.forEach((k) => { $(`set-${k}`).checked = s[k]; }); $('set-calm').checked = !!s.calm; };
+  sync();
   const apply = () => {
     SLIDERS.forEach((k) => { s[k] = +$(`set-${k}`).value; });
     CHECKS.forEach((k) => { s[k] = $(`set-${k}`).checked; });
@@ -21,10 +23,12 @@ export function bindSettingsPanel() {
     setVolumes(s.music / 100, s.sfx / 100);
     applyTheme(s);
     document.body.classList.toggle('focus-mode', s.focus);
+    document.body.classList.toggle('calm', !!s.calm);
     applyDecor(s);
     saveSettings(s);
   };
   [...SLIDERS, ...CHECKS].forEach((k) => $(`set-${k}`).addEventListener('input', apply));
+  $('set-calm').addEventListener('input', () => { toggleCalm(s, $('set-calm').checked); sync(); apply(); });
   $('set-sfx').addEventListener('change', () => playSfx('rotate'));
   apply();
 }

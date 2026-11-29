@@ -13,7 +13,8 @@ export const DEFAULT_SETTINGS = {
   slowmo: true,
   musical: true,      // las jugadas tocan notas de la canción
   scenes: true,       // escenas que evolucionan durante la partida
-  particles: true,    // partículas, estelas, salpicaduras y cámara que respira
+  particles: true,
+  calm: false,        // reducir efectos: un solo interruptor que apaga temblor, cámara lenta, partículas y adornos animados    // partículas, estelas, salpicaduras y cámara que respira
   gems: 'prisma',     // tema de gemas (se desbloquean subiendo de nivel)
   bg: 'aurora',       // fondo
   musicStyle: 'cascada', // arreglo de la música

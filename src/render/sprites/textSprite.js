@@ -1,4 +1,4 @@
-const FONT = '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
+import { FONT } from '../../config/font.js';
 
 /** Rótulo con halo dibujado una sola vez en un lienzo propio. */
 export function textSprite(title, sub, color, cell, dpr) {

@@ -9,7 +9,7 @@ const IDLE = [5, 9];             // segundos de calma entre movimientos (el nomb
 const PUSH_RADIUS = 3.2;        // en bloques
 const L = { blocks: [], ctx: null, w: 0, h: 0, dpr: 1, k: 8, cam: 70, rx: 0, ry: 0, tx: 0, ty: 0, anim: null, wait: 3, last: 0, t: 0, raf: 0, running: false, prev: -1, intro: 0 };
 const INTRO = { fall: 0.55, stagger: 0.022, height: 9 }; // al cargar, el nombre se arma bloque a bloque
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeOutBack = (p) => 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2;
 
 function size(canvas, model) {

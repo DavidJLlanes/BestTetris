@@ -6,7 +6,7 @@ import { getJourney } from '../progress/journeyStore.js';
 import { totalStars } from '../progress/stars.js';
 
 const P = {}, L = {}, R = {};
-const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+import { FONT } from '../../config/font.js';
 
 /** Al pasar de un tramo a otro: un arco de luz con el nombre del tramo y, si falta, las estrellas que pide. */
 export function drawPortals(ctx) {

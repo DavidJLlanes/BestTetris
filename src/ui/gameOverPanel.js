@@ -19,7 +19,7 @@ export function renderGameOver(g, isBest) {
   ];
   if (g.rules.levelUp) rows.push(['Nivel', g.level]);
   rows.push(['Piezas', g.stats.pieces], ['Prismas (4 líneas)', g.stats.quads], ['Giros-T', g.stats.tspins], ['Mejor combo', Math.max(0, g.stats.maxCombo)]);
-  $('over-result').innerHTML = rows.map(([k, v]) => `<span>${k}</span><b>${v}</b>`).join('');
+  $('over-result').innerHTML = rows.map(([k, v], i) => `<span style="--i:${i}">${k}</span><b style="--i:${i}">${v}</b>`).join(''); // entran una tras otra
   $('over-best').hidden = !isBest;
   reactOverMascot(isBest);
   renderXpGain(g);

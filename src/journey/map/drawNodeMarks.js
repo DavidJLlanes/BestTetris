@@ -2,7 +2,7 @@ import { map } from './mapState.js';
 import { roundRect } from '../../render/roundRect.js';
 import { starPath } from '../../render/sprites/cosmic/base.js';
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+import { FONT } from '../../config/font.js';
 
 function star(ctx, x, y, r, on) {
   starPath(ctx, x, y, r, r * 0.45);

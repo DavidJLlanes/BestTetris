@@ -10,6 +10,7 @@ import { drawPreview } from '../render/drawPreview.js';
 import { view } from '../render/view.js';
 import { updateHud } from '../ui/hud.js';
 import { perf } from './perf.js';
+import { hitStopped } from '../effects/hitStop.js';
 import { timeScale } from '../effects/slowMotion.js';
 import { updateMusicTension } from './musicTension.js';
 import { versusActive, updateVersus } from '../versus/versusLoop.js';
@@ -41,7 +42,8 @@ function frame(now) {
   }
   pollGamepad(dt);
   const g = app.game;
-  const gdt = dt * timeScale(); // cámara lenta: el juego y los efectos van más despacio
+  // Pausa de impacto (un instante quieto) y cámara lenta: el juego y los efectos van más despacio
+  const gdt = hitStopped(dt) ? 0 : dt * timeScale();
   if (app.screen === 'play' && g) { updateAutoShift(gdt); tick(g, gdt); }
   updateMotion(g, gdt);
   updateEffects(gdt);

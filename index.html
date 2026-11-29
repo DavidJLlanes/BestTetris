@@ -13,7 +13,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/font.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/background.css">
   <link rel="stylesheet" href="styles/layout.css">
@@ -121,6 +123,7 @@
   <link rel="modulepreload" href="src/config/decor.js">
   <link rel="modulepreload" href="src/config/defaults.js">
   <link rel="modulepreload" href="src/config/families.js">
+  <link rel="modulepreload" href="src/config/font.js">
   <link rel="modulepreload" href="src/config/gestures.js">
   <link rel="modulepreload" href="src/config/kicks.js">
   <link rel="modulepreload" href="src/config/modeArt.js">
@@ -194,6 +197,7 @@
   <link rel="modulepreload" href="src/decor/parallax.js">
   <link rel="modulepreload" href="src/decor/state.js">
   <link rel="modulepreload" href="src/effects/floatText.js">
+  <link rel="modulepreload" href="src/effects/hitStop.js">
   <link rel="modulepreload" href="src/effects/impact.js">
   <link rel="modulepreload" href="src/effects/resetEffects.js">
   <link rel="modulepreload" href="src/effects/slowMotion.js">
@@ -617,6 +621,7 @@
   <link rel="modulepreload" href="src/ui/recordsPanel.js">
   <link rel="modulepreload" href="src/ui/replayButtons.js">
   <link rel="modulepreload" href="src/ui/resetZoom.js">
+  <link rel="modulepreload" href="src/ui/rollCounter.js">
   <link rel="modulepreload" href="src/ui/screenLandscape.js">
   <link rel="modulepreload" href="src/ui/settingsPanel.js">
   <link rel="modulepreload" href="src/ui/settingsPreview.js">
@@ -627,6 +632,7 @@
   <link rel="modulepreload" href="src/ui/themes/themeSwatch.js">
   <link rel="modulepreload" href="src/ui/themes/themesPanel.js">
   <link rel="modulepreload" href="src/ui/toast.js">
+  <link rel="modulepreload" href="src/ui/toggleCalm.js">
   <link rel="modulepreload" href="src/ui/topbar/badgeName.js">
   <link rel="modulepreload" href="src/ui/topbar/homeButton.js">
   <link rel="modulepreload" href="src/ui/topbar/tapPlay.js">
@@ -894,6 +900,7 @@
                 <label class="check"><input type="checkbox" id="set-slowmo"> Cámara lenta en las grandes jugadas</label>
               </section>
               <section class="set-group"><h4>Pantalla</h4>
+                <label class="check"><input type="checkbox" id="set-calm"> Reducir efectos (sin temblor, cámara lenta, partículas ni adornos animados)</label>
                 <label class="check"><input type="checkbox" id="set-particles"> Partículas y estelas de luz</label>
                 <label class="check"><input type="checkbox" id="set-shake"> Rebote y temblor</label>
                 <label class="check"><input type="checkbox" id="set-colorblind"> Modo daltónico (colores seguros y símbolos)</label>

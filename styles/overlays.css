@@ -88,3 +88,9 @@ kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 6
   background: linear-gradient(180deg, #0d0a26 70%, rgba(13, 10, 38, 0));
 }
 .layout-stacked .overlay:not(#ov-menu) { align-items: flex-start; }
+
+/* Resumen de la partida: las filas entran una tras otra mientras sus cifras suben rodando */
+#ov-over.enter .result > * { animation: row-in .45s calc(.15s + var(--i, 0) * .06s) var(--ease-out) backwards; }
+#ov-over.enter .newbest { animation: best-in .6s .7s var(--ease-spring) backwards, pulse 1s 1.3s ease-in-out infinite alternate; }
+@keyframes row-in { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
+@keyframes best-in { from { opacity: 0; transform: scale(.6); } }
