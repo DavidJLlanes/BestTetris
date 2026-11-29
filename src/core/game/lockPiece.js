@@ -5,6 +5,7 @@ import { detectTSpin } from '../rules/detectTSpin.js';
 import { applyScore } from './applyScore.js';
 import { spawn } from './spawn.js';
 import { topOut } from './topOut.js';
+import { settleLock } from './settleLock.js';
 import { starState } from '../star/starState.js';
 import { stackStarRows } from '../star/stackStarRows.js';
 import { releaseStar } from '../star/releaseStar.js';
@@ -30,14 +31,9 @@ export function lockPiece(g, hard = false) {
   const star = g.rules.star && starState(g);
   if (star && star.active) { lockDuringStar(g, star, tspin); return; }
 
-  const rows = clearable(g, findFullRows(g.board));
-  applyScore(g, rows.length, tspin);
-  if (rows.length) {
-    g.clearing = { rows, t: 0 };
-    g.emit('clear', { rows, types: rows.map((y) => g.board[y].slice()) });
-  } else {
-    spawn(g);
-  }
+  // Un modo puede quedarse con el turno (cascadas de Gemas a juego) y llamar a settleLock al acabar
+  if (g.hooks.holdLock && g.hooks.holdLock(g, tspin)) return;
+  settleLock(g, tspin);
 }
 
 /**

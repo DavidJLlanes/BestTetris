@@ -22,4 +22,7 @@ export const MODE_ART = {
   chaos: ['s.a..s', '.aaa..', 'b..s.b', 'bb.bbb', 'b.bbbb'],
   powers: ['..s...', '.sas..', '..s...', 'bb.bbb', 'wwwwww'],
   drift: ['s.....', '...s..', '..aa..', '.aa..s', 'bbbbbb'],
+  breaker: ['......', '......', '..aaa.', 'bbb.bb', 'b.bbbb'],
+  invasion: ['......', '......', '......', '..a...', 'bbabbb'],
+  gems: ['......', '......', '..ww..', 'bbww.b', 'bbwwbb'],
 };

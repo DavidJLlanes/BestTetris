@@ -4,6 +4,7 @@ import { load, save } from '../../storage/store.js';
 import { registerTabs } from '../nav/navHandlers.js';
 import { padFocus } from '../nav/padFocus.js';
 import { menuNote } from '../../audio/index.js';
+import { FAMILY_ICONS } from './familyIcons.js';
 
 let current = null;
 
@@ -38,12 +39,12 @@ export function stepFamily(d) {
   menuNote(FAMILIES.indexOf(next) / (FAMILIES.length - 1));
 }
 
-/** Pestañas de las tres familias de modos, con LB/RB pintados para el mando. */
+/** Pestañas de las familias de modos, con LB/RB pintados para el mando. */
 export function bindFamilyTabs() {
   const bar = $('families');
   bar.innerHTML = FAMILIES.map((f, i) => `
     <button role="tab" class="fam" data-family="${f.id}" style="--fc:${f.color}">
-      ${i === 0 ? '<kbd class="pad-hint">LB</kbd>' : ''}<span>${f.name}</span>${i === FAMILIES.length - 1 ? '<kbd class="pad-hint">RB</kbd>' : ''}
+      ${i === 0 ? '<kbd class="pad-hint">LB</kbd>' : ''}${FAMILY_ICONS[f.icon] || ''}<span>${f.name}</span>${i === FAMILIES.length - 1 ? '<kbd class="pad-hint">RB</kbd>' : ''}
     </button>`).join('');
   bar.addEventListener('click', (e) => {
     const t = e.target.closest('[data-family]');

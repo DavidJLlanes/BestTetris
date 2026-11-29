@@ -13,6 +13,7 @@ import { mixReactions } from './mixReactions.js';
 import { starReactions } from './starReactions.js';
 import { sceneReactions } from '../../scenes/sceneReactions.js';
 import { seasonReactions } from '../../modes/seasons/seasonReactions.js';
+import { arcadeReactions } from '../../arcade/reactions/arcadeReactions.js';
 
 /** Conecta los sucesos de la partida con sonido, imagen, vibración y avisos. */
 export function wireReactions() {
@@ -29,5 +30,6 @@ export function wireReactions() {
   swayReactions();
   bombReactions();
   powerReactions();
+  arcadeReactions();
   on('achievement', showToast);
 }

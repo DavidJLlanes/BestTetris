@@ -37,6 +37,7 @@ export function startGame(modeOrId, { quick = false } = {}) {
   document.body.dataset.mode = modeId;
   document.body.classList.toggle('no-hold', !app.game.rules.hold);
   document.body.classList.toggle('no-level', !app.game.rules.levelUp);
+  document.body.classList.toggle('is-arcade', !!mode.arcade); // tablero con toque de recreativa (styles/arcade.css)
   hideOverlays();
   emit('gameStart', { game: app.game });
   countdown(() => { app.screen = 'play'; spawn(app.game); startMusic(); }, quick ? 0 : mode.countdown ?? 3);

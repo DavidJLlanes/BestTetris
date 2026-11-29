@@ -12,3 +12,4 @@ export { onGround } from '../movement/onGround.js';
 export { pieceCells } from '../pieces/pieceCells.js';
 export { undoMove } from '../undo/undoMove.js';
 export { canUndo, undoCost, undoLeft } from '../undo/undoCost.js';
+export { settleLock } from './settleLock.js';

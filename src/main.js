@@ -73,6 +73,7 @@ import { bindSidePanels } from './ui/sidePanels.js';
 import { openSharedChallenge } from './ui/challenge/openSharedChallenge.js';
 import { registerServiceWorker } from './pwa/registerServiceWorker.js';
 import { bindInstallPrompt } from './pwa/installPrompt.js';
+import { watchUnlocks } from './arcade/unlock/watchUnlocks.js';
 
 const canvases = { board: $('board'), hold: $('hold'), next: $('next') };
 attachCanvases(canvases);
@@ -90,6 +91,7 @@ trackProgress();      // experiencia: después de los logros (cuentan los de est
 watchReplay();        // antes de watchFinish: la grabación se cierra antes de decidir si es récord
 watchClip();          // clip de vídeo: se cierra al acabar su repetición
 watchFinish();
+watchUnlocks();       // después de guardar el récord: ¿se ha abierto un modo Arcade?
 wireReactions();
 watchTutorial();
 watchPuzzles();       // después del tutorial, que oculta la pista al empezar

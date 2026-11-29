@@ -21,6 +21,9 @@ export const MODE_STYLE = {
   chaos: ['#ff2a6d', '#ff9b2f', 'spin'],
   powers: ['#c27bff', '#ff5fdc', 'pulse'],
   puzzles: ['#5cff9d', '#46e6ff', 'glint'],
+  breaker: ['#46e6ff', '#ff3fd2', 'float'],
+  invasion: ['#ff3fd2', '#9dff5c', 'flick'],
+  gems: ['#ffd34f', '#ff3fd2', 'glint'],
 };
 
 export const modeStyle = (id) => MODE_STYLE[id] || ['#9a7bff', '#46e6ff', 'glint'];

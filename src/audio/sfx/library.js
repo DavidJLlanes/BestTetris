@@ -2,6 +2,7 @@ import { tone } from '../voices/tone.js';
 import { noise } from '../voices/noise.js';
 import { mtof } from '../voices/mtof.js';
 import { JOURNEY_SFX } from './journeySfx.js';
+import { ARCADE_SFX } from './arcadeSfx.js';
 
 /**
  * Efectos de sonido. Cada uno recibe (bus, t, opciones) donde opciones puede llevar
@@ -70,4 +71,5 @@ export const SFX = {
   notch: (bus, t, { k = 0.5 }) => tone(bus, { freq: 500 + k * 700, type: 'sine', t, dur: 0.02, vol: 0.022 }),
   focus: (bus, t) => tone(bus, { freq: 990, type: 'sine', t, dur: 0.03, vol: 0.035 }),
   ...JOURNEY_SFX,
+  ...ARCADE_SFX,
 };

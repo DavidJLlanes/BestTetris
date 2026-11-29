@@ -1,0 +1,57 @@
+/*
+ * Familia Arcade en el menú: pestaña con su icono, tarjetas con rótulo de neón, mini animación
+ * de cada modo y tarjetas cerradas con candado. Las animaciones solo usan transform y opacity
+ * de elementos pequeños, y se apagan con «Reducir efectos» y con calidad baja (la tablet Android).
+ */
+.fam-icon { width: 16px; height: 16px; flex: none; margin-right: -1px; }
+.fam[data-family="arcade"].on .fam-icon { color: #ffd1f4; }
+
+/* Primera tarjeta de una familia con número impar: a lo ancho, sin hueco en la rejilla */
+#ov-menu .mode-grid .mode.wide { grid-column: 1 / -1; }
+.mode.wide .mode-art { height: min(80%, 170px); max-width: 52%; }
+
+/* Rótulo luminoso */
+.mode[data-family="arcade"] .mode-name { color: #fff; text-shadow: 0 0 2px #fff, 0 0 10px var(--c1), 0 0 22px color-mix(in srgb, var(--c1) 55%, transparent); }
+.mode[data-family="arcade"]::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px);
+}
+
+/* Piezas de la ilustración */
+.mode-art .art-ball { fill: #fff; }
+.mode-art .art-drone { fill: color-mix(in srgb, var(--c1) 85%, #fff); }
+.mode-art .art-shot { fill: #fff; opacity: 0; }
+.mode-art .art-pop { fill: #fff; opacity: .18; }
+.art-ball-path { transform: translate(44px, 16px); }
+
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-ball-path { animation: art-bounce 2.4s linear infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-fleet { animation: art-fleet 3s ease-in-out infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-shot { animation: art-shot 1.5s ease-in infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-pop { animation: art-pop 1.6s ease-in-out infinite; }
+@keyframes art-bounce {
+  0% { transform: translate(44px, 16px); } 25% { transform: translate(57px, 6px); }
+  50% { transform: translate(30px, 5px); } 75% { transform: translate(6px, 12px); } 87% { transform: translate(27px, 22px); }
+  100% { transform: translate(44px, 16px); }
+}
+@keyframes art-fleet { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+@keyframes art-shot { 0% { opacity: 0; transform: translateY(0); } 10% { opacity: 1; } 60% { opacity: 1; transform: translateY(-16px); } 61%, 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes art-pop { 0%, 100% { opacity: .1; } 50% { opacity: .7; } }
+
+/* Tarjeta cerrada: apagada, con candado y una barra de lo que falta */
+.mode-lock { display: none; }
+.mode.locked .mode-lock {
+  display: grid; place-items: center; position: absolute; z-index: 2; right: 12px; top: 10px; width: 30px; height: 30px; border-radius: 10px;
+  color: #fff; background: rgba(10, 6, 30, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+.mode-lock svg { width: 18px; height: 18px; }
+.mode.locked .mode-art, .mode.locked .mode-icon { opacity: .35; }
+.mode.locked .mode-name { text-shadow: none; color: color-mix(in srgb, var(--ink) 80%, transparent); }
+.mode.locked .mode-desc { color: #ffd1f4; }
+.mode-best .lock-bar { display: inline-block; vertical-align: middle; width: 46px; height: 5px; margin-right: 6px; border-radius: 9px; overflow: hidden; background: rgba(255, 255, 255, .14); }
+.mode-best .lock-bar em { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--lp, 0)); background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.mode.nope { animation: card-nope .38s ease-in-out; }
+@keyframes card-nope { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mode[data-family="arcade"] .art-ball-path, .mode[data-family="arcade"] .art-fleet, .mode[data-family="arcade"] .art-shot, .mode[data-family="arcade"] .art-pop { animation: none !important; }
+}

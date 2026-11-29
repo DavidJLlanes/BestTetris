@@ -11,6 +11,7 @@ import lifetime from './catalog/lifetime.js';
 import secrets from './catalog/secrets.js';
 import progress from './catalog/progress.js';
 import journey from './catalog/journey.js';
+import arcade from './catalog/arcade.js';
 
 export const CATEGORIES = [
   { id: 'lines', name: 'Líneas', list: lines },
@@ -21,6 +22,7 @@ export const CATEGORIES = [
   { id: 'lifetime', name: 'Constancia', list: lifetime },
   { id: 'progress', name: 'Progreso', list: progress },
   { id: 'journey', name: 'Viaje', list: journey },
+  { id: 'arcade', name: 'Arcade', list: arcade },
   { id: 'secrets', name: 'Secretos', list: secrets },
 ];
 

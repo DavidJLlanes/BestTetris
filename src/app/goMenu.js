@@ -7,7 +7,7 @@ import { emit } from './bus.js';
 export function goMenu() {
   stopMusic();
   app.screen = 'menu';
-  document.body.classList.remove('is-paused');
+  document.body.classList.remove('is-paused', 'is-arcade');
   app.game = null;
   resetEffects();
   emit('menu', { game: null });

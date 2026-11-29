@@ -12,6 +12,8 @@ import { FAMILIES } from '../config/families.js';
 import { modeCardHtml } from './modeCards/modeCardHtml.js';
 import { bindCardTilt } from './modeCards/bindCardTilt.js';
 import { launchCard } from './modeCards/launchCard.js';
+import { refreshLocks } from './modeCards/refreshLocks.js';
+import { nopeCard } from './modeCards/nopeCard.js';
 import { bindFamilyTabs } from './home/familyTabs.js';
 import { swipeFamilies } from './home/swipeFamilies.js';
 import { bindPlayButton, refreshPlayButton } from './home/playButton.js';
@@ -33,10 +35,13 @@ function ordered() {
   return [...listed, ...all.filter((m) => !listed.includes(m))];
 }
 
+/** Primeras tarjetas de las familias con número impar de modos: van a lo ancho para no dejar hueco. */
+const WIDE = new Set(FAMILIES.filter((f) => f.modes.length % 2).map((f) => f.modes[0]));
+
 /** Pantalla principal: botón Jugar, pestañas de familias y tarjetas de modo generadas del registro. */
 export function bindModeMenu() {
   const list = $('mode-list');
-  list.innerHTML = ordered().map((m, i) => modeCardHtml({ ...m, featured: m.id === FEATURED, ribbon: m.id === FEATURED ? 'Recomendado' : '' }, i)).join('');
+  list.innerHTML = ordered().map((m, i) => modeCardHtml({ ...m, featured: m.id === FEATURED, ribbon: m.id === FEATURED ? 'Recomendado' : '', wide: WIDE.has(m.id) }, i)).join('');
   bindFamilyTabs();
   bindCardTilt(list);
   swipeFamilies(list);
@@ -46,6 +51,7 @@ export function bindModeMenu() {
   list.addEventListener('click', (e) => {
     if (list.dataset.swiped) return;
     const b = e.target.closest('button[data-mode]'); // body también lleva data-mode
+    if (b && b.classList.contains('locked')) { nopeCard(b); return; }
     if (b) {
       menuChord();
       const map = getMode(b.dataset.mode).opensMap;
@@ -68,6 +74,7 @@ export function bindModeMenu() {
       const best = el.dataset.best === FEATURED ? `${totalStars(getJourney())}/${maxStars()}` : bestLabel(el.dataset.best);
       el.innerHTML = best === '—' ? '' : `${BADGE}${best}`;
     });
+    refreshLocks(list);
     refreshPlayButton();
     refreshPlayerChip();
   });

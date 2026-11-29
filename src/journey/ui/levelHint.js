@@ -9,11 +9,13 @@ const FADE_MS = 3200;
 export function levelHint(game) {
   const label = document.querySelector('.stat-lines span');
   const level = game.hooks.level;
-  label.textContent = level ? game.hooks.progressLabel : 'Líneas';
-  if (!level) return;
+  label.textContent = game.hooks.progressLabel || 'Líneas';
+  const intro = game.hooks.intro; // los modos Arcade explican su regla al empezar
+  if (!level && !intro) return;
   const hint = $('hint');
   hint.classList.add('top');
   hint.classList.remove('faded');
-  showHint(goalOf(level.spec.goal).text(level.spec.goal), level.sky.name);
+  if (level) showHint(goalOf(level.spec.goal).text(level.spec.goal), level.sky.name);
+  else showHint(intro, game.hooks.name);
   setTimeout(() => { if (app.game === game) hint.classList.add('faded'); }, FADE_MS);
 }

@@ -53,8 +53,11 @@
   <link rel="stylesheet" href="styles/mascot.css">
   <link rel="stylesheet" href="styles/screens.css">
   <link rel="stylesheet" href="styles/topbar-fx.css">
+  <link rel="stylesheet" href="styles/arcade.css">
+  <link rel="stylesheet" href="styles/arcade-cards.css">
   <script type="module" src="src/boot.js"></script>
   <!-- modulepreload:start (generado: npm run preload) -->
+  <link rel="modulepreload" href="src/achievements/catalog/arcade.js">
   <link rel="modulepreload" href="src/achievements/catalog/journey.js">
   <link rel="modulepreload" href="src/achievements/catalog/lifetime.js">
   <link rel="modulepreload" href="src/achievements/catalog/lines.js">
@@ -94,6 +97,63 @@
   <link rel="modulepreload" href="src/app/startGame.js">
   <link rel="modulepreload" href="src/app/state.js">
   <link rel="modulepreload" href="src/app/toggleMute.js">
+  <link rel="modulepreload" href="src/arcade/breaker/aimBall.js">
+  <link rel="modulepreload" href="src/arcade/breaker/ballSpeed.js">
+  <link rel="modulepreload" href="src/arcade/breaker/bounceOffPiece.js">
+  <link rel="modulepreload" href="src/arcade/breaker/breakBrick.js">
+  <link rel="modulepreload" href="src/arcade/breaker/config.js">
+  <link rel="modulepreload" href="src/arcade/breaker/drawBreaker.js">
+  <link rel="modulepreload" href="src/arcade/breaker/keepVertical.js">
+  <link rel="modulepreload" href="src/arcade/breaker/launchBall.js">
+  <link rel="modulepreload" href="src/arcade/breaker/loseBall.js">
+  <link rel="modulepreload" href="src/arcade/breaker/seedWall.js">
+  <link rel="modulepreload" href="src/arcade/breaker/setupBreaker.js">
+  <link rel="modulepreload" href="src/arcade/breaker/stepBall.js">
+  <link rel="modulepreload" href="src/arcade/breaker/tickBreaker.js">
+  <link rel="modulepreload" href="src/arcade/breaker/touching.js">
+  <link rel="modulepreload" href="src/arcade/breaker/unstick.js">
+  <link rel="modulepreload" href="src/arcade/gems/collapseColumns.js">
+  <link rel="modulepreload" href="src/arcade/gems/config.js">
+  <link rel="modulepreload" href="src/arcade/gems/drawCascade.js">
+  <link rel="modulepreload" href="src/arcade/gems/findGroups.js">
+  <link rel="modulepreload" href="src/arcade/gems/holdGems.js">
+  <link rel="modulepreload" href="src/arcade/gems/popGroups.js">
+  <link rel="modulepreload" href="src/arcade/gems/setupGems.js">
+  <link rel="modulepreload" href="src/arcade/gems/startPop.js">
+  <link rel="modulepreload" href="src/arcade/gems/tickCascade.js">
+  <link rel="modulepreload" href="src/arcade/gems/twinPiece.js">
+  <link rel="modulepreload" href="src/arcade/invasion/aliveDrones.js">
+  <link rel="modulepreload" href="src/arcade/invasion/config.js">
+  <link rel="modulepreload" href="src/arcade/invasion/drawInvasion.js">
+  <link rel="modulepreload" href="src/arcade/invasion/droneArt.js">
+  <link rel="modulepreload" href="src/arcade/invasion/droneSprite.js">
+  <link rel="modulepreload" href="src/arcade/invasion/dropBombs.js">
+  <link rel="modulepreload" href="src/arcade/invasion/fireShot.js">
+  <link rel="modulepreload" href="src/arcade/invasion/invaderPos.js">
+  <link rel="modulepreload" href="src/arcade/invasion/killDrone.js">
+  <link rel="modulepreload" href="src/arcade/invasion/landDrones.js">
+  <link rel="modulepreload" href="src/arcade/invasion/moveFleet.js">
+  <link rel="modulepreload" href="src/arcade/invasion/newWave.js">
+  <link rel="modulepreload" href="src/arcade/invasion/setupInvasion.js">
+  <link rel="modulepreload" href="src/arcade/invasion/sweepFleet.js">
+  <link rel="modulepreload" href="src/arcade/invasion/tickBombs.js">
+  <link rel="modulepreload" href="src/arcade/invasion/tickInvasion.js">
+  <link rel="modulepreload" href="src/arcade/invasion/tickShots.js">
+  <link rel="modulepreload" href="src/arcade/reactions/arcadeReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/breakerReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/gemsReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/invasionReactions.js">
+  <link rel="modulepreload" href="src/arcade/render/drawOrb.js">
+  <link rel="modulepreload" href="src/arcade/render/orbSprite.js">
+  <link rel="modulepreload" href="src/arcade/shared/dropBlock.js">
+  <link rel="modulepreload" href="src/arcade/shared/linesDelta.js">
+  <link rel="modulepreload" href="src/arcade/shared/pieceCellSet.js">
+  <link rel="modulepreload" href="src/arcade/shared/pieceCenter.js">
+  <link rel="modulepreload" href="src/arcade/shared/stackTop.js">
+  <link rel="modulepreload" href="src/arcade/unlock/bestScore.js">
+  <link rel="modulepreload" href="src/arcade/unlock/unlockRules.js">
+  <link rel="modulepreload" href="src/arcade/unlock/unlockState.js">
+  <link rel="modulepreload" href="src/arcade/unlock/watchUnlocks.js">
   <link rel="modulepreload" href="src/audio/ambient/menuAmbience.js">
   <link rel="modulepreload" href="src/audio/ambient/menuKey.js">
   <link rel="modulepreload" href="src/audio/ambient/menuNote.js">
@@ -110,6 +170,7 @@
   <link rel="modulepreload" href="src/audio/music/sequencer.js">
   <link rel="modulepreload" href="src/audio/music/styles.js">
   <link rel="modulepreload" href="src/audio/music/tempo.js">
+  <link rel="modulepreload" href="src/audio/sfx/arcadeSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/journeySfx.js">
   <link rel="modulepreload" href="src/audio/sfx/library.js">
   <link rel="modulepreload" href="src/audio/sfx/musical.js">
@@ -161,6 +222,7 @@
   <link rel="modulepreload" href="src/core/game/lockPiece.js">
   <link rel="modulepreload" href="src/core/game/raiseGarbage.js">
   <link rel="modulepreload" href="src/core/game/seedGarbage.js">
+  <link rel="modulepreload" href="src/core/game/settleLock.js">
   <link rel="modulepreload" href="src/core/game/spawn.js">
   <link rel="modulepreload" href="src/core/game/takeNext.js">
   <link rel="modulepreload" href="src/core/game/tick.js">
@@ -371,10 +433,13 @@
   <link rel="modulepreload" href="src/menuScene/state.js">
   <link rel="modulepreload" href="src/menuScene/stepScene.js">
   <link rel="modulepreload" href="src/menuScene/watchFocus.js">
+  <link rel="modulepreload" href="src/modes/list/breaker.js">
   <link rel="modulepreload" href="src/modes/list/chaos.js">
   <link rel="modulepreload" href="src/modes/list/daily.js">
   <link rel="modulepreload" href="src/modes/list/dig.js">
   <link rel="modulepreload" href="src/modes/list/drift.js">
+  <link rel="modulepreload" href="src/modes/list/gems.js">
+  <link rel="modulepreload" href="src/modes/list/invasion.js">
   <link rel="modulepreload" href="src/modes/list/journey.js">
   <link rel="modulepreload" href="src/modes/list/marathon.js">
   <link rel="modulepreload" href="src/modes/list/master.js">
@@ -592,6 +657,7 @@
   <link rel="modulepreload" href="src/ui/fields/scrollParent.js">
   <link rel="modulepreload" href="src/ui/fullscreen.js">
   <link rel="modulepreload" href="src/ui/gameOverPanel.js">
+  <link rel="modulepreload" href="src/ui/home/familyIcons.js">
   <link rel="modulepreload" href="src/ui/home/familyTabs.js">
   <link rel="modulepreload" href="src/ui/home/focusNote.js">
   <link rel="modulepreload" href="src/ui/home/heroSky.js">
@@ -614,13 +680,17 @@
   <link rel="modulepreload" href="src/ui/mascot/mascotSvg.js">
   <link rel="modulepreload" href="src/ui/mascot/overMascot.js">
   <link rel="modulepreload" href="src/ui/menuNav.js">
+  <link rel="modulepreload" href="src/ui/modeCards/arcadeArt.js">
   <link rel="modulepreload" href="src/ui/modeCards/bindCardTilt.js">
   <link rel="modulepreload" href="src/ui/modeCards/launchCard.js">
+  <link rel="modulepreload" href="src/ui/modeCards/lockIcon.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeArtSvg.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeCardHtml.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeIcons.js">
   <link rel="modulepreload" href="src/ui/modeCards/modeStyle.js">
+  <link rel="modulepreload" href="src/ui/modeCards/nopeCard.js">
   <link rel="modulepreload" href="src/ui/modeCards/portal.js">
+  <link rel="modulepreload" href="src/ui/modeCards/refreshLocks.js">
   <link rel="modulepreload" href="src/ui/modeMenu.js">
   <link rel="modulepreload" href="src/ui/nav/navHandlers.js">
   <link rel="modulepreload" href="src/ui/nav/navItems.js">

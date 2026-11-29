@@ -8,6 +8,7 @@ const NO_SPIN = new Set(['O', 'M', 'B', 'K']); // piezas que no cambian al girar
 /** Gira la pieza activa (steps: 1 horario, -1 antihorario, 2 = 180°). Devuelve true si giró. */
 export function tryRotate(g, steps) {
   const p = g.cur;
+  if (p && g.hooks.onRotate) g.hooks.onRotate(g, p); // aunque no llegue a girar (Invasión dispara)
   if (!p || g.rules.rotate === false || NO_SPIN.has(p.type)) return false;
   const from = p.rot, to = (p.rot + steps + 4) % 4;
   const tests = rotationKicks(p.type, from, to, steps);

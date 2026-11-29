@@ -1,0 +1,13 @@
+/*
+ * Modos Arcade: un toque de recreativa encima del fondo espacial de siempre.
+ * Líneas de barrido muy suaves y un borde de neón magenta. Todo estático (sin animaciones
+ * ni filtros ni modos de mezcla): igual en Safari, Chrome y Brave.
+ */
+body.is-arcade .board-frame::after {
+  content: ''; position: absolute; inset: 3px; border-radius: 10px; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px);
+}
+body.is-arcade.calm .board-frame::after { display: none; }
+body.is-arcade #board { box-shadow: 0 0 0 1px rgba(255, 63, 210, .45), 0 20px 60px rgba(0, 0, 0, .5), 0 0 50px rgba(255, 63, 210, .16); }
+/* Mientras haya un menú encima, sin líneas */
+body.is-arcade:has(.overlay:not([hidden])) .board-frame::after { opacity: 0; }
