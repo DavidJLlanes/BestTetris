@@ -6,5 +6,6 @@ export default {
   description: 'Sin ayudas, 150 líneas',
   icon: '◇',
   record: 'score',
+  clip: true, // se puede guardar la jugada en vídeo
   rules: { hold: false, ghost: false, previews: 1, goalLines: 150 },
 };

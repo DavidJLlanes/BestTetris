@@ -10,7 +10,7 @@ let current = null;
 export function bindSharePanel() {
   const img = $('share-preview'), msg = $('share-status');
   onOpen('ov-share', async () => {
-    msg.textContent = 'Preparando tarjeta…';
+    msg.textContent = 'Puliendo tu tarjeta…';
     img.removeAttribute('src');
     current = await buildCard();
     img.src = current.toDataURL('image/png');
@@ -19,11 +19,11 @@ export function bindSharePanel() {
   $('share-go').addEventListener('click', async () => {
     if (!current) return;
     const r = await shareCard(current, loadIdentity().name);
-    msg.textContent = r === 'shared' ? '¡Compartida!' : r === 'downloaded' ? 'Tarjeta descargada' : '';
+    msg.textContent = r === 'shared' ? '¡Compartida! Que tiemblen.' : r === 'downloaded' ? 'Tarjeta guardada. Lista para presumir.' : '';
   });
   $('share-download').addEventListener('click', () => {
     if (!current) return;
     current.toBlob((b) => downloadBlob(b, 'besttris-progreso.png'), 'image/png');
-    msg.textContent = 'Tarjeta descargada';
+    msg.textContent = 'Tarjeta guardada. Lista para presumir.';
   });
 }

@@ -1,0 +1,30 @@
+/*
+ * Medidor de racha sobre el tablero: una cápsula de cristal con el número, la frase y una barra
+ * que se llena con el degradado de la marca. Crece con un pequeño salto en cada limpieza seguida
+ * y estalla al romperse la racha. Solo se animan transform y opacity (60 fps, sin destellos).
+ */
+.combo-meter {
+  position: absolute; z-index: 4; left: 50%; top: calc(var(--cell, 30px) * .2); /* arriba del todo: las piezas nacen justo debajo */ pointer-events: none;
+  display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 8px; row-gap: 4px;
+  padding: 4px 12px 6px; border-radius: 14px; min-width: 110px;
+  background: linear-gradient(180deg, rgba(40, 28, 96, .78), rgba(18, 12, 46, .82));
+  border: 1px solid rgba(200, 170, 255, .35); box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .8), 0 0 22px -6px rgba(255, 79, 216, .5);
+  opacity: 0; transform: translate3d(-50%, -8px, 0) scale(.92); transition: opacity .25s, transform .35s var(--ease-out);
+}
+.combo-meter.on { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+.combo-meter b { font-size: calc(var(--cell, 30px) * .7); font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 0 12px rgba(255, 120, 230, .7); font-variant-numeric: tabular-nums; }
+.combo-meter small { font-size: calc(var(--cell, 30px) * .38); font-weight: 800; letter-spacing: .04em; color: #ffd6f6; white-space: nowrap; }
+.cm-bar { grid-column: 1 / -1; display: block; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.cm-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6ff0ff, #9a7bff, #ff5fdc); transform-origin: left; transform: scaleX(var(--fill, 0)); transition: transform .35s var(--ease-out); }
+.combo-meter.grow b { animation: cm-grow .32s var(--ease-spring); }
+.combo-meter.burst { opacity: 0; transform: translate3d(-50%, -6px, 0) scale(1.35); transition: opacity .55s ease-out, transform .55s var(--ease-out); }
+@keyframes cm-grow { 40% { transform: scale(1.3); } }
+.focus-mode .combo-meter { display: none; }
+
+/* Aviso de grabación del clip, arriba del tablero */
+.clip-badge { position: absolute; z-index: 4; top: 10px; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px; font: 700 12px/1 var(--font, inherit); letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(12, 10, 24, .82); border: 1px solid rgba(255, 90, 110, .5); color: #fff; pointer-events: none; }
+.clip-badge i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d6a; box-shadow: 0 0 10px #ff4d6a; animation: clip-dot 1s steps(2) infinite; }
+.clip-rec .clip-badge { display: flex; }
+@keyframes clip-dot { 50% { opacity: .2; } }

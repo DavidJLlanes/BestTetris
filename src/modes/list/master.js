@@ -6,5 +6,6 @@ export default {
   description: 'Gravedad instantánea, 100 líneas',
   icon: '♛',
   record: 'time',
+  clip: true, // se puede guardar la jugada en vídeo
   rules: { levelUp: false, fixedInterval: 0.001, goalLines: 100 },
 };

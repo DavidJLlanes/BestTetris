@@ -36,12 +36,12 @@ export function effectReactions() {
     if (rows.length >= 4) { stop(0.075); impact(10, shakeOn()); slow(0.55, 0.3, 0.05); }
   });
   on('rowsRemoved', ({ drops }) => { fx.rowOffsets = drops.slice(); });
-  on('score', ({ label, points, tspin, lines, combo }) => {
+  on('score', ({ label, points, tspin, lines }) => {
     if (tspin && lines) stop(0.055);
     if (!label) return;
     const color = tspin ? COLORS.T[0] : lines >= 4 ? COLORS.I[0] : '#ffffff';
     floatText(label, points ? `+${points}` : '', color, lines >= 4 ? 1.3 : 1);
-    if (combo > 0 && !app.settings.focus) floatText(`COMBO ×${combo}`, '', '#ff4fd8', 0.8, 1.3);
+    // el combo ya lo enseña el medidor de racha sobre el tablero (ui/combo)
   });
   on('levelUp', ({ level }) => { floatText(`NIVEL ${level}`, '', '#5cff9d', 1.1, -1.4); fx.levelFlash = 1; });
   on('perfectClear', ({ bonus }) => { floatText('¡LIMPIEZA TOTAL!', `+${bonus}`, '#ffd34f', 1.3, -0.8); stop(0.09); slow(0.7, 0.3, 0.06); });

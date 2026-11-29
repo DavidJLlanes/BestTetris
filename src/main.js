@@ -25,6 +25,10 @@ import { bindButtons } from './ui/bindButtons.js';
 import { bindHomeButton } from './ui/topbar/homeButton.js';
 import { bindTapPlay } from './ui/topbar/tapPlay.js';
 import { bindModeMenu } from './ui/modeMenu.js';
+import { bindClipButton } from './ui/clip/bindClipButton.js';
+import { watchClip } from './replay/clip/recordClip.js';
+import { showWelcome } from './ui/welcome/showWelcome.js';
+import { bindComboMeter } from './ui/combo/comboMeter.js';
 import { bindSettingsPanel } from './ui/settingsPanel.js';
 import { bindSettingsPreview } from './ui/settingsPreview.js';
 import { bindRecordsPanel } from './ui/recordsPanel.js';
@@ -82,6 +86,7 @@ trackProfile();       // primero: los logros leen el perfil ya actualizado
 watchAchievements();
 trackProgress();      // experiencia: después de los logros (cuentan los de esta partida)
 watchReplay();        // antes de watchFinish: la grabación se cierra antes de decidir si es récord
+watchClip();          // clip de vídeo: se cierra al acabar su repetición
 watchFinish();
 wireReactions();
 watchTutorial();
@@ -94,10 +99,12 @@ bindRaceHud();
 bindPowerButton();
 bindStarButton();
 bindReplayButtons();
+bindClipButton();
 bindButtons();
 bindHomeButton();
 bindTapPlay();
 bindModeMenu();
+bindComboMeter();
 bindSettingsPanel();
 bindSettingsPreview();
 bindRecordsPanel();
@@ -140,6 +147,7 @@ openSharedPuzzle();
 openSharedChallenge();
 startLoop();
 document.body.classList.add('ready');
+setTimeout(showWelcome, 900); // bienvenida personal, tras la entrada del menú
 
 // Acceso para pruebas automatizadas y depuración.
 window.__prisma = { app, perf, press, release };

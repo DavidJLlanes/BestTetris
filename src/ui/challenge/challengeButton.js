@@ -24,6 +24,6 @@ export function bindChallengeButton() {
     if (!pending) return;
     const label = RECORD_KINDS[getMode(pending.mode).record].format(pending.value);
     const msg = await shareLink(challengeUrl(pending), 'Reto de BestTris', `Te reto en BestTris: supera mi ${label} con las mismas piezas.`);
-    status.textContent = msg || 'No se pudo copiar el enlace.';
+    status.textContent = msg || 'El enlace se ha resistido. Prueba otra vez, que a la segunda va.';
   });
 }

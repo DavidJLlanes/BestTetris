@@ -11,6 +11,8 @@ import { view } from '../render/view.js';
 import { updateHud } from '../ui/hud.js';
 import { perf } from './perf.js';
 import { hitStopped } from '../effects/hitStop.js';
+import { updateComboMeter } from '../ui/combo/comboMeter.js';
+import { updateBoardBeat } from '../effects/boardBeat/index.js';
 import { timeScale } from '../effects/slowMotion.js';
 import { updateMusicTension } from './musicTension.js';
 import { versusActive, updateVersus } from '../versus/versusLoop.js';
@@ -52,6 +54,8 @@ function frame(now) {
   drawBoard(g, app.settings, now);
   drawSide(g);
   updateHud(g);
+  updateComboMeter(g);
+  updateBoardBeat(app.screen === 'play' ? g : null);
   perf.record(dt, performance.now() - t0);
 }
 

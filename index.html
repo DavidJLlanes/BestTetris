@@ -44,6 +44,8 @@
   <link rel="stylesheet" href="styles/journey-map.css">
   <link rel="stylesheet" href="styles/journey-cards.css">
   <link rel="stylesheet" href="styles/tablet.css">
+  <link rel="stylesheet" href="styles/combo.css">
+  <link rel="stylesheet" href="styles/welcome.css">
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/player-chip.css">
   <link rel="stylesheet" href="styles/launch.css">
@@ -78,6 +80,7 @@
   <link rel="modulepreload" href="src/app/reactions/effectReactions.js">
   <link rel="modulepreload" href="src/app/reactions/hapticReactions.js">
   <link rel="modulepreload" href="src/app/reactions/index.js">
+  <link rel="modulepreload" href="src/app/reactions/mixReactions.js">
   <link rel="modulepreload" href="src/app/reactions/motionReactions.js">
   <link rel="modulepreload" href="src/app/reactions/piecePan.js">
   <link rel="modulepreload" href="src/app/reactions/powerReactions.js">
@@ -196,6 +199,7 @@
   <link rel="modulepreload" href="src/decor/index.js">
   <link rel="modulepreload" href="src/decor/parallax.js">
   <link rel="modulepreload" href="src/decor/state.js">
+  <link rel="modulepreload" href="src/effects/boardBeat/index.js">
   <link rel="modulepreload" href="src/effects/floatText.js">
   <link rel="modulepreload" href="src/effects/hitStop.js">
   <link rel="modulepreload" href="src/effects/impact.js">
@@ -466,6 +470,11 @@
   <link rel="modulepreload" href="src/render/sprites/textSprite.js">
   <link rel="modulepreload" href="src/render/view.js">
   <link rel="modulepreload" href="src/replay/boardRows.js">
+  <link rel="modulepreload" href="src/replay/clip/clipState.js">
+  <link rel="modulepreload" href="src/replay/clip/drawClipFrame.js">
+  <link rel="modulepreload" href="src/replay/clip/pickMime.js">
+  <link rel="modulepreload" href="src/replay/clip/recordClip.js">
+  <link rel="modulepreload" href="src/replay/clip/trimReplay.js">
   <link rel="modulepreload" href="src/replay/createRecorder.js">
   <link rel="modulepreload" href="src/replay/ghostAt.js">
   <link rel="modulepreload" href="src/replay/makeReplayMode.js">
@@ -557,6 +566,10 @@
   <link rel="modulepreload" href="src/ui/blockZoom.js">
   <link rel="modulepreload" href="src/ui/challenge/challengeButton.js">
   <link rel="modulepreload" href="src/ui/challenge/openSharedChallenge.js">
+  <link rel="modulepreload" href="src/ui/clip/bindClipButton.js">
+  <link rel="modulepreload" href="src/ui/clip/shareClip.js">
+  <link rel="modulepreload" href="src/ui/combo/comboMeter.js">
+  <link rel="modulepreload" href="src/ui/combo/comboPhrases.js">
   <link rel="modulepreload" href="src/ui/countdown.js">
   <link rel="modulepreload" href="src/ui/decorSettings.js">
   <link rel="modulepreload" href="src/ui/diagnostics.js">
@@ -642,6 +655,10 @@
   <link rel="modulepreload" href="src/ui/versus/versusPanel.js">
   <link rel="modulepreload" href="src/ui/watchViewport.js">
   <link rel="modulepreload" href="src/ui/watchVisibility.js">
+  <link rel="modulepreload" href="src/ui/welcome/nextTrophy.js">
+  <link rel="modulepreload" href="src/ui/welcome/showWelcome.js">
+  <link rel="modulepreload" href="src/ui/welcome/streakLine.js">
+  <link rel="modulepreload" href="src/ui/welcome/welcomeGreeting.js">
   <link rel="modulepreload" href="src/ui/xpGain.js">
   <link rel="modulepreload" href="src/util/countUp.js">
   <link rel="modulepreload" href="src/util/dailySeed.js">
@@ -724,7 +741,9 @@
 
       <div class="board-wrap" id="board-wrap">
         <canvas id="board"></canvas>
-        <div class="board-frame" aria-hidden="true"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i><i class="sheen" id="board-sheen"></i></div>
+        <div class="combo-meter" id="combo-meter" aria-live="polite"><b></b><small></small><span class="cm-bar"><i></i></span></div>
+        <div class="board-frame" aria-hidden="true"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i><i class="sheen" id="board-sheen"></i><i class="beat" id="board-beat"></i></div>
+        <div class="clip-badge" aria-hidden="true"><i></i>Grabando clip</div>
 
         <div class="overlay" id="ov-menu">
           <canvas class="menu-sky" id="menu-sky" aria-hidden="true"></canvas>
@@ -794,6 +813,7 @@
               <div class="over-more">
                 <button class="btn ghost" id="btn-edit" hidden>Volver al editor</button>
                 <button class="btn ghost" id="btn-replay" hidden>▶ Ver repetición</button>
+                <button class="btn ghost" id="btn-clip" hidden>🎬 Guardar clip</button>
                 <button class="btn ghost" id="btn-challenge" hidden>⚔ Retar a alguien</button>
                 <button class="btn ghost" id="btn-menu">Menú principal</button>
               </div>
@@ -1222,6 +1242,11 @@
     </div>
   </div>
 
+  <div class="welcome" id="welcome" role="status" hidden>
+    <span class="wc-avatar" id="wc-avatar"></span>
+    <div class="wc-text"><strong id="wc-hi"></strong><small id="wc-streak"></small></div>
+    <p class="wc-trophy" id="wc-trophy"><b></b><span></span></p>
+  </div>
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <div class="rotate-lock" id="rotate-lock" aria-live="polite">

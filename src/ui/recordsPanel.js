@@ -27,8 +27,12 @@ function render() {
     const watch = period === 'all' && m.replay && hasReplay(recordKey(m)) ? `<button class="btn ghost small" data-replay="${recordKey(m)}">▶ Ver el mejor</button>` : '';
     return `<div class="record-mode"><h4>${m.icon} ${m.name} ${watch}</h4>${items}</div>`;
   }).join('');
-  const when = { day: 'hoy', week: 'esta semana', all: 'todavía' }[period];
-  $('records').innerHTML = html || `<p class="empty">No hay marcas ${when}. Juega una partida y aparecerá aquí.</p>`;
+  const empty = {
+    day: 'Hoy aún no hay marcas. La primera partida del día pone el listón.',
+    week: 'Esta semana está en blanco. Ven a estrenarla.',
+    all: 'Aquí vivirán tus récords. De momento esto está muy tranquilo… ¡dale caña!',
+  }[period];
+  $('records').innerHTML = html || `<p class="empty">${empty}</p>`;
 }
 
 /** Récords y clasificación local: hoy, esta semana y de siempre, por modo. */

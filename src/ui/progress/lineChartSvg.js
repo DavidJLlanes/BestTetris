@@ -3,7 +3,7 @@
  * (en los modos de tiempo, mejorar es bajar). Marca el mejor punto.
  */
 export function lineChartSvg(values, { lowerIsBetter = false, w = 320, h = 140, pad = 12 } = {}) {
-  if (values.length < 2) return '<p class="empty">Juega al menos dos partidas en este modo para ver tu evolución.</p>';
+  if (values.length < 2) return '<p class="empty">Con dos partidas en este modo empezará a dibujarse tu evolución.</p>';
   const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
   const x = (i) => pad + (i * (w - pad * 2)) / (values.length - 1);
   const y = (v) => { const k = (v - min) / span; return pad + (lowerIsBetter ? k : 1 - k) * (h - pad * 2); };

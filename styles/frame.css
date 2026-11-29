@@ -49,3 +49,10 @@
 .gem-meter em { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .5s var(--ease-out); background: linear-gradient(90deg, var(--accent2), #a98bff, var(--accent)); }
 .layout-stacked .gem-meter { margin: 3px auto 0; height: 5px; }
 .no-level .gem-meter { display: none; }
+
+/* Luz que late con la música; el tono cambia con el nivel (--beat-h). Solo se anima la opacidad. */
+.beat { position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .12s linear;
+  --beat-c: hsl(var(--beat-h, 265) 95% 66%);
+  border: 1.5px solid color-mix(in srgb, var(--beat-c) 70%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--beat-c) 55%, transparent), 0 0 44px color-mix(in srgb, var(--beat-c) 22%, transparent); }
+.calm .beat, .focus-mode .beat { display: none; }

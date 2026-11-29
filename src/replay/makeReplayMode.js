@@ -22,6 +22,7 @@ export function makeReplayMode(replay, base) {
       parseBoard(g.board, replay.start);
       g.custom.types = replay.events.map((e) => e[1]);
       g.custom.i = 0;
+      if (replay.from) Object.assign(g, replay.from); // clip recortado: sigue con los puntos y el nivel de ese momento
     },
     nextPiece: (g) => g.custom.types.shift() || null,
     isComplete: (g) => g.custom.i >= replay.events.length,

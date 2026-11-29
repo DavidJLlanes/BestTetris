@@ -38,3 +38,18 @@ test('el fantasma informa del avance en cada instante', () => {
   const g = { hooks: { record: 'time' }, lines: 4, time: 4, score: 0 };
   assert.deepEqual(raceDelta(g, replay), { kind: 'time', value: -1 }); // un segundo por delante
 });
+
+test('un clip recortado acaba igual que la partida entera', async () => {
+  const { trimReplay } = await import('../../src/replay/clip/trimReplay.js');
+  const { replay, board } = playAndRecord();
+  const base = getMode('sprint');
+  const clip = trimReplay(replay, base, 2.2);
+  assert.ok(clip.events.length < replay.events.length, 'el clip tiene menos piezas');
+  assert.ok(clip.from && clip.events[0][0] > 0);
+  const g = createGame(makeReplayMode(clip, base));
+  spawn(g);
+  for (let i = 0; i < 400 && !g.over; i++) tick(g, 0.05);
+  assert.equal(g.over, true);
+  assert.deepEqual(g.board.map((r) => r.join(',')), board);
+  assert.equal(trimReplay(replay, base, 999), replay, 'si el clip pide más que la partida, se deja entera');
+});

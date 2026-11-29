@@ -46,7 +46,11 @@ export function hop(host) {
 export function bindMenuMascot() {
   const host = mountMascot($('mascot'));
   const menu = $('ov-menu');
-  const talk = () => { if (!menu.hidden) say(host, mascotLine(said++)); };
+  const talk = () => {
+    if (menu.hidden) return;
+    if (said % 3 === 0 && document.querySelector('.welcome.in')) said++; // la bienvenida ya cuenta la racha
+    say(host, mascotLine(said++));
+  };
   const schedule = () => { clearInterval(sayTimer); sayTimer = setInterval(talk, SAY_EVERY); };
   menu.addEventListener('focusin', (e) => { const r = e.target.getBoundingClientRect(); lookAt(host, r.left + r.width / 2, r.top + r.height / 2); });
   menu.addEventListener('pointermove', (e) => lookAt(host, e.clientX, e.clientY), { passive: true });

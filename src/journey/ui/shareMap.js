@@ -12,6 +12,6 @@ export function bindShareMap() {
       const how = await shareCard(await buildMapCard(), 'viaje');
       if (how === 'downloaded') mapToast('Tarjeta guardada en descargas');
       if (how !== 'cancelled') emit('journeyShare', {});
-    } catch { mapToast('No se pudo crear la tarjeta'); }
+    } catch { mapToast('La tarjeta no ha querido salir. Prueba otra vez en un momento.'); }
   });
 }

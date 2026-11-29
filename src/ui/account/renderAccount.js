@@ -20,7 +20,7 @@ export function renderAccount(busy = false, failed = false) {
   $('account-title').textContent = `Conectado como ${m.user}`;
   $('account-sub').textContent = {
     busy: 'Sincronizando…',
-    error: failed && failed.message && failed.message.length > 20 ? failed.message : 'Sin conexión con el servidor. Se subirá en cuanto vuelva.',
+    error: failed && failed.message && failed.message.length > 20 ? failed.message : 'El servidor no contesta. Lo guardamos aquí y se sube solo en cuanto vuelva.',
     pending: 'Hay cambios esperando para subirse.',
     ok: m.lastSync ? `Todo sincronizado · ${timeAgo(m.lastSync)}` : 'Todo sincronizado',
   }[state];

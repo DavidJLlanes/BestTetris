@@ -18,6 +18,6 @@ export function bindUpdateButton() {
     if (result === 'updated') return; // la página se recarga ya
     btn.classList.remove('spinning');
     const offline = result === 'offline';
-    showToast({ icon: offline ? '⚠' : '✓', kicker: offline ? 'Sin conexión' : 'Actualizado', name: offline ? 'No se ha podido comprobar' : 'Ya tienes la última versión', desc: offline ? 'Prueba de nuevo cuando tengas conexión.' : 'No hay nada nuevo que descargar.', tier: 'bronze', color: offline ? '#ffb84f' : '#46e6ff' });
+    showToast({ icon: offline ? '⚠' : '✓', kicker: offline ? 'Sin conexión' : 'Actualizado', name: offline ? 'Sin señal por aquí' : 'Ya tienes la última versión', desc: offline ? 'Puedes seguir jugando igual: todo funciona sin conexión.' : 'Estás al día. Nada nuevo bajo las estrellas.', tier: 'bronze', color: offline ? '#ffb84f' : '#46e6ff' });
   });
 }
