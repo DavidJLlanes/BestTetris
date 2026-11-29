@@ -16,6 +16,8 @@ export function watchFinish() {
     if (isBest) emit('newBest', { game });
     const panel = game.hooks.overPanel || 'ov-over'; // el Viaje tiene su propia pantalla de resultado
     if (!game.hooks.overPanel) renderGameOver(game, isBest);
-    setTimeout(() => { if (app.game === game) showOverlay(panel); }, SHOW_DELAY_MS);
+    // Al perder, un respiro más para ver cómo se apaga el tablero antes del resumen
+    const wait = game.won || game.hooks.spectate ? SHOW_DELAY_MS : SHOW_DELAY_MS + 450;
+    setTimeout(() => { if (app.game === game) showOverlay(panel); }, wait);
   });
 }

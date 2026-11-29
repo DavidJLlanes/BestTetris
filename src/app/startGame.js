@@ -4,6 +4,7 @@ import { createGame, spawn } from '../core/game/index.js';
 import { getMode } from '../modes/registry.js';
 import { initAudio, playSfx, startMusic, restartMusic, setMusicLevel, setMusicTranspose } from '../audio/index.js';
 import { resetEffects } from '../effects/resetEffects.js';
+import { fx } from '../effects/state.js';
 import { hideOverlays } from '../ui/overlays.js';
 import { countdown } from '../ui/countdown.js';
 import { setBest } from '../ui/hud.js';
@@ -27,6 +28,8 @@ export function startGame(modeOrId, { quick = false } = {}) {
   app.game.seed = seed;
   releaseAll();
   resetEffects();
+  // Intro: el tablero se ensambla durante la cuenta atrás (no en el arranque rápido ni con «Reducir efectos»)
+  if (!quick && (mode.countdown ?? 3) >= 2 && !app.settings.calm) fx.intro = { t: 0 };
   setMusicLevel(app.game.level);
   setMusicTranspose(0);
   restartMusic();

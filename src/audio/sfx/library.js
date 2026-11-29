@@ -33,7 +33,12 @@ export const SFX = {
   tspin: (bus, t) => [79, 83, 86, 91].forEach((m, i) => tone(bus, { freq: mtof(m), type: 'sine', t: t + i * 0.035, dur: 0.25, vol: 0.09 })),
   combo: (bus, t, { combo = 1 }) => tone(bus, { freq: mtof(72 + Math.min(combo, 12) * 2), type: 'square', t: t + 0.12, dur: 0.12, vol: 0.05, cutoff: 3000 }),
   levelUp: (bus, t) => [72, 76, 79, 84, 88].forEach((m, i) => tone(bus, { freq: mtof(m), type: 'square', t: t + i * 0.07, dur: 0.18, vol: 0.06, cutoff: 3000 })),
-  gameOver: (bus, t) => [69, 65, 62, 57, 50].forEach((m, i) => tone(bus, { freq: mtof(m), type: 'sawtooth', t: t + i * 0.16, dur: 0.4, vol: 0.08, cutoff: 1200 })),
+  gameOver: (bus, t) => {
+    [69, 65, 62, 57, 50].forEach((m, i) => tone(bus, { freq: mtof(m), type: 'sawtooth', t: t + i * 0.16, dur: 0.4, vol: 0.08, cutoff: 1200 }));
+    // Golpe grave que se hunde mientras las filas se apagan
+    tone(bus, { freq: 70, glideTo: 28, type: 'sine', t, dur: 1.3, vol: 0.32, a: 0.02, r: 0.5 });
+    noise(bus, { t, dur: 1.1, vol: 0.05, type: 'lowpass', freq: 260 });
+  },
   win: (bus, t) => [72, 76, 79, 84, 79, 84, 88].forEach((m, i) => tone(bus, { freq: mtof(m), type: 'triangle', t: t + i * 0.09, dur: 0.3, vol: 0.1 })),
   count: (bus, t, { high = false }) => tone(bus, { freq: high ? 880 : 587, type: 'square', t, dur: 0.12, vol: 0.07, cutoff: 2500 }),
   achievement: (bus, t, { tier = 'bronze' }) => {
@@ -59,6 +64,10 @@ export const SFX = {
     [0, 4, 7, 12, 16, 19, 24].forEach((iv, i) => tone(bus, { freq: mtof(top - 12 + iv), type: 'triangle', t: t + 0.04 * i, dur: 1.4, vol: 0.07, r: 1 }));
   },
   ui: (bus, t) => tone(bus, { freq: 660, type: 'sine', t, dur: 0.05, vol: 0.06 }),
+  // Interfaz: clic de cristal, interruptor que sube o baja y muesca del deslizador
+  tap: (bus, t) => { tone(bus, { freq: 1180, glideTo: 820, type: 'sine', t, dur: 0.035, vol: 0.035 }); tone(bus, { freq: 2360, type: 'sine', t, dur: 0.018, vol: 0.01 }); },
+  toggle: (bus, t, { on = true }) => [0, 1].forEach((i) => tone(bus, { freq: on ? [740, 990][i] : [990, 740][i], type: 'sine', t: t + i * 0.05, dur: 0.05, vol: 0.04 })),
+  notch: (bus, t, { k = 0.5 }) => tone(bus, { freq: 500 + k * 700, type: 'sine', t, dur: 0.02, vol: 0.022 }),
   focus: (bus, t) => tone(bus, { freq: 990, type: 'sine', t, dur: 0.03, vol: 0.035 }),
   ...JOURNEY_SFX,
 };

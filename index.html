@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="styles/tablet.css">
   <link rel="stylesheet" href="styles/combo.css">
   <link rel="stylesheet" href="styles/welcome.css">
+  <link rel="stylesheet" href="styles/sky.css">
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/player-chip.css">
   <link rel="stylesheet" href="styles/launch.css">
@@ -103,6 +104,7 @@
   <link rel="modulepreload" href="src/audio/music/duckMusic.js">
   <link rel="modulepreload" href="src/audio/music/harmony.js">
   <link rel="modulepreload" href="src/audio/music/layers.js">
+  <link rel="modulepreload" href="src/audio/music/levelLayers.js">
   <link rel="modulepreload" href="src/audio/music/scheduleStep.js">
   <link rel="modulepreload" href="src/audio/music/score.js">
   <link rel="modulepreload" href="src/audio/music/sequencer.js">
@@ -193,6 +195,7 @@
   <link rel="modulepreload" href="src/core/undo/undoMove.js">
   <link rel="modulepreload" href="src/decor/applyDecor.js">
   <link rel="modulepreload" href="src/decor/autoQuality.js">
+  <link rel="modulepreload" href="src/decor/boardTilt/index.js">
   <link rel="modulepreload" href="src/decor/decorLoop.js">
   <link rel="modulepreload" href="src/decor/decorReactions.js">
   <link rel="modulepreload" href="src/decor/dustLayer.js">
@@ -436,8 +439,10 @@
   <link rel="modulepreload" href="src/render/layers/drawFlash.js">
   <link rel="modulepreload" href="src/render/layers/drawFrost.js">
   <link rel="modulepreload" href="src/render/layers/drawGhost.js">
+  <link rel="modulepreload" href="src/render/layers/drawIntro.js">
   <link rel="modulepreload" href="src/render/layers/drawLockFlash.js">
   <link rel="modulepreload" href="src/render/layers/drawParticles.js">
+  <link rel="modulepreload" href="src/render/layers/drawPieceLight.js">
   <link rel="modulepreload" href="src/render/layers/drawRace.js">
   <link rel="modulepreload" href="src/render/layers/drawRewind.js">
   <link rel="modulepreload" href="src/render/layers/drawRings.js">
@@ -497,6 +502,9 @@
   <link rel="modulepreload" href="src/share/parts/drawCardStats.js">
   <link rel="modulepreload" href="src/share/parts/drawCardTrophies.js">
   <link rel="modulepreload" href="src/share/shareCard.js">
+  <link rel="modulepreload" href="src/sky/bindLiveSky.js">
+  <link rel="modulepreload" href="src/sky/launchMeteor.js">
+  <link rel="modulepreload" href="src/sky/skyPhase.js">
   <link rel="modulepreload" href="src/social/challenge/challengeCode.js">
   <link rel="modulepreload" href="src/social/challenge/challengeOutcome.js">
   <link rel="modulepreload" href="src/social/challenge/challengeUrl.js">
@@ -650,6 +658,7 @@
   <link rel="modulepreload" href="src/ui/topbar/homeButton.js">
   <link rel="modulepreload" href="src/ui/topbar/tapPlay.js">
   <link rel="modulepreload" href="src/ui/trophiesPanel.js">
+  <link rel="modulepreload" href="src/ui/uiSounds/bindUiSounds.js">
   <link rel="modulepreload" href="src/ui/undoButton.js">
   <link rel="modulepreload" href="src/ui/updateButton.js">
   <link rel="modulepreload" href="src/ui/versus/versusPanel.js">
@@ -703,6 +712,8 @@
     <canvas class="d-layer d-dust" id="decor-dust"></canvas>
     <div class="d-glow"></div>
     <div class="d-ring" id="decor-ring"></div>
+    <div class="d-sky"></div>
+    <i class="meteor" id="decor-meteor"></i>
     <div class="d-tension"></div>
     <div class="d-grain"></div>
   </div>
@@ -748,6 +759,7 @@
         <div class="overlay" id="ov-menu">
           <canvas class="menu-sky" id="menu-sky" aria-hidden="true"></canvas>
           <canvas class="menu-scene" id="menu-scene" aria-hidden="true"></canvas>
+          <i class="meteor menu-meteor" id="menu-meteor" aria-hidden="true"></i>
           <div class="card home">
             <section class="home-hero">
               <h1 class="title sr-only">BestTris</h1>

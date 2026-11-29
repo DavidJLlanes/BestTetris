@@ -25,6 +25,9 @@ export function paintMenuSky(level = last.level) {
   };
   blob(w * 0.85, h * 0.12, Math.max(w, h) * 0.55, n1, '30');
   blob(w * 0.1, h * 0.75, Math.max(w, h) * 0.6, n2, '28');
+  // Horizonte teñido por la hora real (amanecer, día, atardecer o noche; ver src/sky)
+  const hz = getComputedStyle(document.body).getPropertyValue('--sky-h').trim();
+  if (/^#[0-9a-f]{6}$/i.test(hz)) blob(w * 0.5, h * 1.08, Math.max(w, h) * 0.75, hz, '30');
   const rnd = rand(level.id.length * 7919 + 13);
   for (let i = 0; i < Math.round((w * h) / 5200); i++) {
     const s = rnd() ** 3 * 1.4 + 0.3;

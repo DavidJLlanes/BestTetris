@@ -1,0 +1,22 @@
+/*
+ * Cielo vivo según la hora real (body[data-sky]): un tinte de horizonte quieto en el fondo y en el
+ * cielo del menú, y estrellas fugaces cortas (solo transform y opacity, una capa que no se queda).
+ */
+.d-sky { position: absolute; inset: 0; opacity: .5;
+  background: radial-gradient(120% 55% at 50% 108%, color-mix(in srgb, var(--sky-h, #3b2bff) 34%, transparent), transparent 70%); }
+body[data-sky="dawn"] { --sky-h: #ff8a6b; }
+body[data-sky="day"] { --sky-h: #5fb8ff; }
+body[data-sky="dusk"] { --sky-h: #ff5fa8; }
+body[data-sky="night"] { --sky-h: #3b2bff; }
+body[data-sky="night"] .d-sky { opacity: .35; }
+
+.meteor { position: absolute; z-index: 0; left: var(--mx, 30%); top: var(--my, 10%); width: var(--ml, 220px); height: 2px; border-radius: 2px;
+  pointer-events: none; opacity: 0; transform-origin: 100% 50%;
+  background: linear-gradient(90deg, transparent, rgba(190, 220, 255, .35) 60%, #fff); box-shadow: 0 0 6px rgba(170, 210, 255, .55); }
+.meteor.go { animation: meteor 1.05s cubic-bezier(.3, .1, .3, 1) both; }
+@keyframes meteor {
+  from { opacity: 0; transform: rotate(var(--ma, 25deg)) translate3d(-40px, 0, 0) scaleX(.3); }
+  18% { opacity: 1; }
+  to { opacity: 0; transform: rotate(var(--ma, 25deg)) translate3d(calc(var(--ml, 220px) * 1.2), 0, 0) scaleX(1); }
+}
+.calm .meteor, .q-low .meteor, .no-live .d-sky { display: none; }

@@ -19,6 +19,13 @@ export const TENSION_LAYERS = [
   ({ bus, t, inBar, chord, tension }) => {
     if (tension > 0.8 && inBar % 8 === 6) tone(bus, { freq: mtof(chord[2] + 24), type: 'sine', t, dur: 0.25, vol: 0.03, r: 0.2, pan: 0.4 });
   },
+  // Latido (pum-pum) grave: la pila roza el techo
+  ({ bus, t, inBar, sixteenth, tension }) => {
+    if (tension > 0.7 && (inBar === 0 || inBar === 8 || inBar === 1 || inBar === 9)) {
+      const second = inBar % 8 === 1;
+      tone(bus, { freq: second ? 52 : 62, glideTo: 34, type: 'sine', t: t + (second ? sixteenth * 0.3 : 0), dur: 0.16, vol: (second ? 0.16 : 0.22) * tension, r: 0.12 });
+    }
+  },
   // Golpe de caja extra para empujar
   ({ bus, t, inBar, tension }) => {
     if (tension > 0.5 && inBar === 14) noise(bus, { t, dur: 0.1, vol: 0.08, type: 'bandpass', freq: 2200, q: 0.9 });

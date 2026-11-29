@@ -1,5 +1,5 @@
 /** Contexto de Web Audio compartido, con buses separados para música y efectos. */
-export const audio = { ctx: null, master: null, music: null, sfx: null, noise: null, muted: false, musicVol: 0.5, sfxVol: 0.7 };
+export const audio = { ctx: null, master: null, music: null, sfx: null, noise: null, muted: false, musicVol: 0.5, sfxVol: 0.7, lastUi: 0 };
 
 function makeNoise(ctx) {
   const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);

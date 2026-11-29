@@ -5,6 +5,7 @@ import { highestRow } from '../core/board/highestRow.js';
 import { musicPulse } from '../audio/index.js';
 import { decor } from './state.js';
 import { drawDust } from './dustLayer.js';
+import { updateBoardTilt } from './boardTilt/index.js';
 
 let root = null;
 const setVar = (k, v, key) => {
@@ -17,6 +18,7 @@ const setVar = (k, v, key) => {
 export function updateDecor(dt, g) {
   if (!root) root = document.getElementById('decor');
   const s = app.settings, q = QUALITY[decor.quality];
+  updateBoardTilt();
   if (!root || s.focus) return;
   decor.flash = Math.max(0, decor.flash - dt * 1.6);
   const live = s.decor.live && decor.quality !== 'low' ? Math.min(1, musicPulse() * 0.28 + decor.flash) : 0;

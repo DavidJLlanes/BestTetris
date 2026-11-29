@@ -4,7 +4,7 @@ import { fx } from '../../effects/state.js';
 import { view } from '../view.js';
 import { gemSprite } from '../sprites/gemSprite.js';
 
-const OVER_WAVE = 0.9; // segundos que tarda la onda gris en subir
+const OVER_WAVE = 1.1; // segundos que tarda la onda gris en subir (las filas se apagan de abajo arriba)
 
 /** Celda de una fila que se está limpiando: se encoge desde el centro hacia los lados. */
 function drawClearingCell(ctx, sprite, x, px, py, cell, progress) {
@@ -39,7 +39,12 @@ export function drawStack(ctx, g) {
       const grey = lost && (TOTAL - y) / (TOTAL - HIDDEN) <= wave;
       const sprite = gemSprite(grey ? 'X' : t, px);
       if (clearingRow) drawClearingCell(ctx, sprite, x, x * cell, py, cell, progress);
-      else ctx.drawImage(sprite, x * cell, py, cell, cell);
+      else {
+        // Tras volverse gris, cada fila se apaga un poco más: el tablero muere de abajo arriba
+        if (grey) ctx.globalAlpha = 1 - 0.55 * Math.min(1, (wave - (TOTAL - y) / (TOTAL - HIDDEN)) * 3);
+        ctx.drawImage(sprite, x * cell, py, cell, cell);
+        if (grey) ctx.globalAlpha = 1;
+      }
     }
   }
   ctx.globalAlpha = 1;

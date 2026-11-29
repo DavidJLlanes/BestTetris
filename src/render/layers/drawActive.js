@@ -5,6 +5,7 @@ import { ROTATIONS } from '../../core/pieces/rotations.js';
 import { onGround } from '../../core/movement/onGround.js';
 import { view } from '../view.js';
 import { motion } from '../motion/state.js';
+import { fx } from '../../effects/state.js';
 import { gemSprite, GLOW_PAD } from '../sprites/gemSprite.js';
 
 /** Pieza activa en su posición suavizada, con giro animado y halo. */
@@ -18,7 +19,9 @@ export function drawActive(ctx, g) {
   const cx = (motion.x + size / 2) * cell, cy = (motion.y - HIDDEN + size / 2) * cell;
 
   ctx.save();
-  ctx.translate(cx, cy);
+  // Con la pila en el techo la pieza tiembla un poco: nervios, sin marear
+  const j = fx.danger > 0.3 ? (fx.danger - 0.3) * cell * 0.05 : 0, now = j ? performance.now() : 0;
+  ctx.translate(cx + (j ? Math.sin(now * 0.083) * j : 0), cy + (j ? Math.sin(now * 0.067 + 1) * j * 0.6 : 0));
   if (motion.angle) ctx.rotate(motion.angle);
   if (motion.scale !== 1) ctx.scale(motion.scale, motion.scale);
   // Balanceo en profundidad: la pieza se estrecha y se inclina como un objeto con volumen
