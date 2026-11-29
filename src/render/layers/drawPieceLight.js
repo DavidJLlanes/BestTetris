@@ -8,11 +8,18 @@ import { view } from '../view.js';
 import { motion } from '../motion/state.js';
 
 /** Mancha de luz aditiva: el color de la pieza que se apaga hacia fuera. */
+/** '#rrggbb' → 'r,g,b' para poder dar transparencia al borde del degradado. */
+const rgb = (hex) => { if (!/^#[0-9a-f]{6}/i.test(hex)) return '255,255,255'; const n = parseInt(hex.slice(1, 7), 16); return `${n >> 16},${(n >> 8) & 255},${n & 255}`; };
+
+/**
+ * El degradado acaba en el mismo color totalmente transparente y se pinta en un círculo, no en
+ * un cuadrado: así no hay bordes aunque el navegador (Safari) mezcle 'lighter' a su manera.
+ */
 function glow(ctx, x, y, r, color, alpha) {
-  const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
-  gr.addColorStop(0, color); gr.addColorStop(1, '#000');
+  const c = rgb(color), gr = ctx.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, `rgba(${c},1)`); gr.addColorStop(0.45, `rgba(${c},.35)`); gr.addColorStop(1, `rgba(${c},0)`);
   ctx.globalAlpha = alpha; ctx.fillStyle = gr;
-  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
 }
 
 /**
