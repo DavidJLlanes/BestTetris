@@ -19,6 +19,7 @@ export function updateEffects(dt) {
   fx.trails = fx.trails.filter((t) => t.t < t.life);
   if (fx.lockFlash) { fx.lockFlash.t -= dt; if (fx.lockFlash.t <= 0) fx.lockFlash = null; }
   if (fx.intro) { fx.intro.t += dt; if (fx.intro.t > 1.6) fx.intro = null; }
+  if (fx.lockLight) { fx.lockLight.t -= dt; if (fx.lockLight.t <= 0) fx.lockLight = null; }
   fx.levelFlash = Math.max(0, fx.levelFlash - dt * 1.5);
   fx.shake = damp(fx.shake, 0, 12, dt);
   stepSpring(fx.bounce, dt);

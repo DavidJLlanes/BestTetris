@@ -3,6 +3,7 @@ export const fx = {
   particles: [],
   texts: [],
   lockFlash: null,      // { cells, t }
+  lockLight: null,      // { x, y, color, t, life }: luz que suelta la pieza al fijarse
   intro: null,          // { t }: el tablero se ensambla durante la cuenta atrás
   danger: 0,            // 0..1: pila cerca del techo (la pieza en juego tiembla)
   levelFlash: 0,        // 0..1
