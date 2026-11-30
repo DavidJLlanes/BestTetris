@@ -4,17 +4,18 @@ export const MAZE = {
   stepMin: 0.2,
   stepPerLevel: 0.012,
   lives: 3,
-  mazeRows: 7,          // filas del laberinto inicial (al fondo)
+  mazeRows: 5,          // filas del laberinto inicial (al fondo; con 7 los novatos se ahogaban en un minuto)
   gaps: 2,              // tramos rotos del primer camino
+  sealedMove: 3,        // segundos con la salida encerrada antes de abrirla en otro sitio
   exitAbove: [3, 6],    // las salidas siguientes flotan entre estas filas por encima de la pila
-  ghostFirst: 6,        // segundos hasta el primer fantasma
-  ghostEvery: 8,        // y entre fantasmas (baja con cada salida)
+  ghostFirst: 12,       // segundos hasta el primer fantasma
+  ghostEvery: 10,       // y entre fantasmas (baja con cada salida)
   ghostEveryMin: 3.5,
-  ghostSpeed: 0.75,     // celdas por segundo
+  ghostSpeed: 0.6,      // celdas por segundo
   ghostPerGate: 0.1,
   ghostSpeedMax: 1.6,
   hitInvuln: 1.8,       // segundos de respiro tras un golpe
-  gatePoints: 250,      // por salida × número de salida × nivel
+  gatePoints: 600,      // por salida × nivel
   ghostPoints: 60,      // por fantasma disuelto × nivel
 };
 

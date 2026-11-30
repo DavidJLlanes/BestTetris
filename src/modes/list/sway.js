@@ -4,10 +4,10 @@
  */
 export const SWAY_PHASES = [
   { id: 'calm', name: 'Calma', secs: 12, interval: 1.0, color: '#5cff9d' },
-  { id: 'breeze', name: 'Brisa', secs: 8, interval: 0.3, color: '#46e6ff' },
-  { id: 'gust', name: '¡Ráfaga!', secs: 5, interval: 0.05, color: '#ff5c7a' },
+  { id: 'breeze', name: 'Brisa', secs: 8, interval: 0.4, color: '#46e6ff' },
+  { id: 'gust', name: '¡Ráfaga!', secs: 5, interval: 0.1, color: '#ff5c7a' },
 ];
-const FASTER = 0.92;
+const FASTER = 0.88; // empieza suave y cada ciclo aprieta más (al 5.º ciclo la ráfaga ya es como antes)
 const WARN = 1.5; // segundos de aviso antes de cada cambio
 
 export default {

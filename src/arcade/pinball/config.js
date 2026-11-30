@@ -18,8 +18,8 @@ export const PINBALL = {
   flipUp: -0.5,         // ángulo arriba del todo
   flipRise: 0.07, flipHold: 0.12, flipFall: 0.2,
   flipSpeed: 11,        // velocidad con la que sale la bola de un golpe de flipper
-  multTime: 14,         // segundos que dura el multiplicador al subir
-  multStep: 6,          // después baja un punto cada tantos segundos
+  multTime: 8,          // segundos que aguanta el multiplicador tras cada línea
+  multStep: 4,           // después baja un punto cada tantos segundos
   multMax: 8,
   relaunch: 1.1,
   tableRows: 3,         // filas de parachoques al empezar

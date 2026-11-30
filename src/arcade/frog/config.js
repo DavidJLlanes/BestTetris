@@ -5,11 +5,11 @@ export const FROG = {
   hop: 0.42,            // segundos que dura un salto
   rest: 0.22,           // descanso entre saltos
   fallPerRow: 0.07,
-  every: 2.8,           // segundos entre piezas flotantes
+  every: 3.4,           // segundos entre piezas flotantes
   everyMin: 1.8,
-  everyPerLevel: 0.12,
-  sink: 0.75,           // filas por segundo que bajan las piezas flotantes
-  sinkPerLevel: 0.04,
+  everyPerLevel: 0.14,
+  sink: 0.6,            // filas por segundo que bajan las piezas flotantes
+  sinkPerLevel: 0.05,
   sinkMax: 1.1,
   drift: [0.6, 1.25],   // velocidad de lado (columnas por segundo)
   widths: [2, 2, 3, 3, 4],

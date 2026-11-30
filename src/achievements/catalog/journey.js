@@ -17,7 +17,7 @@ const total = (k, n) => (ctx) => ((P(ctx).totals || {})[k] || 0) >= n;
 const tramoPerfect = (p) => TRAMOS.some((_, t) => MAIN.slice(t * 6, t * 6 + 6).every((l) => starsOf(p, l.id) === 3));
 
 export default [
-  { id: 'j-first', name: 'Primera luz', desc: 'Completa tu primera constelación del Viaje', tier: 'bronze', icon: '✧', on: 'journey', test: (c) => R(c).won },
+  { id: 'j-first', name: 'Primera constelación', desc: 'Completa tu primera constelación del Viaje', tier: 'bronze', icon: '✧', on: 'journey', test: (c) => R(c).won },
   ...BOSS.map(([name, tier], t) => ({ id: `j-boss-${t + 1}`, name, desc: `Vence a ${bossOf(t).sky.name}, el jefe de ${TRAMOS[t].name}`, tier, icon: '♛', on: 'journey', test: (c) => starsOf(P(c), bossOf(t).id) > 0 })),
   { id: 'j-path-12', name: 'Rumbo fijo', desc: 'Completa 12 constelaciones del camino', tier: 'bronze', icon: '☄', on: 'journey', test: (c) => wonCount(P(c), MAIN) >= 12 },
   { id: 'j-path-24', name: 'Medio cielo', desc: 'Completa 24 constelaciones del camino', tier: 'silver', icon: '☄', on: 'journey', test: (c) => wonCount(P(c), MAIN) >= 24 },
@@ -29,7 +29,7 @@ export default [
   { id: 'j-stars-130', name: 'Firmamento', desc: 'Reúne 130 estrellas en el Viaje', tier: 'gold', icon: '★', on: 'journey', test: (c) => totalStars(P(c)) >= 130 },
   { id: 'j-stars-max', name: 'Perfección celeste', desc: 'Todas las estrellas del Viaje (3 en cada constelación)', tier: 'prism', icon: '✪', on: 'journey', test: (c) => totalStars(P(c)) >= maxStars() },
   { id: 'j-tramo-3', name: 'Tramo perfecto', desc: 'Las 6 constelaciones de un tramo con 3 estrellas', tier: 'gold', icon: '✪', on: 'journey', test: (c) => tramoPerfect(P(c)) },
-  { id: 'j-hidden-1', name: 'Explorador', desc: 'Completa una constelación oculta', tier: 'silver', icon: '?', on: 'journey', test: (c) => R(c).won && R(c).level.kind === 'hidden' },
+  { id: 'j-hidden-1', name: 'Cazador de secretos', desc: 'Completa una constelación oculta', tier: 'silver', icon: '?', on: 'journey', test: (c) => R(c).won && R(c).level.kind === 'hidden' },
   { id: 'j-hidden-8', name: 'Mapa secreto', desc: 'Completa las 8 constelaciones ocultas', tier: 'prism', icon: '?', on: 'journey', test: (c) => wonCount(P(c), HIDDEN) >= 8 },
   { id: 'j-event', name: 'Lluvia de estrellas', desc: 'Completa la constelación de una lluvia de estrellas', tier: 'silver', icon: '☔', on: 'journey', test: (c) => R(c).won && R(c).level.kind === 'event' },
   { id: 'j-event-3', name: 'Bajo la lluvia', desc: '3 estrellas en una lluvia de estrellas', tier: 'gold', icon: '☔', on: 'journey', test: (c) => R(c).stars === 3 && R(c).level.kind === 'event' },

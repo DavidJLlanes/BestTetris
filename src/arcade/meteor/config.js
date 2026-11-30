@@ -1,11 +1,11 @@
 /** Ajustes de Lluvia de meteoritos (en celdas y segundos). */
 export const METEOR = {
   radius: 0.4,          // radio de cada roca
-  fall: 1.25,           // filas por segundo en el nivel 1
-  fallPerLevel: 0.16,
+  fall: 1.05,           // filas por segundo en el nivel 1
+  fallPerLevel: 0.18,
   fallMax: 3.6,
-  every: 3.4,           // segundos entre meteoritos en el nivel 1
-  everyPerLevel: 0.2,
+  every: 4.0,           // segundos entre meteoritos en el nivel 1
+  everyPerLevel: 0.22,
   everyMin: 1.35,
   drift: 0.45,          // deriva lateral máxima (columnas por segundo)
   reload: 0.42,         // segundos entre disparos del cañón

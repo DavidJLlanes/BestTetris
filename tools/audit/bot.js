@@ -6,6 +6,7 @@
 import { placements } from '../../src/puzzles/solver/placements.js';
 import { pieceCells } from '../../src/core/pieces/pieceCells.js';
 import { createPiece } from '../../src/core/pieces/createPiece.js';
+import { collides } from '../../src/core/pieces/collides.js';
 import { holdPiece } from '../../src/core/game/holdPiece.js';
 
 /** Tablero tras fijar unas celdas y limpiar las filas llenas, y cuántas se limpiaron. */
@@ -39,13 +40,24 @@ function value(board, full) {
 const WELLS = typeof process === 'undefined' || process.env.WELLS !== '0'; // también corre en el navegador
 
 /** Copia sin efectos: sin avisos ni ganchos que disparen (Invasión dispara al girar). */
-const quiet = (g, board, cur) => ({ ...g, board, cur, emit: () => {}, hooks: { ...g.hooks, onRotate: null } });
+// Copia mínima (solo lo que miran mover y girar): copiar el estado entero en cada paso de la búsqueda era lentísimo
+const quiet = (g, board, cur) => ({ board, cur, rules: g.rules, hooks: {}, emit: () => {}, resets: 0, lockTimer: 0, lowestY: cur ? cur.y : 0, lastRotate: g.lastRotate, lastKick: g.lastKick });
+
+/** Posiciones de una pieza soltada en vertical desde arriba (rápido; para mirar por delante). */
+function drops(g, board, type) {
+  const out = [], p = createPiece(type), rots = g.rules.rotate === false ? 1 : 4;
+  for (let rot = 0; rot < rots; rot++) for (let x = -2; x < 10; x++) {
+    let y = p.y;
+    if (collides(board, p, rot, x, y)) continue;
+    while (!collides(board, p, rot, x, y + 1)) y++;
+    out.push({ cur: { type, rot, x, y } });
+  }
+  return out;
+}
 
 function best(g, board, type, depth) {
-  const probe = quiet(g, board, createPiece(type));
-  if (!probe.cur) return { v: -1e9 };
-  let top = { v: -Infinity };
-  for (const s of placements(probe)) {
+  let top = { v: -1e9 };
+  for (const s of drops(g, board, type)) {
     const r = place(board, pieceCells(s.cur));
     let v = value(r.board, r.full);
     if (depth > 1 && g.queue[0]) v = Math.max(v, best(g, r.board, g.queue[0], 1).v) + v * 0.1;
@@ -54,6 +66,8 @@ function best(g, board, type, depth) {
   return top;
 }
 
+export { quiet };
+
 /** Coloca la pieza activa en la mejor posición (sin soltarla). Devuelve false si no hay. */
 export function aim(g) {
   if (!g.cur) return false;
@@ -61,7 +75,8 @@ export function aim(g) {
   // Reserva: si la otra pieza (la guardada o la siguiente) encaja claramente mejor, se cambia
   const other = g.hold || g.queue[0];
   if (g.rules.hold && !g.holdUsed && other && other !== g.cur.type && other !== 'K'
-    && best(g, g.board, other, 2).v > best(g, g.board, g.cur.type, 2).v + 0.5 && holdPiece(g) && g.cur) return aim(g);
+    && best(g, g.board, other, 2).v > best(g, g.board, g.cur.type, 2).v + 0.5 && holdPiece(g) && g.cur && !g.over) return aim(g);
+  if (g.over) return false; // la pieza de la reserva ya no cabía
   const quietG = quiet(g, g.board, { ...g.cur });
   let top = { v: -Infinity };
   for (const s of placements(quietG)) {

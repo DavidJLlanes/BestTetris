@@ -45,5 +45,11 @@ export function mazeReactions() {
     rumble(0.6, 160);
     vibrate([20, 30, 20]);
   });
+  on('exitMove', () => {
+    const e = app.game && app.game.custom.exit;
+    if (e) fx.rings.push({ x: e.x + 0.5, y: e.y - HIDDEN + 0.5, w: 2, color: '#ffd34f', t: 0, life: 0.6 });
+    playSfx('cTick');
+    floatText('LA SALIDA SE MUEVE', 'quedó encerrada · búscala en su sitio nuevo', '#ffd34f', 0.9);
+  });
   on('gameStart', () => { steps = 0; });
 }

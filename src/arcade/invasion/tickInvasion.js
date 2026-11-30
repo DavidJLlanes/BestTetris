@@ -17,7 +17,7 @@ export function tickInvasion(g, dt) {
   tickShots(g, dt);
   if (c.pause > 0) { c.pause -= dt; if (c.pause <= 0) newWave(g); return; }
   if (!aliveDrones(c.fleet).length) {
-    const bonus = INVASION.waveBonus * c.wave * g.level;
+    const bonus = INVASION.waveBonus * c.wave; // sin multiplicar por nivel: oleada y nivel suben juntos y los puntos se disparaban
     g.score += bonus;
     g.stats.waves = c.wave;
     g.emit('waveClear', { wave: c.wave, bonus });

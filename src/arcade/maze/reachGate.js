@@ -4,7 +4,7 @@ import { placeExit } from './placeExit.js';
 /** El explorador encuentra la salida: puntos, recupera una vida, los fantasmas se disuelven y se abre otra. */
 export function reachGate(g) {
   const c = g.custom, gate = (g.stats.gates || 0) + 1, at = c.exit;
-  const points = MAZE.gatePoints * gate * g.level;
+  const points = MAZE.gatePoints * g.level;
   g.score += points;
   g.stats.gates = gate;
   c.lives = Math.min(MAZE.lives, c.lives + 1);

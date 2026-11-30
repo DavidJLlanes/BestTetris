@@ -52,9 +52,12 @@ test('Pinball: los bloques puntúan con el multiplicador y las líneas lo suben'
   run(g, 4);
   assert.ok(g.stats.hits > 0, 'la bola golpea la mesa');
   const before = g.score;
-  g.lines += 2;
+  g.lines += 3; // ×1→×2 cuesta 1 línea y ×2→×3 cuesta 2
   run(g, 0.02);
   assert.equal(g.custom.mult, 3);
+  g.lines += 2;
+  run(g, 0.02);
+  assert.equal(g.custom.mult, 3, 'para ×4 hacen falta 3 líneas más');
   assert.ok(names().includes('pinMult'));
   assert.ok(g.score >= before);
 });
@@ -131,4 +134,27 @@ test('Arcade: Meteoritos, Pinball y Ranita se abren en cadena tras Plataformas y
   const ids = ARCADE.map((a) => a.id);
   for (const id of ['meteor-150', 'pinball-80k', 'frog-cross6']) assert.ok(ids.includes(id));
   assert.equal(ARCADE.filter((a) => a.tier === 'gold').length, 9);
+});
+
+test('Laberinto: una salida encerrada por huecos tapados se abre en otro sitio', async () => {
+  const { exitSealed } = await import('../../src/arcade/maze/exitSealed.js');
+  const { g } = testGame('maze');
+  for (const row of g.board) row.fill(null);
+  // Explorador abajo a la izquierda; la salida, en un hueco tapado al otro lado de una columna vacía cubierta
+  for (let x = 0; x < 10; x++) g.board[21][x] = x === 5 ? null : 'G';
+  for (let x = 0; x < 10; x++) g.board[20][x] = 'G';
+  Object.assign(g.custom.explorer, { x: 0, y: 21, rx: 0, ry: 21 });
+  g.board[21][4] = null; g.board[21][6] = null;
+  g.custom.exit = { x: 5, y: 21, age: 0 };
+  // La fila 20 tapa los huecos de la 21 pero el explorador puede subir por ella: no está encerrada
+  assert.equal(exitSealed(g), false);
+  // Si además la fila 20 tiene un hueco bajo techo, la salida al fondo queda sin camino posible
+  for (let x = 0; x < 10; x++) g.board[19][x] = 'G';
+  for (let x = 0; x < 10; x++) g.board[20][x] = null;
+  g.board[20][0] = 'G';
+  assert.equal(exitSealed(g), true);
+  g.custom.rest = 0; g.custom.ghostTimer = 99;
+  run(g, 5);
+  assert.notDeepEqual([g.custom.exit.x, g.custom.exit.y], [5, 21], 'la salida se ha movido');
+  assert.equal(exitSealed(g), false);
 });
