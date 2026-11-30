@@ -8,15 +8,19 @@ import { bounceOffPiece } from './bounceOffPiece.js';
 import { keepVertical } from './keepVertical.js';
 import { loseBall } from './loseBall.js';
 import { launchBall } from './launchBall.js';
-import { BREAKER } from './config.js';
+import { BREAKER, brickRise } from './config.js';
+import { tickRise } from '../shared/tickRise.js';
+import { riseRow } from '../shared/riseRow.js';
 
 const MAX_BALLS = 3;
 
-/** Un paso de Rompemuros: mueve las bolas, rompe bloques, devuelve con la pieza y saca bolas nuevas. */
+/** Un paso de Rompemuros: el muro sube, mueve las bolas, rompe bloques, devuelve con la pieza y saca bolas nuevas. */
 export function tickBreaker(g, dt) {
   const c = g.custom;
   if (linesDelta(g) >= 4 && c.balls.length < MAX_BALLS) { launchBall(g); g.emit('multiBall', { count: c.balls.length }); }
   if (c.owedRows && !g.clearing) { raiseGarbage(g, c.owedRows, g.random); c.owedRows = 0; if (g.over) return; }
+  // El muro avanza: cada poco sube una fila de ladrillos que solo la bola (o tus líneas) quitan
+  tickRise(g, dt, brickRise(g.level), (gg) => riseRow(gg, BREAKER.rowColors, 2)); if (g.over) return;
   if (!c.balls.length) {
     c.relaunch -= dt;
     if (c.relaunch <= 0 && !g.clearing) launchBall(g, c.launchCol);

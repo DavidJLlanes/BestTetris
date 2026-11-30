@@ -29,10 +29,10 @@ export function climbReactions() {
     rumble(0.6, 160);
     vibrate([20, 30, 20]);
   });
-  on('starFade', ({ x, y }) => {
+  on('starFade', ({ x, y, rows = 1 }) => {
     spawnParticles(x + 0.5, y - HIDDEN + 0.5, '#ff7b3d', 12, { speed: 4, life: 0.6, size: 2.4 });
     playSfx('cFade');
-    floatText('SE APAGÓ LA ESTRELLA', 'sube una fila', '#ff7b3d', 0.85);
+    floatText('SE APAGÓ LA ESTRELLA', rows > 1 ? `suben ${rows} filas` : 'sube una fila', '#ff7b3d', 0.85);
     impact(6, app.settings.shake);
     rumble(0.7, 180);
   });

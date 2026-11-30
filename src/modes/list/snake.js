@@ -14,7 +14,7 @@ export default {
   order: 23,
   name: 'Serpiente estelar',
   description: 'Tus piezas son sus paredes',
-  intro: 'Que coma astros · tus líneas la alargan · no la encierres',
+  intro: 'Que coma astros · el que se apaga cae como roca · no la encierres',
   icon: '∿',
   record: 'score',
   arcade: true,

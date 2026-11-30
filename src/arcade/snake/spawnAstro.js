@@ -3,6 +3,7 @@ import { isOpen } from '../shared/isOpen.js';
 import { pieceCellSet } from '../shared/pieceCellSet.js';
 import { floodCount } from './floodCount.js';
 import { onBody } from './onBody.js';
+import { astroLife } from './config.js';
 
 /**
  * Pone un astro en una casilla libre, lejos de la cabeza y, si puede, en una zona a la que
@@ -25,7 +26,7 @@ export function spawnAstro(g) {
   }
   if (!pool.length) pool = all;
   const p = pool[Math.floor(g.random() * pool.length)];
-  const astro = { x: p.x, y: p.y, age: 0, spin: g.random() * 6 };
+  const astro = { x: p.x, y: p.y, age: 0, life: astroLife(g.level), spin: g.random() * 6 };
   c.astros.push(astro);
   return astro;
 }

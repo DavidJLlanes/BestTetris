@@ -2,6 +2,7 @@ import { drawOrb } from '../render/drawOrb.js';
 import { BREAKER } from './config.js';
 import { HIDDEN } from '../../config/board.js';
 import { stackTop } from '../shared/stackTop.js';
+import { drawRiseBar } from '../shared/drawRiseBar.js';
 
 const COLOR = '#46e6ff';
 
@@ -9,6 +10,7 @@ const COLOR = '#46e6ff';
 export function drawBreaker(ctx, g, now, settings = {}) {
   const c = g.custom, r = BREAKER.radius;
   if (!c.balls) return;
+  drawRiseBar(ctx, g, COLOR, now, settings.calm);
   const trail = settings.calm ? 2 : BREAKER.trail;
   for (const b of c.balls) {
     for (let i = Math.min(trail, b.trail.length) - 1; i >= 1; i--) {

@@ -12,7 +12,7 @@ export function popGroups(g) {
   g.stats.gemPops = (g.stats.gemPops || 0) + cas.groups.length;
   g.stats.gemChain = Math.max(g.stats.gemChain || 0, cas.chain);
   g.emit('gemPop', { groups: popped, chain: cas.chain, points, gems });
-  const { board, falls } = collapseColumns(g.board);
+  const { board, falls } = collapseColumns(g.board, cas.groups.flat());
   cas.target = board;
   cas.falls = falls;
   for (const f of falls) g.board[f.from][f.x] = null; // mientras caen, se dibujan aparte

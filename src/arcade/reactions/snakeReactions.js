@@ -45,5 +45,10 @@ export function snakeReactions() {
     playSfx('sSpawn');
     spawnParticles(x + 0.5, y - HIDDEN + 0.5, '#9dff5c', 10, { speed: 4, life: 0.5, size: 2 });
   });
+  on('astroExpire', ({ x, y }) => {
+    spawnParticles(x + 0.5, y - HIDDEN + 0.5, '#ff7b3d', app.settings.calm ? 4 : 12, { speed: 4, life: 0.5, size: 2 });
+    playSfx('mFall');
+    floatText('ASTRO APAGADO', 'cae como roca · déjale camino', '#ff7b3d', 0.8, 1.4);
+  });
   on('astroLost', ({ x, y }) => spawnParticles(x + 0.5, y - HIDDEN + 0.5, '#ffd34f', 6, { speed: 3, life: 0.4, size: 2 }));
 }

@@ -8,7 +8,7 @@ import { PINBALL } from './config.js';
 export function setupPinball(g) {
   seedTable(g);
   Object.assign(g.custom, {
-    ball: null, relaunch: PINBALL.relaunch * 0.6, dropX: 5, flippers: [newFlipper(-1), newFlipper(1)],
+    ball: null, relaunch: PINBALL.relaunch * 0.6, dropX: 2, flippers: [newFlipper(-1), newFlipper(1)],
     lit: {}, mult: 1, multT: 0, charge: 0, seenLines: 0, owedRows: 0, clock: 0, topY: HIDDEN,
   });
   Object.assign(g.stats, { hits: 0, multMax: 1, drains: 0 });

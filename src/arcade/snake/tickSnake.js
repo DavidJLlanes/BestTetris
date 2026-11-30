@@ -5,8 +5,9 @@ import { growByLines } from './growByLines.js';
 import { newSnake } from './newSnake.js';
 import { stepSnake } from './stepSnake.js';
 import { shiftSnake } from './shiftSnake.js';
+import { expireAstros } from './expireAstros.js';
 
-/** Un paso de Serpiente estelar: crece con las líneas, avanza a su ritmo y renace tras chocar. */
+/** Un paso de Serpiente estelar: crece con las líneas, los astros olvidados caen como roca, avanza y renace tras chocar. */
 export function tickSnake(g, dt) {
   const c = g.custom;
   const lines = linesDelta(g);
@@ -15,6 +16,8 @@ export function tickSnake(g, dt) {
   for (const a of c.astros) a.age += dt;
   if (g.clearing) return; // mientras se van las filas, todo espera
   payOwedRows(g, (dy) => shiftSnake(g, (y) => y + dy));
+  if (g.over) return;
+  expireAstros(g);
   if (g.over) return;
   if (!c.snake) {
     c.wait -= dt;

@@ -12,7 +12,7 @@ export default {
   order: 27,
   name: 'Pinball',
   description: 'Tus bloques son parachoques',
-  intro: 'Cada bloque que toca la bola suma · las líneas multiplican',
+  intro: 'Cada bloque que toca la bola suma · no la dejes caer en el centro',
   icon: '◉',
   record: 'score',
   arcade: true,

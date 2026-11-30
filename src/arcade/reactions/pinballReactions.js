@@ -35,11 +35,11 @@ export function pinballReactions() {
   });
   on('pinMultDown', () => playSfx('pDown'));
   on('pinLaunch', ({ x, y }) => { playSfx('pLaunch'); spawnParticles(x, y - HIDDEN, '#ffffff', 8, { speed: 4, life: 0.4, size: 2 }); });
-  on('pinDrain', ({ x }) => {
+  on('pinDrain', ({ x, y = 19.6, rows = 1 }) => {
     streak = 0;
     playSfx('pDrain');
-    spawnParticles(x, 19.6, '#ff3355', 14, { speed: 6, vy: -6, life: 0.6, size: 2.5 });
-    floatText('BOLA PERDIDA', 'sube una fila', '#ff3355', 0.85);
+    spawnParticles(x, y, '#ff3355', 14, { speed: 6, vy: -6, life: 0.6, size: 2.5 });
+    floatText('BOLA PERDIDA', rows > 1 ? `suben ${rows} filas` : 'sube una fila', '#ff3355', 0.85);
     impact(6, app.settings.shake);
     rumble(0.7, 200);
     vibrate([25, 30, 25]);

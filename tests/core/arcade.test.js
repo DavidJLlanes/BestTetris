@@ -63,12 +63,16 @@ test('Gemas: dos piezas iguales que se tocan forman un grupo de 8', () => {
   assert.equal(findGroups(b).length, 0);
 });
 
-test('Gemas: la cascada deja caer lo de encima', () => {
+test('Gemas: la cascada baja lo de encima de lo que estalló, sin rellenar huecos que ya había', () => {
   const b = createBoard();
-  b[18][3] = 'I'; b[21][3] = 'L';
-  const { board, falls } = collapseColumns(b);
-  assert.equal(board[20][3], 'I');
+  // Columna 3: I en 17, gema que estalla en 18 (ya vacía), hueco viejo en 20 y L en 21
+  b[17][3] = 'I'; b[21][3] = 'L';
+  const { board, falls } = collapseColumns(b, [[3, 18]]);
+  assert.equal(board[18][3], 'I');
+  assert.equal(board[20][3], null, 'el hueco de antes sigue');
+  assert.equal(board[21][3], 'L');
   assert.equal(falls.length, 1);
+  assert.equal(collapseColumns(b, [[5, 21]]).falls.length, 0, 'otra columna no se toca');
 });
 
 test('Gemas: al fijar dos piezas iguales juntas estallan y la partida sigue', () => {

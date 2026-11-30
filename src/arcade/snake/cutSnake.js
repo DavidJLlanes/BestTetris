@@ -1,10 +1,12 @@
 import { crashSnake } from './crashSnake.js';
 import { spawnAstro } from './spawnAstro.js';
 import { onBody } from './onBody.js';
+import { dropBlock } from '../shared/dropBlock.js';
 
 /**
  * Al fijar una pieza encima de la serpiente: si pilla la cabeza, choca; si pilla el cuerpo,
- * se pierde de ahí a la cola. Un astro tapado se apaga y sale otro.
+ * se pierde de ahí a la cola y la cola cortada cae como roca (un bloque por cada tres casillas).
+ * Un astro tapado se apaga y sale otro.
  */
 export function cutSnake(g, p, cells) {
   const c = g.custom, covered = (a) => cells.some(([x, y]) => x === a.x && y === a.y);
@@ -23,4 +25,5 @@ export function cutSnake(g, p, cells) {
   s.prev.length = s.body.length;
   c.grow = 0;
   g.emit('snakeCut', { cells: tail, len: s.body.length });
+  for (let i = 0; i < tail.length && !g.over; i += 3) dropBlock(g, tail[i][0], 'G');
 }

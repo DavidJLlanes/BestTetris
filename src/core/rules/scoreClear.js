@@ -8,10 +8,12 @@ import {
  */
 export function scoreClear({ lines, tspin, level, combo, b2b }) {
   let base = 0, label = '';
-  if (tspin === 'full') { base = TSPIN_POINTS[lines]; label = 'GIRO-T'; }
+  // Una cascada (Gemas) puede completar 5 filas o más: cuentan como el cuádruple y cada fila extra suma su parte
+  const top = LINE_POINTS.length - 1, k = Math.min(lines, top), extra = Math.max(0, lines - top);
+  if (tspin === 'full') { base = TSPIN_POINTS[lines] ?? TSPIN_POINTS.at(-1); label = 'GIRO-T'; }
   else if (tspin === 'mini') { base = MINI_TSPIN_POINTS[lines] ?? MINI_TSPIN_POINTS.at(-1); label = 'MINI GIRO-T'; }
-  else base = LINE_POINTS[lines];
-  if (lines) label = label ? `${label} ${CLEAR_NAMES[lines]}` : CLEAR_NAMES[lines];
+  else base = LINE_POINTS[k] + extra * Math.round(LINE_POINTS[top] / top);
+  if (lines) label = label ? `${label} ${CLEAR_NAMES[k]}` : CLEAR_NAMES[k];
 
   if (!lines) {
     return { points: base * level, label, combo: -1, b2b, backToBack: false, comboCount: 0 };

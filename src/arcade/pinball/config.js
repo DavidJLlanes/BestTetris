@@ -22,9 +22,16 @@ export const PINBALL = {
   multStep: 4,           // después baja un punto cada tantos segundos
   multMax: 8,
   relaunch: 1.1,
+  drainRowsEvery: 5,    // la bola perdida sube 1 fila, y una más cada tantos niveles
   tableRows: 3,         // filas de parachoques al empezar
   rowColors: ['T', 'I', 'L'],
   trail: 7,
 };
+
+/**
+ * Desagüe: una franja en el centro, entre los dos flippers. Si la bola cae encima de tu pila ahí,
+ * se pierde (salvo que la salve tu pieza). Empieza con 0,8 celdas de ancho y se ensancha con el nivel.
+ */
+export const drainWidth = (level) => Math.min(2.6, 0.8 + 0.12 * (level - 1));
 
 export const gravityFor = (level) => Math.min(PINBALL.gravityMax, PINBALL.gravity + PINBALL.gravityPerLevel * (level - 1));

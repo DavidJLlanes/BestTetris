@@ -1,5 +1,5 @@
 import { COLS, HIDDEN, TOTAL } from '../../config/board.js';
-import { PINBALL, gravityFor } from './config.js';
+import { PINBALL, gravityFor, drainWidth } from './config.js';
 import { touchCell } from './touchCell.js';
 import { hitFlipper } from './hitFlipper.js';
 
@@ -13,10 +13,11 @@ function bounce(v, kick, side) {
 
 /**
  * Mueve la bola dt segundos con gravedad, paredes, techo, flippers, bloques y pieza.
- * onHit(celda) se llama al chocar con un bloque de la pila o de la pieza en juego. Devuelve 'lost' si toca el fondo.
+ * onHit(celda) se llama al chocar con un bloque de la pila o de la pieza en juego. Devuelve 'lost' si toca
+ * el fondo o si cae sobre la pila en el desagüe del centro.
  */
 export function stepPinball(g, b, dt, pieceSet, onHit) {
-  const r = PINBALL.radius, grav = gravityFor(g.level);
+  const r = PINBALL.radius, grav = gravityFor(g.level), drain = drainWidth(g.level) / 2;
   b.vy += grav * dt;
   const s = Math.hypot(b.vx, b.vy);
   if (s > PINBALL.maxSpeed) { b.vx *= PINBALL.maxSpeed / s; b.vy *= PINBALL.maxSpeed / s; }
@@ -33,6 +34,7 @@ export function stepPinball(g, b, dt, pieceSet, onHit) {
     hit = touchCell(g, b, pieceSet);
     if (hit) {
       const down = b.vy > 0;
+      if (down && !hit.piece && Math.abs(b.x - COLS / 2) < drain) return 'lost';
       b.y -= b.vy * h;
       b.vy = down ? -Math.max(Math.abs(b.vy) * PINBALL.bounce, hit.piece ? PINBALL.pieceKick : PINBALL.bumperKick) : Math.abs(b.vy) * PINBALL.bounce;
       if (down) b.vx += (g.random() - 0.5) * PINBALL.nudge; // cada golpe la desvía un poco: recorre la mesa

@@ -7,6 +7,7 @@ import { climbReactions } from './climbReactions.js';
 import { meteorReactions } from './meteorReactions.js';
 import { pinballReactions } from './pinballReactions.js';
 import { frogReactions } from './frogReactions.js';
+import { riseReactions } from './riseReactions.js';
 
 /** Sonido, luz y vibración de los modos Arcade. */
 export function arcadeReactions() {
@@ -19,4 +20,5 @@ export function arcadeReactions() {
   meteorReactions();
   pinballReactions();
   frogReactions();
+  riseReactions();
 }
