@@ -4,7 +4,7 @@ import { getUnlocked } from '../../storage/achievements.js';
 const is = (mode) => (g) => g && g.mode === mode;
 const stat = (mode, key, n) => ({ g }) => is(mode)(g) && (g.stats[key] || 0) >= n;
 const score = (mode, n) => ({ g }) => is(mode)(g) && g.score >= n;
-const GOLDS = ['breaker-paddles', 'invasion-wave8', 'gems-30k', 'snake-50k', 'maze-gate5', 'climb-star6'];
+const GOLDS = ['breaker-paddles', 'invasion-wave8', 'gems-30k', 'snake-50k', 'maze-gate5', 'climb-star6', 'meteor-150', 'pinball-80k', 'frog-cross6'];
 
 export default [
   { id: 'breaker-bricks', name: 'Demoledor', desc: 'Rompe 100 bloques en una partida de Rompemuros', tier: 'bronze', icon: '●', on: ['score', 'finish'], test: stat('breaker', 'bricks', 100) },
@@ -25,5 +25,14 @@ export default [
   { id: 'climb-star1', name: 'Saltarín', desc: 'Alcanza una estrella en Plataformas', tier: 'bronze', icon: '★', on: ['score', 'finish'], test: stat('climb', 'stars', 1) },
   { id: 'climb-jumps', name: 'Acróbata', desc: 'Salta 60 veces en una partida de Plataformas', tier: 'silver', icon: '★', on: ['score', 'finish'], test: stat('climb', 'jumps', 60) },
   { id: 'climb-star6', name: 'Hasta el cielo', desc: 'Alcanza 6 estrellas en una partida de Plataformas', tier: 'gold', icon: '★', on: ['score', 'finish'], test: stat('climb', 'stars', 6) },
+  { id: 'meteor-30', name: 'Artillero', desc: 'Derriba 30 meteoritos en una partida de Lluvia de meteoritos', tier: 'bronze', icon: '☄', on: ['score', 'finish'], test: stat('meteor', 'meteors', 30) },
+  { id: 'meteor-25k', name: 'Cielo despejado', desc: '25.000 puntos en Lluvia de meteoritos', tier: 'silver', icon: '☄', on: ['score', 'finish'], test: score('meteor', 25000) },
+  { id: 'meteor-150', name: 'Escudo orbital', desc: 'Derriba 150 meteoritos en una partida de Lluvia de meteoritos', tier: 'gold', icon: '☄', on: ['score', 'finish'], test: stat('meteor', 'meteors', 150) },
+  { id: 'pinball-hits', name: 'Parachoques', desc: 'La bola golpea 120 bloques en una partida de Pinball', tier: 'bronze', icon: '◉', on: ['score', 'finish'], test: stat('pinball', 'hits', 120) },
+  { id: 'pinball-x5', name: 'Multiplicador', desc: 'Sube el multiplicador hasta ×5 en Pinball', tier: 'silver', icon: '◉', on: ['score', 'finish'], test: stat('pinball', 'multMax', 5) },
+  { id: 'pinball-80k', name: 'Partida extra', desc: '80.000 puntos en Pinball', tier: 'gold', icon: '◉', on: ['score', 'finish'], test: score('pinball', 80000) },
+  { id: 'frog-cross1', name: 'Otra orilla', desc: 'La rana cruza el tablero en Ranita', tier: 'bronze', icon: '◒', on: ['score', 'finish'], test: stat('frog', 'crossings', 1) },
+  { id: 'frog-hops', name: 'Patas largas', desc: 'La rana salta 80 veces en una partida de Ranita', tier: 'silver', icon: '◒', on: ['score', 'finish'], test: stat('frog', 'hops', 80) },
+  { id: 'frog-cross6', name: 'Rana viajera', desc: 'La rana cruza 6 veces en una partida de Ranita', tier: 'gold', icon: '◒', on: ['score', 'finish'], test: stat('frog', 'crossings', 6) },
   { id: 'arcade-master', name: 'Rey de la recreativa', desc: 'Consigue los oros de todos los modos Arcade', tier: 'prism', icon: '✪', on: ['score', 'finish', 'xp'], test: () => GOLDS.every((id) => getUnlocked()[id]) },
 ];

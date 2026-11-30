@@ -56,6 +56,7 @@
   <link rel="stylesheet" href="styles/arcade.css">
   <link rel="stylesheet" href="styles/arcade-cards.css">
   <link rel="stylesheet" href="styles/arcade-art.css">
+  <link rel="stylesheet" href="styles/arcade-art3.css">
   <script type="module" src="src/boot.js"></script>
   <!-- modulepreload:start (generado: npm run preload) -->
   <link rel="modulepreload" href="src/achievements/catalog/arcade.js">
@@ -134,6 +135,33 @@
   <link rel="modulepreload" href="src/arcade/climb/startMove.js">
   <link rel="modulepreload" href="src/arcade/climb/tickClimb.js">
   <link rel="modulepreload" href="src/arcade/climb/touchStar.js">
+  <link rel="modulepreload" href="src/arcade/frog/chooseHop.js">
+  <link rel="modulepreload" href="src/arcade/frog/clearFrog.js">
+  <link rel="modulepreload" href="src/arcade/frog/config.js">
+  <link rel="modulepreload" href="src/arcade/frog/crossBank.js">
+  <link rel="modulepreload" href="src/arcade/frog/drawBank.js">
+  <link rel="modulepreload" href="src/arcade/frog/drawFrog.js">
+  <link rel="modulepreload" href="src/arcade/frog/drawFrogMode.js">
+  <link rel="modulepreload" href="src/arcade/frog/drawLeaves.js">
+  <link rel="modulepreload" href="src/arcade/frog/finishHop.js">
+  <link rel="modulepreload" href="src/arcade/frog/frogLock.js">
+  <link rel="modulepreload" href="src/arcade/frog/frogPos.js">
+  <link rel="modulepreload" href="src/arcade/frog/hopGoal.js">
+  <link rel="modulepreload" href="src/arcade/frog/hopTargets.js">
+  <link rel="modulepreload" href="src/arcade/frog/leafCols.js">
+  <link rel="modulepreload" href="src/arcade/frog/leafGap.js">
+  <link rel="modulepreload" href="src/arcade/frog/leafLanded.js">
+  <link rel="modulepreload" href="src/arcade/frog/moveLeaves.js">
+  <link rel="modulepreload" href="src/arcade/frog/petrifyLeaf.js">
+  <link rel="modulepreload" href="src/arcade/frog/placeFrog.js">
+  <link rel="modulepreload" href="src/arcade/frog/popByLines.js">
+  <link rel="modulepreload" href="src/arcade/frog/settleFrog.js">
+  <link rel="modulepreload" href="src/arcade/frog/setupFrog.js">
+  <link rel="modulepreload" href="src/arcade/frog/spawnLeaf.js">
+  <link rel="modulepreload" href="src/arcade/frog/standOn.js">
+  <link rel="modulepreload" href="src/arcade/frog/startHop.js">
+  <link rel="modulepreload" href="src/arcade/frog/tickFrog.js">
+  <link rel="modulepreload" href="src/arcade/frog/tickFrogMode.js">
   <link rel="modulepreload" href="src/arcade/gems/collapseColumns.js">
   <link rel="modulepreload" href="src/arcade/gems/config.js">
   <link rel="modulepreload" href="src/arcade/gems/drawCascade.js">
@@ -185,12 +213,53 @@
   <link rel="modulepreload" href="src/arcade/maze/stepExplorer.js">
   <link rel="modulepreload" href="src/arcade/maze/tickMaze.js">
   <link rel="modulepreload" href="src/arcade/maze/walkable.js">
+  <link rel="modulepreload" href="src/arcade/meteor/aimCannon.js">
+  <link rel="modulepreload" href="src/arcade/meteor/config.js">
+  <link rel="modulepreload" href="src/arcade/meteor/drawBeams.js">
+  <link rel="modulepreload" href="src/arcade/meteor/drawCannon.js">
+  <link rel="modulepreload" href="src/arcade/meteor/drawMeteor.js">
+  <link rel="modulepreload" href="src/arcade/meteor/drawMeteors.js">
+  <link rel="modulepreload" href="src/arcade/meteor/drawRock.js">
+  <link rel="modulepreload" href="src/arcade/meteor/fireCannon.js">
+  <link rel="modulepreload" href="src/arcade/meteor/impactMeteor.js">
+  <link rel="modulepreload" href="src/arcade/meteor/inSights.js">
+  <link rel="modulepreload" href="src/arcade/meteor/moveMeteors.js">
+  <link rel="modulepreload" href="src/arcade/meteor/salvo.js">
+  <link rel="modulepreload" href="src/arcade/meteor/setupMeteor.js">
+  <link rel="modulepreload" href="src/arcade/meteor/shootMeteor.js">
+  <link rel="modulepreload" href="src/arcade/meteor/spawnMeteor.js">
+  <link rel="modulepreload" href="src/arcade/meteor/tickMeteor.js">
+  <link rel="modulepreload" href="src/arcade/meteor/touchesStack.js">
+  <link rel="modulepreload" href="src/arcade/pinball/bumpBlock.js">
+  <link rel="modulepreload" href="src/arcade/pinball/config.js">
+  <link rel="modulepreload" href="src/arcade/pinball/drainBall.js">
+  <link rel="modulepreload" href="src/arcade/pinball/drawBall.js">
+  <link rel="modulepreload" href="src/arcade/pinball/drawFlippers.js">
+  <link rel="modulepreload" href="src/arcade/pinball/drawLit.js">
+  <link rel="modulepreload" href="src/arcade/pinball/drawMultiplier.js">
+  <link rel="modulepreload" href="src/arcade/pinball/drawPinball.js">
+  <link rel="modulepreload" href="src/arcade/pinball/flipperTip.js">
+  <link rel="modulepreload" href="src/arcade/pinball/hitFlipper.js">
+  <link rel="modulepreload" href="src/arcade/pinball/launchPinball.js">
+  <link rel="modulepreload" href="src/arcade/pinball/newFlipper.js">
+  <link rel="modulepreload" href="src/arcade/pinball/placeFlippers.js">
+  <link rel="modulepreload" href="src/arcade/pinball/seedTable.js">
+  <link rel="modulepreload" href="src/arcade/pinball/setupPinball.js">
+  <link rel="modulepreload" href="src/arcade/pinball/stepPinball.js">
+  <link rel="modulepreload" href="src/arcade/pinball/tickFlippers.js">
+  <link rel="modulepreload" href="src/arcade/pinball/tickMultiplier.js">
+  <link rel="modulepreload" href="src/arcade/pinball/tickPinball.js">
+  <link rel="modulepreload" href="src/arcade/pinball/touchCell.js">
+  <link rel="modulepreload" href="src/arcade/pinball/unstickBall.js">
   <link rel="modulepreload" href="src/arcade/reactions/arcadeReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/breakerReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/climbReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/frogReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/gemsReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/invasionReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/mazeReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/meteorReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/pinballReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/snakeReactions.js">
   <link rel="modulepreload" href="src/arcade/render/drawOrb.js">
   <link rel="modulepreload" href="src/arcade/render/orbSprite.js">
@@ -248,10 +317,13 @@
   <link rel="modulepreload" href="src/audio/music/tempo.js">
   <link rel="modulepreload" href="src/audio/sfx/arcadeSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/climbSfx.js">
+  <link rel="modulepreload" href="src/audio/sfx/frogSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/journeySfx.js">
   <link rel="modulepreload" href="src/audio/sfx/library.js">
   <link rel="modulepreload" href="src/audio/sfx/mazeSfx.js">
+  <link rel="modulepreload" href="src/audio/sfx/meteorSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/musical.js">
+  <link rel="modulepreload" href="src/audio/sfx/pinballSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/playMusical.js">
   <link rel="modulepreload" href="src/audio/sfx/playSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/snakeSfx.js">
@@ -519,12 +591,15 @@
   <link rel="modulepreload" href="src/modes/list/daily.js">
   <link rel="modulepreload" href="src/modes/list/dig.js">
   <link rel="modulepreload" href="src/modes/list/drift.js">
+  <link rel="modulepreload" href="src/modes/list/frog.js">
   <link rel="modulepreload" href="src/modes/list/gems.js">
   <link rel="modulepreload" href="src/modes/list/invasion.js">
   <link rel="modulepreload" href="src/modes/list/journey.js">
   <link rel="modulepreload" href="src/modes/list/marathon.js">
   <link rel="modulepreload" href="src/modes/list/master.js">
   <link rel="modulepreload" href="src/modes/list/maze.js">
+  <link rel="modulepreload" href="src/modes/list/meteor.js">
+  <link rel="modulepreload" href="src/modes/list/pinball.js">
   <link rel="modulepreload" href="src/modes/list/powers.js">
   <link rel="modulepreload" href="src/modes/list/purist.js">
   <link rel="modulepreload" href="src/modes/list/seasons.js">

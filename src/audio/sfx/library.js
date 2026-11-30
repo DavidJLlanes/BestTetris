@@ -6,6 +6,9 @@ import { ARCADE_SFX } from './arcadeSfx.js';
 import { SNAKE_SFX } from './snakeSfx.js';
 import { MAZE_SFX } from './mazeSfx.js';
 import { CLIMB_SFX } from './climbSfx.js';
+import { METEOR_SFX } from './meteorSfx.js';
+import { PINBALL_SFX } from './pinballSfx.js';
+import { FROG_SFX } from './frogSfx.js';
 
 /**
  * Efectos de sonido. Cada uno recibe (bus, t, opciones) donde opciones puede llevar
@@ -78,4 +81,7 @@ export const SFX = {
   ...SNAKE_SFX,
   ...MAZE_SFX,
   ...CLIMB_SFX,
+  ...METEOR_SFX,
+  ...PINBALL_SFX,
+  ...FROG_SFX,
 };

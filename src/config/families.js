@@ -9,7 +9,7 @@ export const FAMILIES = [
   { id: 'clasicos', name: 'Clásicos', hint: 'Los de siempre, a fondo', color: '#c07bff', modes: ['marathon', 'sprint', 'ultra', 'master', 'purist', 'zen'] },
   { id: 'raros', name: 'Raros', hint: 'Reglas que lo cambian todo', color: '#ff9d4f', modes: ['dig', 'tide', 'shadow', 'seasons', 'sway', 'chaos', 'powers', 'drift'] },
   // Arcade: bloques mezclados con géneros de recreativa. Con número impar, la primera tarjeta ocupa las dos columnas
-  { id: 'arcade', name: 'Arcade', hint: 'Recreativa con bloques', color: '#ff3fd2', icon: 'joystick', modes: ['breaker', 'invasion', 'gems', 'snake', 'maze', 'climb'] },
+  { id: 'arcade', name: 'Arcade', hint: 'Recreativa con bloques', color: '#ff3fd2', icon: 'joystick', modes: ['breaker', 'invasion', 'gems', 'snake', 'maze', 'climb', 'meteor', 'pinball', 'frog'] },
 ];
 
 /** Familia de un modo (por su id). Un modo que no esté en ninguna lista va a «Raros». */

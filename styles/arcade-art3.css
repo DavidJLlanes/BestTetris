@@ -1,0 +1,37 @@
+/*
+ * Ilustraciones de Lluvia de meteoritos, Pinball y Ranita en sus tarjetas. Igual que las demás
+ * Arcade: solo transform y opacity de elementos pequeños, y apagadas con «Reducir efectos» y con
+ * calidad baja (la tablet Android con Brave).
+ */
+.mode-art .art-rock { fill: #ffb070; }
+.mode-art .art-rock-tail { stroke: #ffd34f; stroke-width: 2.6; stroke-linecap: round; opacity: .7; }
+.mode-art .art-beam { fill: #fff; opacity: 0; }
+.mode-art .art-cannon { fill: var(--c2); }
+.mode-art .art-flip { stroke: color-mix(in srgb, var(--c1) 80%, #fff); stroke-width: 3; stroke-linecap: round; }
+.mode-art .art-flip-l { transform-origin: 1px 25px; }
+.mode-art .art-pinball { fill: #fff; transform: translate(0, 12px); }
+.mode-art .art-leaf { fill: color-mix(in srgb, var(--c2) 75%, #fff); opacity: .9; }
+.mode-art .art-frog { fill: #fff; transform: translate(0, 0); }
+
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-rock { animation: art-rock 2.4s linear infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-beam { animation: art-beam 2.4s linear infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-pinball { animation: art-pinball 1.6s ease-in-out infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-flip-l { animation: art-flip-l 1.6s ease-in-out infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-leaf-a { animation: art-leaf 3.6s ease-in-out infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-leaf-b { animation: art-leaf 3.6s ease-in-out infinite reverse; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-frog { animation: art-frog 3.6s ease-in-out infinite; }
+
+@keyframes art-rock { 0% { transform: translate(-8px, -10px); opacity: 0; } 10% { opacity: 1; } 55% { transform: translate(0, 0); opacity: 1; } 60%, 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes art-beam { 0%, 52% { opacity: 0; } 55% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes art-pinball { 0%, 100% { transform: translate(0, 12px); } 45% { transform: translate(-4px, 0); } 50% { transform: translate(-6px, 13px); } 55% { transform: translate(-3px, 9px); } }
+@keyframes art-flip-l { 0%, 44%, 60%, 100% { transform: rotate(0); } 50% { transform: rotate(-32deg); } }
+@keyframes art-leaf { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, 3px); } }
+@keyframes art-frog {
+  0%, 12% { transform: translate(0, 0); opacity: 1; } 24%, 38% { transform: translate(22px, -20px); }
+  52%, 64% { transform: translate(0, -32px); } 76% { transform: translate(6px, -46px); opacity: 1; } 86% { opacity: 0; } 100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode[data-family="arcade"] .art-rock, .mode[data-family="arcade"] .art-beam, .mode[data-family="arcade"] .art-pinball,
+  .mode[data-family="arcade"] .art-flip, .mode[data-family="arcade"] .art-leaf, .mode[data-family="arcade"] .art-frog { animation: none !important; }
+}

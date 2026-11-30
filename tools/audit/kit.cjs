@@ -31,7 +31,7 @@ const SEED_STORAGE = () => {
   localStorage.setItem('prisma.tutorialDone', 'true');
   const d = new Date().toLocaleDateString('es-ES');
   const rec = { value: 5000, score: 5000, lines: 10, level: 1, time: 60, date: d };
-  localStorage.setItem('prisma.records', JSON.stringify(Object.fromEntries(['breaker', 'invasion', 'gems', 'snake', 'maze'].map((id) => [id, [rec]]))));
+  localStorage.setItem('prisma.records', JSON.stringify(Object.fromEntries(['breaker', 'invasion', 'gems', 'snake', 'maze', 'climb', 'meteor', 'pinball'].map((id) => [id, [rec]]))));
 };
 
 async function newPage(browser, size) {

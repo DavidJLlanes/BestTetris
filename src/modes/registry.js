@@ -25,8 +25,11 @@ import gems from './list/gems.js';
 import snake from './list/snake.js';
 import maze from './list/maze.js';
 import climb from './list/climb.js';
+import meteor from './list/meteor.js';
+import pinball from './list/pinball.js';
+import frog from './list/frog.js';
 
-export const MODES = [tutorial, marathon, sprint, ultra, dig, tide, master, shadow, purist, daily, zen, seasons, sway, chaos, powers, journey, drift, breaker, invasion, gems, snake, maze, climb]
+export const MODES = [tutorial, marathon, sprint, ultra, dig, tide, master, shadow, purist, daily, zen, seasons, sway, chaos, powers, journey, drift, breaker, invasion, gems, snake, maze, climb, meteor, pinball, frog]
   .sort((a, b) => a.order - b.order);
 
 export const getMode = (id) => MODES.find((m) => m.id === id);

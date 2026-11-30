@@ -27,6 +27,9 @@ export const MODE_STYLE = {
   snake: ['#9dff5c', '#46e6ff', 'float'],
   maze: ['#3dffb0', '#b06bff', 'pulse'],
   climb: ['#ffd34f', '#3dffb0', 'float'],
+  meteor: ['#ff7b3d', '#46e6ff', 'flick'],
+  pinball: ['#ff3fd2', '#ffd34f', 'spin'],
+  frog: ['#5cff9d', '#3dffb0', 'float'],
 };
 
 export const modeStyle = (id) => MODE_STYLE[id] || ['#9a7bff', '#46e6ff', 'glint'];

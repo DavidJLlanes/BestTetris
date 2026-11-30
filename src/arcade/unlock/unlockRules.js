@@ -8,4 +8,7 @@ export const UNLOCK_RULES = {
   snake: { after: 'gems', score: 3000 },
   maze: { after: 'snake', score: 3000 },
   climb: { after: 'maze', score: 3000 },
+  meteor: { after: 'climb', score: 3000 },
+  pinball: { after: 'meteor', score: 3000 },
+  frog: { after: 'pinball', score: 3000 },
 };
