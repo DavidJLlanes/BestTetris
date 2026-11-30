@@ -54,7 +54,7 @@ Cada archivo hace una sola cosa y ninguno pasa de unas 70 líneas. Las dependenc
 - **Poder nuevo:** añade una entrada a `src/modes/powers/powerList.js` con su `use(g)`.
 - **Estación nueva o cambio de regla:** edita `src/modes/seasons/seasonList.js`.
 - **Tolerancia de gestos táctiles:** ajusta `src/config/gestures.js`; las pruebas de `tests/core/gestures.test.js` simulan trazos imperfectos.
-- **Logro nuevo:** añade una entrada a un archivo de `src/achievements/catalog/` con `on` (evento) y `test`.
+- **Logro nuevo:** añade una entrada a un archivo de `src/achievements/catalog/` con `on` (evento) y `test`, y su imagen WebP de 128 × 128 en `assets/achievements/<id>.webp`. La prueba `achievementArt.test.js` comprueba que ningún trofeo comparte imagen.
 - **Paso de tutorial nuevo:** añade una entrada a `src/tutorial/steps.js` con el evento que lo completa y el texto para teclado, mando y táctil.
 - **Capa musical nueva:** añade una función a `src/audio/music/layers.js`; decide si suena según la tensión del tablero.
 - **Paleta nueva:** añade una entrada a `src/config/palettes.js` y, para que se pueda elegir, a `src/progress/themes.js` con el nivel que la desbloquea.

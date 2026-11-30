@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="#d8e5fa"/><stop offset=".7" stop-color="#788cab"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <radialGradient id="glass"><stop stop-color="#8fb2ff" stop-opacity=".9"/><stop offset=".3" stop-color="#303a68"/><stop offset="1" stop-color="#090b2c"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <circle cx="64" cy="55" r="46" fill="#8fb2ff" opacity=".25" filter="url(#glow)"/>
+  <path d="M78 56.5 Q78.45 58.55 80.5 59 Q78.45 59.45 78 61.5 Q77.55 59.45 75.5 59 Q77.55 58.55 78 56.5" fill="#ffffff" opacity="0.8983333333333334"/><path d="M61 37.5 Q61.45 39.55 63.5 40 Q61.45 40.45 61 42.5 Q60.55 40.45 58.5 40 Q60.55 39.55 61 37.5" fill="#ffffff" opacity="0.615"/><path d="M45 67.5 Q45.27 68.73 46.5 69 Q45.27 69.27 45 70.5 Q44.73 69.27 43.5 69 Q44.73 68.73 45 67.5" fill="#ffffff" opacity="0.845"/><g transform="translate(0 0) scale(1 1)">
+    <path d="M32 91 Q11 75 25 69 Q39 76 32 91Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M30.5 82 Q9.8 67 24.5 60 Q38 68 30.5 82Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M29 73 Q8.6 59 24 51 Q37 60 29 73Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M27.5 64 Q7.4 51 23.5 42 Q36 52 27.5 64Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M26 55 Q6.2 43 23 33 Q35 44 26 55Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/>
+    <path d="M39 91 Q21 70 27 27" fill="none" stroke="#d8e5fa" stroke-width="2.2"/>
+  </g><g transform="translate(128 0) scale(-1 1)">
+    <path d="M32 91 Q11 75 25 69 Q39 76 32 91Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M30.5 82 Q9.8 67 24.5 60 Q38 68 30.5 82Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M29 73 Q8.6 59 24 51 Q37 60 29 73Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M27.5 64 Q7.4 51 23.5 42 Q36 52 27.5 64Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/><path d="M26 55 Q6.2 43 23 33 Q35 44 26 55Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/>
+    <path d="M39 91 Q21 70 27 27" fill="none" stroke="#d8e5fa" stroke-width="2.2"/>
+  </g>
+  <path d="M64 11 C79 18 94 22 101 35 Q107 56 99 78 Q87 96 64 102 Q41 96 29 78 Q21 56 27 35 C34 22 49 18 64 11Z" fill="url(#metal)" stroke="#ffffff" stroke-width="2.2"/>
+  <path d="M64 17 C77 24 89 27 95 38 Q99 56 93 75 Q82 90 64 96 Q46 90 35 75 Q29 56 33 38 C39 27 51 24 64 17Z" fill="url(#glass)" stroke="#a8eaff" stroke-width="1.4"/>
+  <path d="M37 38 Q63 18 91 37" fill="none" stroke="#fff" opacity=".5" stroke-width="1.6"/>
+  <path d="M80.2 62.9 L61.9 69.9 L51.2 57.2 L56.0 40.0 L75.8 42.8Z" fill="none" stroke="#8fb2ff" stroke-width="1.5" opacity=".55"/><circle cx="80.2" cy="62.9" r="2.2" fill="#ffffff"/><circle cx="61.9" cy="69.9" r="1.3" fill="#ffffff"/><circle cx="51.2" cy="57.2" r="1.3" fill="#ffffff"/><circle cx="56.0" cy="40.0" r="1.3" fill="#ffffff"/><circle cx="75.8" cy="42.8" r="1.3" fill="#ffffff"/><path d="M 28.1 50.6 L 28.11.6099999999999999 52.9 L 28.1 52.92.3 L 26.490000000000002 52.9 Z" fill="#a8eaff" stroke="#fff" stroke-width=".6"/><path d="M 28.1 50.6 L 28.1 52.92.3 M 26.490000000000002 52.9 H 28.11.6099999999999999" stroke="#fff" opacity=".6" stroke-width=".5"/><path d="M 99.5 59.400000000000006 L 99.51.6099999999999999 61.7 L 99.5 61.72.3 L 97.89 61.7 Z" fill="#8fb2ff" stroke="#fff" stroke-width=".6"/><path d="M 99.5 59.400000000000006 L 99.5 61.72.3 M 97.89 61.7 H 99.51.6099999999999999" stroke="#fff" opacity=".6" stroke-width=".5"/><path d="M 80.6 85.7 L 80.61.6099999999999999 88.0 L 80.6 88.02.3 L 78.99 88.0 Z" fill="#a8eaff" stroke="#fff" stroke-width=".6"/><path d="M 80.6 85.7 L 80.6 88.02.3 M 78.99 88.0 H 80.61.6099999999999999" stroke="#fff" opacity=".6" stroke-width=".5"/>
+  <circle cx="64" cy="55" r="19" fill="#101539" opacity=".8" stroke="#8fb2ff" stroke-width="1.3"/>
+  <text x="64" y="53" text-anchor="middle" font-size="17" font-weight="900" font-family="DejaVu Sans, sans-serif" fill="#ffffff" stroke="#303a68" stroke-width=".5">🎯</text>
+  <text x="64" y="67" text-anchor="middle" font-size="12" font-weight="bold" letter-spacing="1" font-family="DejaVu Sans, sans-serif" fill="#8fb2ff">1P</text>
+
+  <path d="M51 99 L77 99 L80 109 L48 109Z" fill="url(#metal)" stroke="#788cab" stroke-width="1"/>
+  <path d="M40 108 L88 108 L94 120 L34 120Z" fill="url(#metal)" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M39 116 L89 116" stroke="#ffffff" stroke-width="1" opacity=".8"/>
+  <text x="64" y="114.8" text-anchor="middle" font-size="6.2" letter-spacing="1" font-weight="bold" font-family="DejaVu Sans, sans-serif" fill="#303a68">PT</text>
+  </svg>
