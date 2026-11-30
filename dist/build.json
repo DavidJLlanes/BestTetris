@@ -1,0 +1,10 @@
+{
+  "source": "2e2dec60c93284a1",
+  "css": "dist/app-XFNT3QRJ.css",
+  "entry": "dist/boot-TXWWIMNN.js",
+  "chunks": [
+    "dist/c-ZHCBEKIK.js",
+    "dist/c-LW2YHKZT.js"
+  ],
+  "worker": "dist/solverWorker.js"
+}

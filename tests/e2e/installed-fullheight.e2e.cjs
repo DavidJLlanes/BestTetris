@@ -2,7 +2,7 @@
  * Prueba de navegador (no entra en `npm test`): app instalada en iPhone, donde iOS deja el área de
  * diseño más corta que la pantalla (893 de 956) aunque pinta desde arriba. La app, el fondo y la
  * decoración deben llegar hasta abajo del todo y los botones quedar enteros sobre la barra de inicio.
- * Uso: servir el juego en :8123 y `node tests/e2e/installed-fullheight.e2e.cjs`. Necesita Playwright.
+ * Uso (abre dev.html: sustituye un módulo suelto): servir el juego en :8123 y `node tests/e2e/installed-fullheight.e2e.cjs`. Necesita Playwright.
  */
 const { chromium, devices } = require('playwright');
 (async () => {
@@ -11,7 +11,7 @@ const { chromium, devices } = require('playwright');
   const p = await ctx.newPage();
   await p.addInitScript(() => Object.defineProperty(navigator, 'standalone', { get: () => true }));
   await p.route('**/src/util/safeArea.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'export function safeArea(){return {top:62,bottom:34,left:0,right:0};}' }));
-  await p.goto('http://localhost:8123/'); await p.waitForTimeout(800);
+  await p.goto('http://localhost:8123/dev.html'); await p.waitForTimeout(800);
   await p.click('[data-family=clasicos]'); await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
   const r = await p.evaluate(() => { const q = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }; return { app: q('#app'), decor: q('#decor'), aurora: q('.aurora'), top: q('.topbar'), touch: q('#touch') }; });
   const bad = [];

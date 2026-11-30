@@ -3,7 +3,7 @@
  * todo el alto de la pantalla pero solo se ve la franja entre la isla dinámica y la barra flotante
  * (visualViewport), y además hay márgenes seguros. Comprueba que barra superior, tablero, paneles
  * y todos los botones caen dentro de lo visible y que no hay desbordamiento horizontal.
- * Uso: servir el juego en :8123 y `node tests/e2e/ios26-visible.e2e.cjs`. Necesita Playwright.
+ * Uso (abre dev.html: sustituye un módulo suelto): servir el juego en :8123 y `node tests/e2e/ios26-visible.e2e.cjs`. Necesita Playwright.
  */
 const { chromium, devices } = require('playwright');
 (async () => {
@@ -21,7 +21,7 @@ const { chromium, devices } = require('playwright');
     }, [vis, top, bot]);
     // los márgenes simulados se leen con la sonda de safeArea: se sustituye env() por variables
     await p.route('**/src/util/safeArea.js', (r) => r.fulfill({ contentType: 'text/javascript', body: `export function safeArea(){return {top:${top},bottom:${bot},left:0,right:0};}` }));
-    await p.goto('http://localhost:8123/'); await p.waitForTimeout(800);
+    await p.goto('http://localhost:8123/dev.html'); await p.waitForTimeout(800);
     await p.click('[data-family=clasicos]'); await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
     const r = await p.evaluate(() => { const q = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
       return { top: q('.topbar'), board: q('#board'), hold: q('.hold-box'), next: q('.next-box'), touch: q('#touch'), sw: document.documentElement.scrollWidth }; });

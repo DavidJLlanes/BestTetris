@@ -1,13 +1,13 @@
 /**
  * Prueba de navegador (no entra en `npm test`): en 440x733 pulsa con el dedo cada botón táctil
  * y comprueba que hace su acción, y que pulsar no borra el tablero (destello).
- * Uso: servir el juego en :8123 y `node tests/e2e/touch-buttons.e2e.cjs`. Necesita Playwright.
+ * Uso: servir el juego en :8123 (abre dev.html para leer el estado) y `node tests/e2e/touch-buttons.e2e.cjs`. Necesita Playwright.
  */
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const p = await (await b.newContext({ viewport: { width: 440, height: 733 }, screen: { width: 440, height: 956 }, isMobile: true, hasTouch: true, userAgent: devices['iPhone 13'].userAgent })).newPage();
-  await p.goto('http://localhost:8123/'); await p.waitForTimeout(800);
+  await p.goto('http://localhost:8123/dev.html'); await p.waitForTimeout(800);
   await p.click('[data-family=clasicos]'); await p.click('button[data-mode=marathon]'); await p.waitForTimeout(2600);
   await p.evaluate(() => { const c = document.getElementById('board'); window.__clears = 0; const d = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'width'); Object.defineProperty(c, 'width', { get() { return d.get.call(this); }, set(v) { window.__clears++; d.set.call(this, v); } }); });
   const st = () => p.evaluate(async () => { const { app } = await import('/src/app/state.js'); const g = app.game; return { t: g.cur.type, x: g.cur.x, y: g.cur.y, r: g.cur.rot, hold: g.hold }; });

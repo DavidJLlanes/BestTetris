@@ -59,10 +59,10 @@ Cada archivo hace una sola cosa y ninguno pasa de unas 70 líneas. Las dependenc
 - **Capa musical nueva:** añade una función a `src/audio/music/layers.js`; decide si suena según la tensión del tablero.
 - **Paleta nueva:** añade una entrada a `src/config/palettes.js` y, para que se pueda elegir, a `src/progress/themes.js` con el nivel que la desbloquea.
 - **Fondo o arreglo musical nuevo:** una entrada en `src/progress/themes.js` (y en `src/audio/music/styles.js` si es música).
-- **Adorno nuevo del fondo:** una entrada en `src/config/decor.js` (sale solo en Ajustes > Decoración), su capa en `index.html` y su CSS en `styles/decor.css` con la clase `.no-<id>` para apagarlo.
+- **Adorno nuevo del fondo:** una entrada en `src/config/decor.js` (sale solo en Ajustes > Decoración), su capa en `dev.html` y su CSS en `styles/decor.css` con la clase `.no-<id>` para apagarlo.
 - **Constelación nueva del Viaje:** añade su cielo (estrellas, líneas e historia) a un archivo de `src/journey/sky/` y su nivel (objetivo, tablero, reglas, jefe) al de `src/journey/levels/`; aparece sola en el mapa, el Atlas y la tarjeta. Los tramos y las estrellas que piden están en `src/journey/tramos.js`.
 - **Elemento nuevo del tablero:** su dibujo en `src/render/sprites/cosmic/`, su efecto en `src/journey/elements/` (enganchado en `resolveClear.js`) y, si hace falta, un objetivo en `src/journey/goals/list.js`.
-- **Módulo nuevo:** tras añadir archivos, `npm run preload` actualiza la lista de precarga (una prueba avisa si se olvida).
+- **Versión publicada:** se edita `dev.html`, `src/` y `styles/` (dev.html carga los módulos sueltos, para desarrollar y para las pruebas de navegador). Después, `npm install` (una vez) y `npm run build`, que une y minimiza todo en `dist/` con huella en el nombre y escribe `index.html` y la lista del service worker. Una prueba avisa si se olvida.
 - **Ataque a dos jugadores:** la tabla de basura está en `src/config/versus.js`, junto a las teclas de cada jugador.
 - **Cambio de formato del guardado:** sube `VERSION` en `src/storage/backup/format.js` y añade el paso en `migrate.js`; las copias antiguas siguen valiendo.
 

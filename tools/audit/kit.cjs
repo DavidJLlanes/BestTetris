@@ -16,6 +16,7 @@ const HOST = 'http://besttris.test';
 async function serve(ctx) {
   await ctx.route(`${HOST}/**`, (r) => {
     let p = decodeURIComponent(new URL(r.request().url()).pathname);
+    if (p === '/') p = process.env.BUILT ? '/index.html' : '/dev.html'; // dev.html: módulos sueltos, para leer el estado
     if (p.endsWith('/')) p += 'index.html';
     const f = path.join(ROOT, p);
     if (!f.startsWith(ROOT) || !fs.existsSync(f)) { console.log('   404', p); return r.fulfill({ status: 404, body: '' }); }
