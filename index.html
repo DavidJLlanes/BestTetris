@@ -55,6 +55,7 @@
   <link rel="stylesheet" href="styles/topbar-fx.css">
   <link rel="stylesheet" href="styles/arcade.css">
   <link rel="stylesheet" href="styles/arcade-cards.css">
+  <link rel="stylesheet" href="styles/arcade-art.css">
   <script type="module" src="src/boot.js"></script>
   <!-- modulepreload:start (generado: npm run preload) -->
   <link rel="modulepreload" href="src/achievements/catalog/arcade.js">
@@ -114,6 +115,25 @@
   <link rel="modulepreload" href="src/arcade/breaker/tickBreaker.js">
   <link rel="modulepreload" href="src/arcade/breaker/touching.js">
   <link rel="modulepreload" href="src/arcade/breaker/unstick.js">
+  <link rel="modulepreload" href="src/arcade/climb/canStand.js">
+  <link rel="modulepreload" href="src/arcade/climb/clearClimb.js">
+  <link rel="modulepreload" href="src/arcade/climb/config.js">
+  <link rel="modulepreload" href="src/arcade/climb/drawClimb.js">
+  <link rel="modulepreload" href="src/arcade/climb/drawHero.js">
+  <link rel="modulepreload" href="src/arcade/climb/drawStarGoal.js">
+  <link rel="modulepreload" href="src/arcade/climb/fadeStar.js">
+  <link rel="modulepreload" href="src/arcade/climb/heroMoves.js">
+  <link rel="modulepreload" href="src/arcade/climb/heroPos.js">
+  <link rel="modulepreload" href="src/arcade/climb/placeStar.js">
+  <link rel="modulepreload" href="src/arcade/climb/raiseClimb.js">
+  <link rel="modulepreload" href="src/arcade/climb/reachStar.js">
+  <link rel="modulepreload" href="src/arcade/climb/routeHero.js">
+  <link rel="modulepreload" href="src/arcade/climb/settleHero.js">
+  <link rel="modulepreload" href="src/arcade/climb/setupClimb.js">
+  <link rel="modulepreload" href="src/arcade/climb/shiftHero.js">
+  <link rel="modulepreload" href="src/arcade/climb/startMove.js">
+  <link rel="modulepreload" href="src/arcade/climb/tickClimb.js">
+  <link rel="modulepreload" href="src/arcade/climb/touchStar.js">
   <link rel="modulepreload" href="src/arcade/gems/collapseColumns.js">
   <link rel="modulepreload" href="src/arcade/gems/config.js">
   <link rel="modulepreload" href="src/arcade/gems/drawCascade.js">
@@ -141,17 +161,71 @@
   <link rel="modulepreload" href="src/arcade/invasion/tickBombs.js">
   <link rel="modulepreload" href="src/arcade/invasion/tickInvasion.js">
   <link rel="modulepreload" href="src/arcade/invasion/tickShots.js">
+  <link rel="modulepreload" href="src/arcade/maze/atExit.js">
+  <link rel="modulepreload" href="src/arcade/maze/burstGhosts.js">
+  <link rel="modulepreload" href="src/arcade/maze/carveMaze.js">
+  <link rel="modulepreload" href="src/arcade/maze/clearMaze.js">
+  <link rel="modulepreload" href="src/arcade/maze/config.js">
+  <link rel="modulepreload" href="src/arcade/maze/drawExit.js">
+  <link rel="modulepreload" href="src/arcade/maze/drawExplorer.js">
+  <link rel="modulepreload" href="src/arcade/maze/drawGhosts.js">
+  <link rel="modulepreload" href="src/arcade/maze/drawLives.js">
+  <link rel="modulepreload" href="src/arcade/maze/drawMaze.js">
+  <link rel="modulepreload" href="src/arcade/maze/easeExplorer.js">
+  <link rel="modulepreload" href="src/arcade/maze/hitGhosts.js">
+  <link rel="modulepreload" href="src/arcade/maze/moveGhosts.js">
+  <link rel="modulepreload" href="src/arcade/maze/placeExit.js">
+  <link rel="modulepreload" href="src/arcade/maze/reachGate.js">
+  <link rel="modulepreload" href="src/arcade/maze/routeTo.js">
+  <link rel="modulepreload" href="src/arcade/maze/seedMaze.js">
+  <link rel="modulepreload" href="src/arcade/maze/settleExplorer.js">
+  <link rel="modulepreload" href="src/arcade/maze/setupMaze.js">
+  <link rel="modulepreload" href="src/arcade/maze/shiftMaze.js">
+  <link rel="modulepreload" href="src/arcade/maze/spawnGhost.js">
+  <link rel="modulepreload" href="src/arcade/maze/stepExplorer.js">
+  <link rel="modulepreload" href="src/arcade/maze/tickMaze.js">
+  <link rel="modulepreload" href="src/arcade/maze/walkable.js">
   <link rel="modulepreload" href="src/arcade/reactions/arcadeReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/breakerReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/climbReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/gemsReactions.js">
   <link rel="modulepreload" href="src/arcade/reactions/invasionReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/mazeReactions.js">
+  <link rel="modulepreload" href="src/arcade/reactions/snakeReactions.js">
   <link rel="modulepreload" href="src/arcade/render/drawOrb.js">
   <link rel="modulepreload" href="src/arcade/render/orbSprite.js">
+  <link rel="modulepreload" href="src/arcade/shared/afterClear.js">
+  <link rel="modulepreload" href="src/arcade/shared/drawSparkle.js">
   <link rel="modulepreload" href="src/arcade/shared/dropBlock.js">
+  <link rel="modulepreload" href="src/arcade/shared/findPath.js">
+  <link rel="modulepreload" href="src/arcade/shared/isOpen.js">
   <link rel="modulepreload" href="src/arcade/shared/linesDelta.js">
   <link rel="modulepreload" href="src/arcade/shared/pieceCellSet.js">
   <link rel="modulepreload" href="src/arcade/shared/pieceCenter.js">
+  <link rel="modulepreload" href="src/arcade/shared/raiseWith.js">
+  <link rel="modulepreload" href="src/arcade/shared/routeDots.js">
   <link rel="modulepreload" href="src/arcade/shared/stackTop.js">
+  <link rel="modulepreload" href="src/arcade/snake/chooseStep.js">
+  <link rel="modulepreload" href="src/arcade/snake/clearSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/config.js">
+  <link rel="modulepreload" href="src/arcade/snake/crashSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/cutSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/drawAstros.js">
+  <link rel="modulepreload" href="src/arcade/snake/drawSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/drawSnakeBody.js">
+  <link rel="modulepreload" href="src/arcade/snake/drawSnakeHead.js">
+  <link rel="modulepreload" href="src/arcade/snake/eatAstro.js">
+  <link rel="modulepreload" href="src/arcade/snake/floodCount.js">
+  <link rel="modulepreload" href="src/arcade/snake/growByLines.js">
+  <link rel="modulepreload" href="src/arcade/snake/newSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/onBody.js">
+  <link rel="modulepreload" href="src/arcade/snake/raiseSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/setupSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/shiftSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/snakePoints.js">
+  <link rel="modulepreload" href="src/arcade/snake/spawnAstro.js">
+  <link rel="modulepreload" href="src/arcade/snake/stepSnake.js">
+  <link rel="modulepreload" href="src/arcade/snake/tickSnake.js">
   <link rel="modulepreload" href="src/arcade/unlock/bestScore.js">
   <link rel="modulepreload" href="src/arcade/unlock/unlockRules.js">
   <link rel="modulepreload" href="src/arcade/unlock/unlockState.js">
@@ -173,11 +247,14 @@
   <link rel="modulepreload" href="src/audio/music/styles.js">
   <link rel="modulepreload" href="src/audio/music/tempo.js">
   <link rel="modulepreload" href="src/audio/sfx/arcadeSfx.js">
+  <link rel="modulepreload" href="src/audio/sfx/climbSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/journeySfx.js">
   <link rel="modulepreload" href="src/audio/sfx/library.js">
+  <link rel="modulepreload" href="src/audio/sfx/mazeSfx.js">
   <link rel="modulepreload" href="src/audio/sfx/musical.js">
   <link rel="modulepreload" href="src/audio/sfx/playMusical.js">
   <link rel="modulepreload" href="src/audio/sfx/playSfx.js">
+  <link rel="modulepreload" href="src/audio/sfx/snakeSfx.js">
   <link rel="modulepreload" href="src/audio/silentLoop.js">
   <link rel="modulepreload" href="src/audio/unlockAudio.js">
   <link rel="modulepreload" href="src/audio/voices/mtof.js">
@@ -438,6 +515,7 @@
   <link rel="modulepreload" href="src/menuScene/watchFocus.js">
   <link rel="modulepreload" href="src/modes/list/breaker.js">
   <link rel="modulepreload" href="src/modes/list/chaos.js">
+  <link rel="modulepreload" href="src/modes/list/climb.js">
   <link rel="modulepreload" href="src/modes/list/daily.js">
   <link rel="modulepreload" href="src/modes/list/dig.js">
   <link rel="modulepreload" href="src/modes/list/drift.js">
@@ -446,10 +524,12 @@
   <link rel="modulepreload" href="src/modes/list/journey.js">
   <link rel="modulepreload" href="src/modes/list/marathon.js">
   <link rel="modulepreload" href="src/modes/list/master.js">
+  <link rel="modulepreload" href="src/modes/list/maze.js">
   <link rel="modulepreload" href="src/modes/list/powers.js">
   <link rel="modulepreload" href="src/modes/list/purist.js">
   <link rel="modulepreload" href="src/modes/list/seasons.js">
   <link rel="modulepreload" href="src/modes/list/shadow.js">
+  <link rel="modulepreload" href="src/modes/list/snake.js">
   <link rel="modulepreload" href="src/modes/list/sprint.js">
   <link rel="modulepreload" href="src/modes/list/sway.js">
   <link rel="modulepreload" href="src/modes/list/tide.js">

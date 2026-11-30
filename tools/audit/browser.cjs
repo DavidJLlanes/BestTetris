@@ -85,7 +85,7 @@ const MODES = [
   ['clasicos', 'master', { win: true, needsWin: true, finish: toGoal(98) }], ['clasicos', 'purist', { noHold: true, win: true, finish: toGoal(148) }], ['clasicos', 'zen', { undo: true, finish: endFromPause }],
   ['aventura', 'daily', { win: true, needsWin: true, finish: toGoal(38), recordKey: null }],
   ['raros', 'dig', { needsWin: true }], ['raros', 'tide', {}], ['raros', 'shadow', {}], ['raros', 'seasons', {}], ['raros', 'sway', {}], ['raros', 'chaos', {}], ['raros', 'powers', {}], ['raros', 'drift', { finish: endFromPause }],
-  ['arcade', 'breaker', {}], ['arcade', 'invasion', {}], ['arcade', 'gems', {}],
+  ['arcade', 'breaker', {}], ['arcade', 'invasion', {}], ['arcade', 'gems', {}], ['arcade', 'snake', {}], ['arcade', 'maze', {}], ['arcade', 'climb', {}],
 ];
 
 (async () => {

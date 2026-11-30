@@ -25,4 +25,7 @@ export const MODE_ART = {
   breaker: ['......', '......', '..aaa.', 'bbb.bb', 'b.bbbb'],
   invasion: ['......', '......', '......', '..a...', 'bbabbb'],
   gems: ['......', '......', '..ww..', 'bbww.b', 'bbwwbb'],
+  snake: ['......', '......', '......', 'b....b', 'bb.bbb'],
+  maze: ['......', '..rrr.', '..r...', 'r.r.rr', 'rrr..r'],
+  climb: ['.....s', '......', '....b.', '..bbb.', 'bbbbbb'],
 };

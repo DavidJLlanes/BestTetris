@@ -5,4 +5,7 @@
 export const UNLOCK_RULES = {
   invasion: { after: 'breaker', score: 3000 },
   gems: { after: 'invasion', score: 3000 },
+  snake: { after: 'gems', score: 3000 },
+  maze: { after: 'snake', score: 3000 },
+  climb: { after: 'maze', score: 3000 },
 };

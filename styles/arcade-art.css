@@ -1,0 +1,35 @@
+/*
+ * Ilustraciones de Serpiente estelar, Laberinto y Plataformas en sus tarjetas. Igual que las demás
+ * Arcade: solo transform, opacity y el desplazamiento del trazo de elementos pequeños, y apagadas
+ * con «Reducir efectos» y con calidad baja (la tablet Android).
+ */
+.mode-art .art-snake { fill: none; stroke: color-mix(in srgb, var(--c1) 80%, #fff); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 18 100; stroke-dashoffset: -26; }
+.mode-art .art-astro { fill: #ffd34f; }
+.mode-art .art-portal { fill: none; stroke: var(--c1); stroke-width: 1.8; stroke-dasharray: 5 2.6; }
+.mode-art .art-walker { fill: #fff; transform: translate(20px, -30px); }
+.mode-art .art-ghost { fill: color-mix(in srgb, var(--c2) 85%, #fff); opacity: .85; }
+.mode-art .art-hero { fill: #fff; transform: translate(10px, -10px); }
+
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-snake { animation: art-snake 3.2s linear infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-astro { animation: art-pop 1.2s ease-in-out infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-walker { animation: art-walk 4s linear infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-ghost { animation: art-ghost 4s ease-in-out infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-portal { animation: art-pop 1.4s ease-in-out infinite; }
+body:not(.q-low):not(.calm) .mode[data-family="arcade"]:not(.locked) .art-hero { animation: art-climb 3.4s ease-in-out infinite; }
+
+@keyframes art-snake { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -50; } }
+@keyframes art-walk {
+  0% { transform: translate(0, 0); } 20% { transform: translate(20px, 0); } 55% { transform: translate(20px, -30px); }
+  80%, 92% { transform: translate(40px, -30px); opacity: 1; } 96% { opacity: 0; } 100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes art-ghost { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-8px, -6px); } }
+@keyframes art-climb {
+  0%, 6% { transform: translate(0, 0); opacity: 1; } 16% { transform: translate(5px, -10px); } 24%, 30% { transform: translate(10px, -10px); }
+  42% { transform: translate(20px, -10px); } 52% { transform: translate(25px, -20px); } 60%, 66% { transform: translate(30px, -20px); }
+  76% { transform: translate(35px, -29px); } 86% { transform: translate(30px, -20px); opacity: 1; } 95% { opacity: 0; } 100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode[data-family="arcade"] .art-snake, .mode[data-family="arcade"] .art-astro, .mode[data-family="arcade"] .art-walker,
+  .mode[data-family="arcade"] .art-ghost, .mode[data-family="arcade"] .art-portal, .mode[data-family="arcade"] .art-hero { animation: none !important; }
+}

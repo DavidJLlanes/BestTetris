@@ -30,11 +30,12 @@ const SEED_STORAGE = () => {
   localStorage.setItem('audit.seeded', '1');
   localStorage.setItem('prisma.tutorialDone', 'true');
   const d = new Date().toLocaleDateString('es-ES');
-  localStorage.setItem('prisma.records', JSON.stringify({ breaker: [{ value: 5000, score: 5000, lines: 10, level: 1, time: 60, date: d }], invasion: [{ value: 5000, score: 5000, lines: 10, level: 1, time: 60, date: d }] }));
+  const rec = { value: 5000, score: 5000, lines: 10, level: 1, time: 60, date: d };
+  localStorage.setItem('prisma.records', JSON.stringify(Object.fromEntries(['breaker', 'invasion', 'gems', 'snake', 'maze'].map((id) => [id, [rec]]))));
 };
 
 async function newPage(browser, size) {
-  const ctx = await browser.newContext({ viewport: { width: size.w, height: size.h }, screen: size.screen, hasTouch: size.touch, isMobile: ENGINE === 'chromium' && size.name === 'iphone', userAgent: size.ua });
+  const ctx = await browser.newContext({ viewport: { width: size.w, height: size.h }, screen: size.screen, hasTouch: size.touch, isMobile: ENGINE === 'chromium' && size.name === 'iphone', userAgent: size.ua, deviceScaleFactor: size.dsf || 1 });
   await serve(ctx);
   await ctx.addInitScript(SEED_STORAGE);
   const p = await ctx.newPage();

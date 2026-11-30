@@ -3,6 +3,9 @@ import { noise } from '../voices/noise.js';
 import { mtof } from '../voices/mtof.js';
 import { JOURNEY_SFX } from './journeySfx.js';
 import { ARCADE_SFX } from './arcadeSfx.js';
+import { SNAKE_SFX } from './snakeSfx.js';
+import { MAZE_SFX } from './mazeSfx.js';
+import { CLIMB_SFX } from './climbSfx.js';
 
 /**
  * Efectos de sonido. Cada uno recibe (bus, t, opciones) donde opciones puede llevar
@@ -72,4 +75,7 @@ export const SFX = {
   focus: (bus, t) => tone(bus, { freq: 990, type: 'sine', t, dur: 0.03, vol: 0.035 }),
   ...JOURNEY_SFX,
   ...ARCADE_SFX,
+  ...SNAKE_SFX,
+  ...MAZE_SFX,
+  ...CLIMB_SFX,
 };

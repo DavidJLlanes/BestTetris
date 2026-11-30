@@ -22,8 +22,11 @@ import drift from './list/drift.js';
 import breaker from './list/breaker.js';
 import invasion from './list/invasion.js';
 import gems from './list/gems.js';
+import snake from './list/snake.js';
+import maze from './list/maze.js';
+import climb from './list/climb.js';
 
-export const MODES = [tutorial, marathon, sprint, ultra, dig, tide, master, shadow, purist, daily, zen, seasons, sway, chaos, powers, journey, drift, breaker, invasion, gems]
+export const MODES = [tutorial, marathon, sprint, ultra, dig, tide, master, shadow, purist, daily, zen, seasons, sway, chaos, powers, journey, drift, breaker, invasion, gems, snake, maze, climb]
   .sort((a, b) => a.order - b.order);
 
 export const getMode = (id) => MODES.find((m) => m.id === id);

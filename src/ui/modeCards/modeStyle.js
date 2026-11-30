@@ -24,6 +24,9 @@ export const MODE_STYLE = {
   breaker: ['#46e6ff', '#ff3fd2', 'float'],
   invasion: ['#ff3fd2', '#9dff5c', 'flick'],
   gems: ['#ffd34f', '#ff3fd2', 'glint'],
+  snake: ['#9dff5c', '#46e6ff', 'float'],
+  maze: ['#3dffb0', '#b06bff', 'pulse'],
+  climb: ['#ffd34f', '#3dffb0', 'float'],
 };
 
 export const modeStyle = (id) => MODE_STYLE[id] || ['#9a7bff', '#46e6ff', 'glint'];
