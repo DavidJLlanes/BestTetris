@@ -34,6 +34,7 @@ export async function syncNow({ pull = true, timeout, keepalive = false } = {}) 
   saveMeta({ dirty: false }); // lo que se guarde mientras tanto lo vuelve a marcar
   let remote = pull ? await fetchRemote(timeout).catch(fail) : null, changed = false;
   if (remote && remote.user && remote.user !== meta.user) saveMeta({ user: remote.user, lastUser: remote.user }); // cuenta renombrada
+  if (remote) saveMeta({ perks: remote.perks });
   for (let i = 0; i < 4; i++) {
     const c = combine(remote);
     changed = changed || c.changed;
@@ -47,6 +48,6 @@ export async function syncNow({ pull = true, timeout, keepalive = false } = {}) 
 
 /** Si algo falla, lo pendiente sigue pendiente; si la sesión caducó, se avisa al jugador. */
 function fail(e) {
-  saveMeta(e && e.auth ? { dirty: true, user: null, expired: true } : { dirty: true });
+  saveMeta(e && e.auth ? { dirty: true, user: null, expired: true, perks: {} } : { dirty: true });
   throw e;
 }

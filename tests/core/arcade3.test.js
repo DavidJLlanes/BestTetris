@@ -158,3 +158,18 @@ test('Laberinto: una salida encerrada por huecos tapados se abre en otro sitio',
   assert.notDeepEqual([g.custom.exit.x, g.custom.exit.y], [5, 21], 'la salida se ha movido');
   assert.equal(exitSealed(g), false);
 });
+
+test('Arcade: una cuenta con la ventaja todosLosModos lo tiene todo abierto; sin sesión, no', async () => {
+  const mem = new Map(), had = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const { saveMeta } = await import('../../src/sync/syncMeta.js');
+  const { unlockState } = await import('../../src/arcade/unlock/unlockState.js');
+  saveMeta({ user: 'DavidJLlanes', perks: { todosLosModos: true } });
+  assert.equal(unlockState('frog').open, true);
+  assert.equal(unlockState('frog').perk, true);
+  saveMeta({ user: null, perks: { todosLosModos: true } }); // sesión cerrada: la ventaja ya no vale
+  assert.equal(unlockState('frog').perk, undefined);
+  saveMeta({ user: 'otro', perks: {} });
+  assert.equal(unlockState('frog').perk, undefined);
+  globalThis.localStorage = had;
+});

@@ -12,8 +12,10 @@ export function watchUnlocks() {
     setTimeout(() => { // después de guardar el récord
       const seen = load('arcadeSeen', []);
       for (const id of Object.keys(UNLOCK_RULES)) {
-        if (seen.includes(id) || !unlockState(id).open) continue;
+        const st = unlockState(id);
+        if (seen.includes(id) || !st.open) continue;
         seen.push(id);
+        if (st.perk) continue; // abierto por la cuenta, no jugando: sin celebración
         const m = getMode(id);
         showToast({ id: 'arcade-unlock', tier: 'gold', color: '#ff3fd2', kicker: 'Nuevo modo Arcade', name: m.name, desc: m.description });
       }

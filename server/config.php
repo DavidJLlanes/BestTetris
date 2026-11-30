@@ -11,4 +11,6 @@ define('BT_MAX_SAVE_BYTES', 6 * 1024 * 1024); // progreso completo con foto y re
 define('BT_LIMIT_WINDOW', 15 * 60);      // ventana de intentos fallidos (segundos)
 define('BT_LIMIT_USER', 5);              // fallos por usuario antes de bloquear
 define('BT_LIMIT_IP', 20);               // fallos por dirección antes de bloquear
+// Cuentas con todos los modos abiertos sin tener que desbloquearlos jugando (nombres en minúsculas)
+define('BT_ALL_MODES_USERS', ['davidjllanes']);
 define('BT_USERNAME', '/^[a-z0-9][a-z0-9_.-]{2,31}$/');

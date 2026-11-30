@@ -6,5 +6,5 @@ import { saveMeta } from './syncMeta.js';
 export async function logoutAccount() {
   try { await runSync({ pull: false }); } catch { /* sin red: lo pendiente se queda aquí */ }
   await requestLogout();
-  saveMeta({ user: null, rev: 0, dirty: false, expired: false });
+  saveMeta({ user: null, rev: 0, dirty: false, expired: false, perks: {} });
 }
