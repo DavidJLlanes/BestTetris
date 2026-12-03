@@ -1,6 +1,6 @@
 /**
  * Partidas automáticas de Fortuna sin navegador: el jugador automático juega cada ronda y una
- * tienda sencilla compra talismanes y prismas. Sirve para ajustar objetivos y precios.
+ * tienda sencilla compra talismanes, reliquias y prismas. Sirve para ajustar objetivos y precios.
  * Uso: node tools/audit/fortunaSim.js [partidas] [riesgo] [bolsa]
  */
 import { createGame, spawn, tick, hardDrop } from '../../src/core/game/index.js';
@@ -30,7 +30,7 @@ export function playRound(run, seed) {
   }
   const c = g.custom;
   return {
-    g, result: { won: g.won, left: Math.max(0, c.limit - g.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName, talismans: c.run.talismans },
+    g, result: { won: g.won, left: Math.max(0, c.limit - g.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName, talismans: c.run.talismans, levels: c.run.levels },
   };
 }
 
@@ -40,6 +40,7 @@ function shop(run, unlocked) {
     run.shop.items.forEach((it, i) => {
       if (it.sold || it.k === 'service') return;
       if (it.k === 'talisman' && run.talismans.length < run.slots && run.coins >= it.price) buyItem(run, i);
+      if (it.k === 'reliquia' && run.coins - it.price >= 2) buyItem(run, i);
       if (it.k === 'prisma' && run.coins - it.price >= 5 && ['simple', 'doble'].includes(it.play)) buyItem(run, i);
     });
     if (run.talismans.length < run.slots && run.coins >= 8) reroll(run, unlocked); else break;
@@ -52,6 +53,7 @@ export function playRun(seed, risk = 1, bolsaId = 'clasica') {
   for (let i = 0; i < 40; i++) {
     const { g, result } = playRound(run, seed * 31 + i);
     run.talismans = result.talismans;
+    run.levels = result.levels;
     log.push(`${run.sala}.${run.ronda + 1} ${g.score}/${roundTarget(run)}${g.won ? '' : ' X'}`);
     const r = finishRound(run, result);
     if (!r.won || r.final) return { sala: run.sala, ronda: run.ronda, won: r.final, log, run };

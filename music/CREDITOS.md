@@ -96,3 +96,9 @@ Música del modo Fortuna. Las tres primeras suenan en las rondas, «Lobby Time»
 | 04-lobby-time.mp3 | Lobby Time | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600054) |
 | 05-club-diver.mp3 | Club Diver | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200020) |
 | 06-voxel-revolution.mp3 | Voxel Revolution | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000025) |
+| 07-cut-trance.mp3 | Cut Trance | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100273) |
+| 08-dance-monster.mp3 | Dance Monster | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100272) |
+| 09-future-cha-cha.mp3 | Future Cha Cha | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100374) |
+| 10-the-lift.mp3 | The Lift | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500066) |
+| 11-son-of-a-rocket.mp3 | Son of a Rocket | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300045) |
+| 12-shiny-tech.mp3 | Shiny Tech | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100078) |

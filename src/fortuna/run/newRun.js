@@ -5,6 +5,9 @@ import { buildDeck } from './buildDeck.js';
 import { guardianFor } from './guardianFor.js';
 import { runPick } from './runRandom.js';
 import { TALISMANS } from '../talismans/index.js';
+import { RUNAS, RUNA_SLOTS } from '../runas/index.js';
+import { RELIQUIAS } from '../reliquias/index.js';
+import { buyRelic } from '../reliquias/buyRelic.js';
 
 /**
  * Partida nueva de Fortuna con una bolsa inicial y un nivel de riesgo. unlocked: ids de talismanes
@@ -31,6 +34,11 @@ export function newRun({ bolsaId = 'clasica', risk = 1, seed = (Math.random() * 
     const pool = TALISMANS.filter((t) => t.rarity === 2 && (!unlocked || unlocked.has(t.id)));
     if (pool.length) run.talismans.push({ id: runPick(run, pool).id, v: 0 });
   }
+  if (bolsa.runas) {
+    run.runaSlots = RUNA_SLOTS + 1;
+    run.runas = Array.from({ length: bolsa.runas }, () => runPick(run, RUNAS.filter((r) => r.when === 'round')).id);
+  }
+  if (bolsa.relic) buyRelic(run, runPick(run, RELIQUIAS).id);
   guardianFor(run, 1);
   return run;
 }

@@ -8,6 +8,9 @@ export const RISKS = [
   { n: 3, name: 'Riesgo 3', rule: 'Los objetivos suben un 25 %' },
   { n: 4, name: 'Riesgo 4', rule: '3 piezas menos en cada ronda' },
   { n: 5, name: 'Riesgo 5', rule: 'Las piezas caen más rápido y los talismanes cuestan 1 más' },
+  { n: 6, name: 'Riesgo 6', rule: 'Cada ronda da 1 moneda menos de recompensa' },
+  { n: 7, name: 'Riesgo 7', rule: 'Un descarte menos en cada ronda' },
+  { n: 8, name: 'Riesgo 8', rule: 'Los guardianes piden un 50 % más de puntos' },
 ];
 
 /** Reglas efectivas para un riesgo (acumuladas). */
@@ -18,5 +21,8 @@ export function riskRules(n) {
     piecesDelta: n >= 4 ? -3 : 0,
     gravity: n >= 5 ? 0.7 : 1,
     priceDelta: n >= 5 ? 1 : 0,
+    rewardDelta: n >= 6 ? -1 : 0,
+    discardsDelta: n >= 7 ? -1 : 0,
+    bossMult: n >= 8 ? 1.5 : 1,
   };
 }

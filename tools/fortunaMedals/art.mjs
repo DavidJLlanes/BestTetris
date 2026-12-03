@@ -1,5 +1,6 @@
 import { gem, spark } from './defs.mjs';
 import { ART3 } from './art3.mjs';
+import { ART4 } from './art4.mjs';
 
 /** Piedra rúnica con su runa encendida. */
 const runeStone = (x, y, s, glyph = 'M-5 -9V9M-5 -9L5 -3L-5 2L6 9') => `<g transform="translate(${x} ${y}) scale(${s})">
@@ -26,4 +27,5 @@ export const ART = {
     <path d="M-26 34Q-34 8 -30 -8Q-29 -14 -24 -13Q-20 -12 -20 -6V-28Q-20 -34 -14 -34Q-9 -34 -9 -28V-36Q-9 -42 -3 -42Q3 -42 3 -36V-30Q3 -36 9 -36Q15 -36 15 -30V-20Q15 -26 21 -26Q27 -26 27 -20V10Q27 30 14 38H-16Z" fill="url(#metalV)" stroke="#3a2470" stroke-width="2" stroke-linejoin="round"/>
     ${gem(1, 4, 11)}</g>`,
   ...ART3,
+  ...ART4,
 };

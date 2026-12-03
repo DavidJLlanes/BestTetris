@@ -7,7 +7,8 @@ import { countOf } from '../talismans/passive.js';
  * lo que tienes ahorrado y extras de talismanes. coinsNow: monedas antes de cobrar.
  */
 export function roundReward(run, { left = 0, coinsNow = run.coins, bonus = 0 } = {}) {
-  const base = run.ronda === 2 && riskRules(run.risk).bossNoReward ? 0 : ROUND_REWARD[run.ronda];
+  const risk = riskRules(run.risk);
+  const base = run.ronda === 2 && risk.bossNoReward ? 0 : Math.max(0, ROUND_REWARD[run.ronda] + risk.rewardDelta);
   const pieces = Math.floor(left / PIECES_PER_COIN);
   const every = countOf(run, 'tesorero') ? 3 : INTEREST_EVERY;
   const cap = (run.interestMax ?? INTEREST_MAX) + 2 * countOf(run, 'banquero');

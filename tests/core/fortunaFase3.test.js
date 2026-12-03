@@ -108,3 +108,28 @@ test('El Muro pide un 50 % más en su ronda', () => {
   run.bosses[1] = 'muro';
   assert.equal(roundTarget(run, 1, 2), t * 1.5);
 });
+
+test('riesgos 6 a 8: menos recompensa, menos descartes y guardianes más duros', async () => {
+  const { riskRules } = await import('../../src/fortuna/config/risks.js');
+  const r8 = riskRules(8);
+  assert.deepEqual([r8.rewardDelta, r8.discardsDelta, r8.bossMult], [-1, -1, 1.5]);
+  const a = newRun({ seed: 1, risk: 5 }), b = newRun({ seed: 1, risk: 8 });
+  b.bosses = { ...a.bosses };
+  const k = roundTarget(b, 1, 2) / roundTarget(a, 1, 2);
+  assert.ok(k > 1.4 && k < 1.6, String(k));
+});
+
+test('bolsas nuevas: sellada, rúnica y relicario', () => {
+  assert.equal(newRun({ bolsaId: 'sellada' }).deck.filter((c) => c.seal).length, 4);
+  const r = newRun({ bolsaId: 'runica', seed: 5 });
+  assert.deepEqual([r.runas.length, r.runaSlots], [2, 3]);
+  const q = newRun({ bolsaId: 'relicario', seed: 5 });
+  assert.deepEqual([q.relics.length, q.coins], [1, 2]);
+});
+
+test('los guardianes duros no salen en las primeras salas', () => {
+  for (let s = 1; s < 60; s++) {
+    const run = newRun({ seed: s });
+    assert.ok(!['manco', 'muro', 'silencio', 'llano'].includes(run.bosses[1]), run.bosses[1]);
+  }
+});

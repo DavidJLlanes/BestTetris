@@ -8,6 +8,7 @@ export function mergeFortuna(a, b) {
   if (!a || !b) return a || b;
   const meta = deepMax(a.meta || {}, b.meta || {});
   meta.fast = (a.meta || {}).fast ?? (b.meta || {}).fast ?? false;
+  for (const k of ['used', 'beaten']) meta[k] = [...new Set([...((a.meta || {})[k] || []), ...((b.meta || {})[k] || [])])]; // colecciones: la unión
   const stamp = (r) => (r ? (r.saved || r.started || 0) : -1);
   const run = stamp(a.run) >= stamp(b.run) ? a.run : b.run;
   return { run: run || null, meta };

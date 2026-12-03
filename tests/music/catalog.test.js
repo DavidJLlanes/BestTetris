@@ -6,10 +6,10 @@ import { MUSIC_LISTS, listById } from '../../src/config/music/lists.js';
 
 const root = new URL('../..', import.meta.url).pathname;
 
-test('hay 46 canciones repartidas en sus listas', () => {
-  assert.equal(TRACKS.length, 46);
+test('hay 52 canciones repartidas en sus listas', () => {
+  assert.equal(TRACKS.length, 52);
   const count = (id) => TRACKS.filter((t) => t.list === id).length;
-  assert.deepEqual(MUSIC_LISTS.map((l) => count(l.id)), [4, 6, 6, 6, 6, 8, 4, 6]);
+  assert.deepEqual(MUSIC_LISTS.map((l) => count(l.id)), [4, 6, 6, 6, 6, 8, 4, 12]);
 });
 
 test('cada canción tiene su MP3 (2-5 MB), créditos y una licencia que permite usarla en el juego', () => {
@@ -35,6 +35,6 @@ test('los ids son únicos y el menú tiene canción para cada pantalla', () => {
 test('Fortuna tiene canción para cada momento y las de un solo momento no suenan en otros modos', async () => {
   const f = TRACKS.filter((t) => t.list === 'fortuna');
   for (const role of ['ronda', 'tienda', 'jefe', 'victoria']) assert.ok(f.some((t) => t.role === role), role);
-  assert.equal(f.filter((t) => t.role === 'ronda').length, 3);
+  assert.equal(f.filter((t) => t.role === 'ronda').length, 7);
   assert.ok(f.filter((t) => t.role !== 'ronda').every((t) => t.solo));
 });

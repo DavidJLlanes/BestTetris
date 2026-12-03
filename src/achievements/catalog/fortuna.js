@@ -44,6 +44,12 @@ export default [
   { id: 'f-broken', name: 'Cristal roto', desc: 'Se te rompe la Copa de cristal', tier: 'silver', icon: '✕', on: ON, test: (c) => (D(c).broken || []).includes('copa') },
   { id: 'f-seal4', name: 'Notario', desc: 'Ten 4 piezas selladas en tu bolsa a la vez', tier: 'silver', icon: '◉', on: ON, test: (c) => !!run(c) && run(c).deck.filter((x) => x.seal).length >= 4 },
   { id: 'f-relic4', name: 'Relicario', desc: 'Junta 4 reliquias en una misma partida', tier: 'gold', icon: '♢', on: ON, test: (c) => !!run(c) && (run(c).relics || []).length >= 4 },
+  { id: 'f-coll25', name: 'Coleccionista de talismanes', desc: 'Lleva 25 talismanes distintos a lo largo de tus partidas', tier: 'silver', icon: '◆', on: ON, test: (c) => ((D(c).meta || {}).used || []).length >= 25 },
+  { id: 'f-guards', name: 'Domador', desc: 'Vence a los 16 guardianes distintos de Fortuna', tier: 'gold', icon: '♜', on: ON, test: (c) => ((D(c).meta || {}).beaten || []).length >= 16 },
   { id: 'f-win-r5', name: 'Sin red', desc: 'Completa Fortuna con riesgo 5', tier: 'prism', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 5 },
   { id: 'f-bolsas', name: 'Maestro de la fortuna', desc: 'Completa Fortuna con 3 bolsas distintas', tier: 'prism', icon: '✺', on: ON, test: (c) => Object.keys((D(c).meta || {}).winsByBolsa || {}).length >= 3 },
+  { id: 'f-win-r8', name: 'Riesgo máximo', desc: 'Completa Fortuna con riesgo 8', tier: 'prism', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 8 },
+  { id: 'f-collall', name: 'Todos los talismanes', desc: 'Lleva los 58 talismanes de Fortuna alguna vez', tier: 'prism', icon: '◆', on: ON, test: (c) => ((D(c).meta || {}).used || []).length >= 58 },
+  { id: 'f-10m', name: 'Diez millones', desc: 'Una sola jugada de 10.000.000 de puntos en Fortuna', tier: 'prism', icon: '×', on: PLAY, test: bigPlay(10000000) },
+  { id: 'f-sala15', name: 'Infinito', desc: 'Llega a la sala 15 de Fortuna (sin fin)', tier: 'prism', icon: '∞', on: ON, test: sala(15) },
 ];

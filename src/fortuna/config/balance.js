@@ -1,6 +1,6 @@
 /** Números de la partida de Fortuna: objetivos, piezas, monedas y precios. */
 export const SALAS = 8; // salas para ganar; después se puede seguir sin fin
-export const BASE_TARGETS = [600, 1500, 3500, 7500, 15000, 28000, 50000, 85000];
+export const BASE_TARGETS = [600, 1300, 3000, 6500, 13500, 26000, 48000, 85000];
 export const ROUND_FACTOR = [1, 1.5, 2]; // ronda 1, ronda 2 y guardián
 export const ENDLESS_GROWTH = 1.7; // cada sala tras la 8 pide esto más
 export const ROUND_PIECES = 24;

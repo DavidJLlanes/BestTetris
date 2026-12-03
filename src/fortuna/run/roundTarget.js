@@ -14,5 +14,5 @@ const nice = (v) => { const p = 10 ** Math.max(1, Math.floor(Math.log10(v)) - 1)
 /** Puntos que pide una ronda (ronda 0, 1 o 2 = guardián) de una sala con el riesgo de la partida. */
 export function roundTarget(run, sala = run.sala, ronda = run.ronda) {
   const g = ronda === 2 && run.bosses && GUARDIANS[run.bosses[sala]];
-  return nice(salaBase(sala) * ROUND_FACTOR[ronda] * riskRules(run.risk).targetMult * ((g && g.targetMult) || 1));
+  return nice(salaBase(sala) * ROUND_FACTOR[ronda] * riskRules(run.risk).targetMult * ((g && g.targetMult) || 1) * (ronda === 2 ? riskRules(run.risk).bossMult : 1));
 }

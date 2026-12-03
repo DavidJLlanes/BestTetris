@@ -91,3 +91,4 @@ button.fd-card:active { transform: scale(.94); }
   body:not(.is-phone).layout-side .fh-own { grid-column: 1 / -1; }
   body:not(.is-phone).layout-side .fh-own .f-mine { grid-template-columns: repeat(3, 1fr) !important; }
 }
+.fc-used { flex: none; align-self: center; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font: 700 12px var(--font); font-style: normal; color: #0b0820; background: var(--tc); box-shadow: 0 0 10px color-mix(in srgb, var(--tc) 60%, transparent); }
