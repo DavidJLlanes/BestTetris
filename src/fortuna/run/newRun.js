@@ -8,13 +8,16 @@ import { TALISMANS } from '../talismans/index.js';
 import { RUNAS, RUNA_SLOTS } from '../runas/index.js';
 import { RELIQUIAS } from '../reliquias/index.js';
 import { buyRelic } from '../reliquias/buyRelic.js';
+import { desafioById } from '../config/desafios.js';
 
 /**
  * Partida nueva de Fortuna con una bolsa inicial y un nivel de riesgo. unlocked: ids de talismanes
- * abiertos (la bolsa Caótica regala uno raro de entre ellos).
+ * abiertos (la bolsa Caótica regala uno raro de entre ellos). challenge: id de un desafío (reglas fijas).
  */
-export function newRun({ bolsaId = 'clasica', risk = 1, seed = (Math.random() * 2 ** 32) >>> 0, unlocked = null } = {}) {
-  const bolsa = bolsaById(bolsaId);
+export function newRun({ bolsaId = 'clasica', risk = 1, seed = (Math.random() * 2 ** 32) >>> 0, unlocked = null, challenge = null } = {}) {
+  const ch = challenge && desafioById(challenge);
+  if (ch) risk = 1;
+  const bolsa = ch ? ch.bolsa || bolsaById('clasica') : bolsaById(bolsaId);
   const deck = buildDeck(bolsa);
   const run = {
     v: 1, seed, n: 0, bolsaId: bolsa.id, risk,
@@ -39,6 +42,7 @@ export function newRun({ bolsaId = 'clasica', risk = 1, seed = (Math.random() * 
     run.runas = Array.from({ length: bolsa.runas }, () => runPick(run, RUNAS.filter((r) => r.when === 'round')).id);
   }
   if (bolsa.relic) buyRelic(run, runPick(run, RELIQUIAS).id);
+  if (ch) { run.challenge = ch.id; if (ch.setup) ch.setup(run); }
   guardianFor(run, 1);
   return run;
 }

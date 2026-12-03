@@ -7,6 +7,10 @@ export function recordMeta(meta, run, out, coinsEarned) {
   meta.coinsTotal = (meta.coinsTotal || 0) + coinsEarned;
   meta.used = [...new Set([...(meta.used || []), ...run.talismans.map((t) => t.id)])]; // colección: talismanes que has llevado
   if (out.won && run.ronda === 2 && run.bosses[run.sala]) meta.beaten = [...new Set([...(meta.beaten || []), run.bosses[run.sala]])];
+  if (out.final && run.challenge) {
+    meta.challenges = [...new Set([...(meta.challenges || []), run.challenge])];
+    return;
+  }
   if (out.final) {
     meta.wins = (meta.wins || 0) + 1;
     meta.winsByRisk[run.risk] = (meta.winsByRisk[run.risk] || 0) + 1;

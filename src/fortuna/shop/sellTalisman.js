@@ -5,7 +5,7 @@ import { sellPrice } from './talismanPrice.js';
 export function sellTalisman(run, slot) {
   const t = run.talismans[slot];
   if (!t) return 0;
-  const price = sellPrice(run, talismanById(t.id));
+  const price = sellPrice(run, talismanById(t.id), t.ed);
   run.talismans.splice(slot, 1);
   run.coins += price;
   return price;

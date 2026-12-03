@@ -1,6 +1,6 @@
 import { roundReward } from './roundReward.js';
 import { talismanById } from '../talismans/index.js';
-import { SALAS } from '../config/balance.js';
+import { SALAS, MIN_DECK } from '../config/balance.js';
 
 /**
  * Cierra una ronda en la partida. Si se gana: talismanes que crecen, monedas cobradas y paso a la
@@ -8,7 +8,10 @@ import { SALAS } from '../config/balance.js';
  * result: { won, left, coins (ganadas en la ronda), breaks (cartas rotas), stats }. Devuelve el resumen.
  */
 export function finishRound(run, result) {
-  run.deck = run.deck.filter((c) => !result.breaks.includes(c.u));
+  for (const u of result.breaks) { // el cristal roto se va, pero la bolsa nunca baja del mínimo
+    if (run.deck.length <= MIN_DECK) break;
+    run.deck = run.deck.filter((c) => c.u !== u);
+  }
   run.coins += result.coins;
   run.stats.coins += result.coins;
   const s = run.stats;

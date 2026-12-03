@@ -1,3 +1,4 @@
+import { usedSlots } from '../ediciones/usedSlots.js';
 import { improveRandom } from './improveRandom.js';
 import { runRandom, runPick } from '../run/runRandom.js';
 import { ALL_PLAYS } from '../config/plays.js';
@@ -29,7 +30,7 @@ export default [
     } },
   { id: 'clon', name: 'Clon', desc: 'Copia uno de tus talismanes al azar (necesita hueco)', icon: 'twins', color: '#5c8bff',
     use: (run) => {
-      if (!run.talismans.length || run.talismans.length >= run.slots) return false;
+      if (!run.talismans.length || usedSlots(run) >= run.slots) return false;
       const t = run.talismans[Math.floor(runRandom(run) * run.talismans.length)];
       const copy = { id: t.id, v: 0 };
       const d = talismanById(t.id);

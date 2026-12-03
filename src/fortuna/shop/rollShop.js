@@ -11,6 +11,11 @@ import { hasRelic } from '../reliquias/hasRelic.js';
 import { relicOffer } from '../reliquias/relicOffer.js';
 import { RELIC_PRICE } from '../reliquias/index.js';
 import { SELLO_IDS, SEAL_PRICE } from '../config/sellos.js';
+import { rollEdition } from '../ediciones/rollEdition.js';
+import { EDICIONES } from '../config/ediciones.js';
+
+/** Artículo de talismán con su edición (si sale) y su precio. */
+const talItem = (run, t) => { const e = rollEdition(run); return { k: 'talisman', id: t.id, ed: e, price: talismanPrice(run, t) + (e ? EDICIONES[e].price : 0) }; };
 
 /** Prismas: las jugadas de líneas salen el doble que las extra. */
 const PRISM_POOL = [...BY_LINES, ...BY_LINES, ...Object.keys(EXTRA_PLAYS)];
@@ -23,7 +28,7 @@ const talCount = (run) => (hasRelic(run, 'escaparate') ? 3 : 2);
  * runa suelta y la reliquia de la sala (si queda).
  */
 export function rollStock(run, unlocked) {
-  const items = pickTalismans(run, talCount(run), unlocked).map((t) => ({ k: 'talisman', id: t.id, price: talismanPrice(run, t) }));
+  const items = pickTalismans(run, talCount(run), unlocked).map((t) => talItem(run, t));
   const prisms = [];
   while (prisms.length < 2) { const p = runPick(run, PRISM_POOL); if (!prisms.includes(p)) prisms.push(p); }
   prisms.forEach((play) => items.push({ k: 'prisma', play, price: PRICES.prisma }));
@@ -53,7 +58,7 @@ export function reroll(run, unlocked) {
   if (run.coins < price) return false;
   run.coins -= price;
   run.shop.rerolls++;
-  const fresh = pickTalismans(run, talCount(run), unlocked).map((t) => ({ k: 'talisman', id: t.id, price: talismanPrice(run, t) }));
+  const fresh = pickTalismans(run, talCount(run), unlocked).map((t) => talItem(run, t));
   run.shop.items = [...fresh, ...run.shop.items.filter((it) => it.k !== 'talisman')];
   return true;
 }

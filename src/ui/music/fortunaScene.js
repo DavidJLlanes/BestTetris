@@ -1,7 +1,7 @@
 import { app } from '../../app/state.js';
 import { ui } from '../../fortuna/flow/state.js';
 
-const SCREENS = new Set(['ov-fortuna', 'ov-fsala', 'ov-fresult', 'ov-fshop', 'ov-fdeck', 'ov-fplays', 'ov-fcollection', 'ov-fhowto']);
+const SCREENS = new Set(['ov-fortuna', 'ov-fsala', 'ov-fresult', 'ov-fshop', 'ov-fdeck', 'ov-fplays', 'ov-fcollection', 'ov-fhowto', 'ov-fchall']);
 const VICTORY_SECS = 38; // lo que dura la canción de victoria; luego vuelve la de la tienda
 
 /**

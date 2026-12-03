@@ -12,5 +12,8 @@ export function playContext(play, state) {
     runas: state.runas || 0,
     linesTotal: state.linesTotal || 0,
     modsInDeck: state.modsInDeck || 0,
+    editions: state.talismans.filter((t) => t.ed).length,
+    relics: state.relics || 0,
+    level: state.levels[play.kind] || 1,
   };
 }

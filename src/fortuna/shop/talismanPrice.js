@@ -1,6 +1,7 @@
 import { RARITY_PRICE } from '../config/balance.js';
 import { riskRules } from '../config/risks.js';
 import { hasRelic } from '../reliquias/hasRelic.js';
+import { EDICIONES } from '../config/ediciones.js';
 
 /** Precio de un talismán: según su rareza (fijo por talismán) y el riesgo de la partida. */
 export function talismanPrice(run, t) {
@@ -9,5 +10,5 @@ export function talismanPrice(run, t) {
   return Math.max(1, lo + spread + riskRules(run.risk).priceDelta - (hasRelic(run, 'cliente') ? 1 : 0));
 }
 
-/** Lo que te dan al vender un talismán: la mitad de su precio (al menos 1). */
-export const sellPrice = (run, t) => Math.max(1, Math.floor(talismanPrice(run, t) / 2));
+/** Lo que te dan al vender un talismán: la mitad de su precio con su edición (al menos 1). */
+export const sellPrice = (run, t, ed = null) => Math.max(1, Math.floor((talismanPrice(run, t) + (ed ? EDICIONES[ed].price : 0)) / 2));

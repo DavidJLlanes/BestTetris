@@ -10,6 +10,7 @@ export const extraState = (c) => ({
   runas: (c.run.stats.runas || 0) + c.runasUsed,
   linesTotal: (c.run.stats.lines || 0) + c.lines,
   modsInDeck: c.run.deck.filter((x) => x.mod).length,
+  relics: (c.run.relics || []).length,
 });
 
 /** Cada talismán que crece mira cada pieza fijada, haga líneas o no. */

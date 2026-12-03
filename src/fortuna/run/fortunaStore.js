@@ -4,7 +4,7 @@ import { load, save, onReplace } from '../../storage/store.js';
  * Lo que Fortuna guarda en el navegador (clave 'fortuna'): la partida en curso (run) y lo que
  * queda entre partidas (meta: mejores marcas, victorias, riesgo abierto). Se sincroniza con la cuenta.
  */
-const EMPTY_META = () => ({ runs: 0, wins: 0, bestSala: 0, bestPlay: 0, maxRisk: 1, winsByRisk: {}, winsByBolsa: {}, coinsTotal: 0, fast: false, tutorialDone: false, used: [], beaten: [] });
+const EMPTY_META = () => ({ runs: 0, wins: 0, bestSala: 0, bestPlay: 0, maxRisk: 1, winsByRisk: {}, winsByBolsa: {}, coinsTotal: 0, fast: false, tutorialDone: false, used: [], beaten: [], challenges: [] });
 let data = null;
 let sandbox = null; // partida de práctica (tutorial): no se guarda ni toca la partida de verdad
 

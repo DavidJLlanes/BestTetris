@@ -7,6 +7,7 @@ import { MODS } from '../config/mods.js';
 import { BLOCK_PTS } from '../config/plays.js';
 import { talismanById } from '../talismans/index.js';
 import { playContext } from './playContext.js';
+import { EDICIONES } from '../config/ediciones.js';
 
 const snap = (acc) => ({ pts: acc.pts, mult: Math.round(acc.mult * 100) / 100 });
 
@@ -57,14 +58,17 @@ export function scoreCascade(play, state) {
   owned.forEach(({ t, def }, slot) => {
     if (slot < (state.mute || 0) || !base.pts) return;
     const src = copySource(owned, slot, def); // Espejo y Gemelo usan el efecto de otro
-    if (!src) return;
+    const edition = t.ed && EDICIONES[t.ed] && EDICIONES[t.ed].effect;
+    const withEdition = () => { if (edition) steps.push({ kind: 'talisman', slot, id: def.id, ed: t.ed, label: `${EDICIONES[t.ed].name}: ${applyEffect(acc, edition)}`, ...snap(acc) }); };
+    if (!src) { withEdition(); return; }
     const times = owned[slot + 1] && owned[slot + 1].def.retrigger && slot + 1 >= (state.mute || 0) ? 2 : 1; // Resonancia a su derecha
     for (let k = 0; k < times; k++) {
       const e = src.def.apply(ctx, src.t);
-      if (!e) return;
+      if (!e) break;
       const label = applyEffect(acc, e);
       if (label) steps.push({ kind: 'talisman', slot, id: def.id, label: k ? `${label} · otra vez` : label, ...snap(acc) });
     }
+    withEdition();
   });
   if (base.pts && boost.x > 1) steps.push({ kind: 'runa', label: `Eco rúnico: ${applyEffect(acc, { x: boost.x })}`, ...snap(acc) });
   const total = Math.round(acc.pts * acc.mult);

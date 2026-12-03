@@ -15,6 +15,7 @@ import { renderRunas } from '../renderRunas.js';
 import { valeFor } from '../../run/valeFor.js';
 import { valeById } from '../../config/vales.js';
 import { relicList } from '../relicList.js';
+import { desafioById } from '../../config/desafios.js';
 
 /** Una de las tres rondas de la sala: pasada, la de ahora o por venir. */
 function roundCard(run, i) {
@@ -36,7 +37,8 @@ export function renderSala() {
   const run = getRun();
   if (!run) return;
   $('fs-title').textContent = `Sala ${run.sala}`;
-  $('fs-kicker').textContent = run.endless ? 'Sin fin · cada sala pide más' : `de ${SALAS} · Riesgo ${run.risk}`;
+  const ch = run.challenge && desafioById(run.challenge);
+  $('fs-kicker').textContent = run.endless ? 'Sin fin · cada sala pide más' : ch ? `de ${SALAS} · Desafío: ${ch.name}` : `de ${SALAS} · Riesgo ${run.risk}`;
   $('fs-coins').innerHTML = coinsHtml(run.coins);
   const total = Math.max(SALAS, run.sala);
   $('fs-path').innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i + 1 < run.sala ? 'done' : i + 1 === run.sala ? 'now' : ''}"></i>`).join('');

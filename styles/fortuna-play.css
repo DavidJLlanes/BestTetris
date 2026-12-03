@@ -78,3 +78,12 @@ body.is-fortuna .f-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-con
 .f-tool.off { opacity: .4; }
 .layout-stacked .f-tools { flex-direction: column; align-items: center; }
 .layout-stacked .f-tool { width: 36px; height: 36px; }
+
+/* Calor de la cascada: el panel brilla más cuanto más vale la jugada y arde al pasar el objetivo. */
+.f-cascade { --heat: 0; box-shadow: 0 0 calc(8px + 46px * var(--heat)) rgba(255, 120, 60, calc(.15 + .65 * var(--heat))), 0 18px 50px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .12); transition: opacity .2s ease-out, transform .3s var(--ease-out), box-shadow .25s; }
+.f-cascade .fk-mult { text-shadow: 0 0 calc(6px + 24px * var(--heat)) rgba(255, 140, 70, calc(.3 + .7 * var(--heat))); }
+.f-cascade.blaze { border-color: #ffb13d; box-shadow: 0 0 0 2px rgba(255, 177, 61, .85), 0 0 60px rgba(255, 110, 40, .85), 0 -10px 50px rgba(255, 200, 80, .6); }
+.f-cascade.blaze .fk-total { color: #fff3c4; text-shadow: 0 0 14px #ff8a3d, 0 0 34px #ff5c2a; }
+body:not(.is-touch) .f-cascade.blaze { animation: fk-blaze .5s ease-in-out infinite alternate; }
+@keyframes fk-blaze { from { box-shadow: 0 0 0 2px rgba(255, 177, 61, .85), 0 0 50px rgba(255, 110, 40, .75), 0 -8px 40px rgba(255, 200, 80, .5); } to { box-shadow: 0 0 0 2px rgba(255, 220, 120, .95), 0 0 76px rgba(255, 90, 30, .95), 0 -16px 62px rgba(255, 210, 90, .7); } }
+.fk-goal { display: block; margin-top: 2px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #ffd9a0; }

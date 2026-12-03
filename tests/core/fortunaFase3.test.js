@@ -21,9 +21,9 @@ const cells = (n) => Array.from({ length: n }, (_, x) => ({ x, y: 21, t: 'I', u:
 const play = (o = {}) => ({ lines: 1, kind: 'simple', cells: cells(10), color: false, clean: false, spin: false, streak: 0, piece: 'I', hard: true, fromHold: false, heightBefore: 3, heightAfter: 2, modCards: [], mods: [], modded: 0, nth: 0, ...o });
 const state = (o = {}) => ({ levels, talismans: [], coins: 0, left: 10, deckSize: 28, rng: () => 0.9, ...o });
 
-test('hay 58 talismanes con id único e icono que existe', () => {
-  assert.equal(TALISMANS.length, 58);
-  assert.equal(new Set(TALISMANS.map((t) => t.id)).size, 58);
+test('hay 76 talismanes con id único e icono que existe', () => {
+  assert.equal(TALISMANS.length, 76);
+  assert.equal(new Set(TALISMANS.map((t) => t.id)).size, 76);
   for (const t of TALISMANS) assert.ok(TALISMAN_ICONS[t.icon], `${t.id}: icono ${t.icon}`);
   for (const r of RELIQUIAS) assert.ok(TALISMAN_ICONS[r.icon], `${r.id}: icono ${r.icon}`);
   for (const [id, g] of Object.entries(GUARDIANS)) assert.ok(TALISMAN_ICONS[g.icon], `${id}: icono ${g.icon}`);
@@ -132,4 +132,24 @@ test('los guardianes duros no salen en las primeras salas', () => {
     const run = newRun({ seed: s });
     assert.ok(!['manco', 'muro', 'silencio', 'llano'].includes(run.bosses[1]), run.bosses[1]);
   }
+});
+
+test('ediciones: suman aunque el talismán no se active y la Negativa no ocupa hueco', async () => {
+  const { takeCard } = await import('../../src/fortuna/shop/takeCard.js');
+  const c = scoreCascade(play(), state({ talismans: [{ id: 'gemelos', ed: 'holo' }, { id: 'rubi', ed: 'policroma' }] }));
+  assert.equal(c.mult, (2 + 10 + 4) * 1.5);
+  const run = newRun({ seed: 4 });
+  run.slots = 1;
+  assert.ok(takeCard(run, { k: 'talisman', id: 'rubi' }).ok);
+  assert.equal(takeCard(run, { k: 'talisman', id: 'zafiro' }).ok, false);
+  assert.ok(takeCard(run, { k: 'talisman', id: 'zafiro', ed: 'negativa' }).ok);
+});
+
+test('desafíos: reglas fijas y riesgo 1', async () => {
+  const { DESAFIOS } = await import('../../src/fortuna/config/desafios.js');
+  for (const d of DESAFIOS) assert.equal(newRun({ challenge: d.id, risk: 5, seed: 3 }).risk, 1);
+  assert.ok(newRun({ challenge: 'neon' }).deck.every((c) => c.mod === 'neon'));
+  assert.equal(newRun({ challenge: 'monje' }).levels.doble, 3);
+  assert.equal(newRun({ challenge: 'trio' }).deck.length, 21);
+  assert.deepEqual(newRun({ challenge: 'espejos' }).talismans.map((t) => t.id), ['espejo', 'gemelo', 'resonancia']);
 });

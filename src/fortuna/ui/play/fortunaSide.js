@@ -9,7 +9,7 @@ export function bindFortunaSide() {
   on('gameStart', ({ game }) => {
     if (!game.hooks.fortuna) return;
     const run = game.custom.run;
-    $('fside-tal').innerHTML = run.talismans.map((t) => talismanCard(t.id, { v: t.v })).join('') || '<p class="f-note">Aún no tienes talismanes: se compran en la tienda entre rondas.</p>';
+    $('fside-tal').innerHTML = run.talismans.map((t) => talismanCard(t.id, { v: t.v, ed: t.ed })).join('') || '<p class="f-note">Aún no tienes talismanes: se compran en la tienda entre rondas.</p>';
     $('fside-plays').innerHTML = playsRows(run.levels).map((r) => `<div class="fp-row${r.lv > 1 ? ' up' : ''}"><span class="fp-name"><b>${esc(r.name)}</b></span><span class="fp-lv">${r.lv}</span><span class="fp-val">${r.short}</span></div>`).join('');
   });
 }

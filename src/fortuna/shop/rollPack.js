@@ -3,6 +3,7 @@ import { ALL_PLAYS } from '../config/plays.js';
 import { pickTalismans } from './pickTalismans.js';
 import { runRandom } from '../run/runRandom.js';
 import { hasRelic } from '../reliquias/hasRelic.js';
+import { rollEdition } from '../ediciones/rollEdition.js';
 
 /** n distintos de una lista, al azar de la partida. */
 function some(run, list, n) {
@@ -15,6 +16,6 @@ function some(run, list, n) {
 export function rollPack(run, kind, unlocked) {
   const n = hasRelic(run, 'sobrecito') ? 4 : 3;
   if (kind === 'runas') return some(run, RUNAS.map((r) => r.id), n).map((id) => ({ k: 'runa', id }));
-  if (kind === 'talismanes') return pickTalismans(run, n, unlocked).map((t) => ({ k: 'talisman', id: t.id }));
+  if (kind === 'talismanes') return pickTalismans(run, n, unlocked).map((t) => ({ k: 'talisman', id: t.id, ed: rollEdition(run) }));
   return some(run, ALL_PLAYS, n).map((id) => ({ k: 'prisma', id }));
 }

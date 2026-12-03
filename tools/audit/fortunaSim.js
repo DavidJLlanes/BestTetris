@@ -47,8 +47,8 @@ function shop(run, unlocked) {
   }
 }
 
-export function playRun(seed, risk = 1, bolsaId = 'clasica') {
-  const run = newRun({ seed, risk, bolsaId, unlocked: ALL });
+export function playRun(seed, risk = 1, bolsaId = 'clasica', challenge = null) {
+  const run = newRun({ seed, risk, bolsaId, challenge, unlocked: ALL });
   const log = [];
   for (let i = 0; i < 40; i++) {
     const { g, result } = playRound(run, seed * 31 + i);

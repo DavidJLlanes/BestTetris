@@ -1,3 +1,4 @@
+import { bindChallenges } from './ui/challenges/bindChallenges.js';
 import { bindHub } from './ui/hub/bindHub.js';
 import { bindSala } from './ui/sala/bindSala.js';
 import { bindResult } from './ui/result/bindResult.js';
@@ -20,6 +21,7 @@ import { bindPack } from './ui/pack/bindPack.js';
 /** Conecta Fortuna: pantallas, cascada, barra de talismanes y el cierre de cada ronda. */
 export function initFortuna() {
   bindHub();
+  bindChallenges();
   bindSala();
   bindResult();
   bindShop();

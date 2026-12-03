@@ -12,7 +12,7 @@ import { ui } from '../../flow/state.js';
 /** Una carta del sobre, como botón para quedártela. */
 function card(c, i, run) {
   const attrs = `data-pick="${i}"`, opts = { tag: 'button', attrs };
-  if (c.k === 'talisman') return talismanCard(c.id, opts);
+  if (c.k === 'talisman') return talismanCard(c.id, { ...opts, ed: c.ed });
   if (c.k === 'runa') return runaCard(c.id, opts);
   const lv = run.levels[c.id] || 1, name = (LINE_PLAYS[c.id] || EXTRA_PLAYS[c.id]).name;
   return `<button class="ft fitem prism" style="--tc:#a98bff" ${attrs}><span class="ft-ico">${talismanIcon('gem')}</span>

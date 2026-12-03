@@ -635,6 +635,7 @@
         <h3 class="f-sub">Riesgo</h3>
         <div class="f-risks" id="f-risks" role="radiogroup" aria-label="Riesgo"></div>
         <p class="f-note" id="f-risk-rule"></p>
+        <button class="f-chall-open" id="f-chall"></button>
         <div class="menu">
           <button class="btn primary" id="f-start">Nueva partida</button>
           <div class="f-row3">
@@ -752,6 +753,19 @@
       </div>
     </div>
 
+    <div class="overlay fx" id="ov-fchall" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="fch-kicker"></small><h2>Desafíos</h2></div>
+          <span class="f-head-side"></span>
+        </header>
+        <p class="f-note">Partidas con reglas fijas, siempre con riesgo 1. Se completan venciendo al guardián de la sala 8.</p>
+        <div class="fc-grid" id="fch-grid"></div>
+        <div class="menu"><button class="btn ghost" data-back>Volver</button></div>
+      </div>
+    </div>
+
     <div class="overlay fx" id="ov-fcollection" hidden>
       <div class="card fcard">
         <header class="f-head">
@@ -784,6 +798,8 @@
           <li><b>Reliquias.</b> Cada sala la tienda ofrece una reliquia: una mejora para toda la partida, como un hueco más de talismán, más piezas por ronda o prismas que suben 2 niveles.</li>
           <li><b>Sellos.</b> El taller puede sellar una pieza de tu bolsa. Rojo: su mejora cuenta dos veces. Dorado: +2 monedas. Azul: te da una runa. Violeta: sube de nivel la jugada que hace.</li>
           <li><b>Orden de los talismanes.</b> Importa más que nunca: el Espejo copia al de su derecha, el Gemelo copia al primero y la Resonancia repite al de su izquierda.</li>
+          <li><b>Ediciones.</b> Algunos talismanes salen en edición especial y suman su propio efecto: Brillante +50 puntos, Holográfica +10 mult, Polícroma ×1,5. La Negativa no ocupa hueco.</li>
+          <li><b>Desafíos.</b> Al llegar a la sala 5 se abren los desafíos: partidas con reglas fijas que se completan venciendo al último guardián.</li>
         </ol>
         <div class="menu"><button class="btn ghost" data-back>Entendido</button></div>
       </div>

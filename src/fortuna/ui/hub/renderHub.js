@@ -9,6 +9,8 @@ import { pieceSvg } from '../pieceSvg.js';
 import { formatNumber } from '../../../util/formatNumber.js';
 import { esc } from '../esc.js';
 import { ui } from '../../flow/state.js';
+import { DESAFIOS, desafioById } from '../../config/desafios.js';
+import { challengesOpen, CHALLENGES_AT } from '../../unlock/challengesOpen.js';
 
 const LIVE = new Set(['intro', 'shop', 'play']);
 
@@ -17,16 +19,24 @@ function renderContinue(run) {
   const box = $('f-continue');
   box.hidden = !run || !LIVE.has(run.phase);
   if (box.hidden) return;
-  const b = BOLSAS.find((x) => x.id === run.bolsaId);
-  box.innerHTML = `<div><small>Partida en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}</small>
+  const b = BOLSAS.find((x) => x.id === run.bolsaId), ch = run.challenge && desafioById(run.challenge);
+  box.innerHTML = `<div><small>${ch ? `Desafío en curso · ${esc(ch.name)}` : `Partida en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}`}</small>
     <b>Sala ${run.sala}${run.endless ? ' (sin fin)' : ''} · ${run.ronda === 2 ? 'Guardián' : `Ronda ${run.ronda + 1}`}</b></div>
     <button class="btn primary" id="f-resume" autofocus>Continuar</button>`;
+}
+
+/** Botón de desafíos: cuántos llevas, o qué falta para abrirlos. */
+function renderChallengeButton(meta) {
+  const open = challengesOpen(meta), done = (meta.challenges || []).length, el = $('f-chall');
+  el.classList.toggle('locked', !open);
+  el.innerHTML = `<span><b>Desafíos</b><small>${open ? `Partidas con reglas fijas · ${done} de ${DESAFIOS.length} completados` : `Se abren al llegar a la sala ${CHALLENGES_AT}`}</small></span><i aria-hidden="true">›</i>`;
 }
 
 /** Inicio de Fortuna: continuar, elegir bolsa y riesgo, y lo conseguido hasta ahora. */
 export function renderHub() {
   const run = getRun(), meta = getMeta();
   renderContinue(run);
+  renderChallengeButton(meta);
   if (!bolsaOpen(BOLSAS.find((b) => b.id === ui.bolsa))) ui.bolsa = 'clasica';
   if (!riskOpen(ui.risk, meta)) ui.risk = 1;
   $('f-bolsas').innerHTML = BOLSAS.map((b) => {

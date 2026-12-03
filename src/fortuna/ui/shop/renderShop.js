@@ -34,7 +34,7 @@ export function renderShop() {
   renderMine($('fh-mine'), run, { slotsEl: $('fh-slots'), selectable: true, sel: ui.sellSlot });
   const t = ui.sellSlot != null && talismanById(run.talismans[ui.sellSlot].id);
   $('fh-sell').disabled = !t;
-  $('fh-sell').innerHTML = t ? `Vender ${COIN_SVG}${sellPrice(run, t)}` : 'Vender';
+  $('fh-sell').innerHTML = t ? `Vender ${COIN_SVG}${sellPrice(run, t, run.talismans[ui.sellSlot].ed)}` : 'Vender';
   $('fh-next').textContent = run.tutorial ? 'Terminar tutorial' : 'Siguiente ronda';
   $('fh-sell-note').textContent = run.talismans.length ? (t ? `${t.name} seleccionado.` : 'Toca un talismán para venderlo. Se aplican de izquierda a derecha.') : '';
 }
