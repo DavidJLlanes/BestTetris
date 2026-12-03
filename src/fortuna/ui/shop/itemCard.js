@@ -8,6 +8,8 @@ import { COIN_SVG } from '../coinsHtml.js';
 import { esc } from '../esc.js';
 import { runaCard } from '../runaCard.js';
 import { SOBRES } from '../../config/sobres.js';
+import { SELLOS } from '../../config/sellos.js';
+import { relicCard } from '../relicCard.js';
 
 const SERVICES = {
   quitar: { name: 'Quitar una pieza', desc: 'Sácala de tu bolsa para siempre', icon: 'rubble', color: '#ff5c7a' },
@@ -27,6 +29,7 @@ const priceBtn = (it, i, coins) => `<button class="btn small fbuy" data-buy="${i
 export function itemCard(it, i, run) {
   const btn = priceBtn(it, i, run.coins);
   if (it.k === 'talisman') return talismanCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
+  if (it.k === 'reliquia') return relicCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
   if (it.k === 'runa') return runaCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
   if (it.k === 'sobre') {
     const s = SOBRES[it.kind];
@@ -38,7 +41,8 @@ export function itemCard(it, i, run) {
     return `<div class="ft fitem prism" style="--tc:#a98bff"${it.sold ? ' data-sold' : ''}><span class="ft-ico">${talismanIcon('gem')}</span>
       <span class="ft-text"><b class="ft-name">Prisma: ${esc(name)}</b><small class="ft-rar">Nivel ${lv} → ${lv + 1}</small><small class="ft-desc">${levelUpText(it.play, lv)}</small></span>${btn}</div>`;
   }
-  const s = it.op === 'mejorar' ? { name: `Mejorar: ${MODS[it.mod].name}`, desc: MODS[it.mod].desc, icon: 'jewel', color: MODS[it.mod].color } : SERVICES[it.op];
+  const s = it.op === 'mejorar' ? { name: `Mejorar: ${MODS[it.mod].name}`, desc: MODS[it.mod].desc, icon: 'jewel', color: MODS[it.mod].color }
+    : it.op === 'sellar' ? { name: SELLOS[it.seal].name, desc: SELLOS[it.seal].desc, icon: 'safe', color: SELLOS[it.seal].color } : SERVICES[it.op];
   return `<div class="ft fitem serv" style="--tc:${s.color}"${it.sold ? ' data-sold' : ''}><span class="ft-ico">${talismanIcon(s.icon)}</span>
     <span class="ft-text"><b class="ft-name">${esc(s.name)}</b><small class="ft-rar">Eliges la pieza</small><small class="ft-desc">${esc(s.desc)}</small></span>${btn}</div>`;
 }

@@ -15,8 +15,8 @@ function render(g) {
   if (!g || !g.hooks.fortuna) { box.innerHTML = ''; return; }
   const c = g.custom, runas = c.run.runas || [];
   const chips = runas.map((id, i) => {
-    const r = runaById(id), usable = r.when === 'round';
-    return `<button class="f-tool runa${usable ? '' : ' off'}" data-runa="${i}" style="--rc:${r.color}" title="${esc(r.name)}: ${esc(r.desc)}${usable ? ` (${i + 1})` : ' · se usa entre rondas'}" aria-label="${esc(r.name)}">${talismanIcon(r.icon)}<small>${i + 1}</small></button>`;
+    const r = runaById(id), usable = r.when === 'round' && !c.noRunas;
+    return `<button class="f-tool runa${usable ? '' : ' off'}" data-runa="${i}" style="--rc:${r.color}" title="${esc(r.name)}: ${esc(r.desc)}${usable ? ` (${i + 1})` : c.noRunas ? ' · El Mudo no te deja' : ' · se usa entre rondas'}" aria-label="${esc(r.name)}">${talismanIcon(r.icon)}<small>${i + 1}</small></button>`;
   });
   chips.push(`<button class="f-tool discard${c.discards ? '' : ' off'}" data-discard title="Descartar la pieza (D)" aria-label="Descartar la pieza, quedan ${c.discards}">${DISCARD_SVG}<b>${c.discards}</b></button>`);
   box.innerHTML = chips.join('');

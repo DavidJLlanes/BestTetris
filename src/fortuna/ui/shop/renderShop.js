@@ -10,6 +10,7 @@ import { renderMine } from '../renderMine.js';
 import { itemCard } from './itemCard.js';
 import { ui } from '../../flow/state.js';
 import { renderRunas } from '../renderRunas.js';
+import { relicList } from '../relicList.js';
 
 /** Escaparate de la tienda, tus talismanes (para vender) y lo que viene después. */
 export function renderShop() {
@@ -23,6 +24,8 @@ export function renderShop() {
   $('fh-prism').innerHTML = items.filter(([it]) => it.k === 'prisma').map(([, h]) => h).join('');
   $('fh-serv').innerHTML = items.filter(([it]) => it.k === 'service').map(([, h]) => h).join('');
   $('fh-packs').innerHTML = items.filter(([it]) => it.k === 'sobre' || it.k === 'runa').map(([, h]) => h).join('');
+  $('fh-relic').innerHTML = items.filter(([it]) => it.k === 'reliquia').map(([, h]) => h).join('') || '<p class="f-note">Ya tienes la reliquia de esta sala. En la siguiente habrá otra.</p>';
+  $('fh-relics').innerHTML = relicList(run);
   renderRunas($('fh-runas'), run, $('fh-runa-slots'));
   const price = rerollPrice(run);
   $('fh-reroll').innerHTML = `Cambiar ${COIN_SVG}${price}`;

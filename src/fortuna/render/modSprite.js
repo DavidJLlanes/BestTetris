@@ -2,6 +2,9 @@
  * Dibujo de cada mejora sobre un bloque, pintado una vez por tamaño en un lienzo aparte (sin filtros
  * ni modos de mezcla, seguro en Safari). Fondo transparente: encima se ve la gema de siempre.
  */
+import { SELLOS } from '../config/sellos.js';
+import { paintSeal } from './paintSeal.js';
+
 const cache = new Map();
 
 const PAINT = {
@@ -41,14 +44,16 @@ const PAINT = {
   },
 };
 
-/** Lienzo con la mejora `mod` para bloques de `px` píxeles reales. */
-export function modSprite(mod, px) {
-  const key = `${mod}:${px}`;
+/** Lienzo con la mejora `mod` y el sello `seal` (los dos opcionales) para bloques de `px` píxeles reales. */
+export function modSprite(mod, px, seal = null) {
+  const key = `${mod}:${seal}:${px}`;
   let c = cache.get(key);
   if (c) return c;
   c = document.createElement('canvas');
   c.width = c.height = Math.max(4, px);
-  PAINT[mod](c.getContext('2d'), c.width);
+  const ctx = c.getContext('2d');
+  if (mod) PAINT[mod](ctx, c.width);
+  if (seal) paintSeal(ctx, c.width, SELLOS[seal].color);
   cache.set(key, c);
   return c;
 }

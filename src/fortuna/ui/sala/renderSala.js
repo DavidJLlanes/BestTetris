@@ -14,6 +14,7 @@ import { esc } from '../esc.js';
 import { renderRunas } from '../renderRunas.js';
 import { valeFor } from '../../run/valeFor.js';
 import { valeById } from '../../config/vales.js';
+import { relicList } from '../relicList.js';
 
 /** Una de las tres rondas de la sala: pasada, la de ahora o por venir. */
 function roundCard(run, i) {
@@ -45,6 +46,9 @@ export function renderSala() {
   const vid = run.tutorial ? null : valeFor(run), v = vid && valeById(vid), skip = $('fs-skip');
   skip.hidden = !v;
   if (v) skip.innerHTML = `<span class="ft-ico" style="--tc:${v.color}">${talismanIcon(v.icon)}</span><span class="fs-skip-text"><small>Sáltate esta ronda y llévate</small><b>${esc(v.name)}</b><small>${esc(v.desc)}</small></span><button class="btn small ghost" id="fs-skip-go">Saltar</button>`;
+  const hasRelics = !!(run.relics && run.relics.length);
+  $('fs-relics-h').hidden = $('fs-relics').hidden = !hasRelics;
+  if (hasRelics) $('fs-relics').innerHTML = relicList(run);
   $('fs-note').textContent = '';
   $('fs-play').textContent = run.ronda === 2 ? 'Enfrentarse al guardián' : `Jugar la ronda ${run.ronda + 1}`;
 }

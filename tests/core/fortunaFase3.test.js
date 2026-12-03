@@ -1,0 +1,110 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { scoreCascade } from '../../src/fortuna/score/scoreCascade.js';
+import { newRun } from '../../src/fortuna/run/newRun.js';
+import { roundTarget } from '../../src/fortuna/run/roundTarget.js';
+import { roundReward } from '../../src/fortuna/run/roundReward.js';
+import { roundPieces } from '../../src/fortuna/run/roundPieces.js';
+import { finishRound } from '../../src/fortuna/run/finishRound.js';
+import { openStock, rerollPrice } from '../../src/fortuna/shop/rollShop.js';
+import { buyItem } from '../../src/fortuna/shop/buyItem.js';
+import { applyService } from '../../src/fortuna/shop/applyService.js';
+import { rollPack } from '../../src/fortuna/shop/rollPack.js';
+import { TALISMANS } from '../../src/fortuna/talismans/index.js';
+import { RELIQUIAS } from '../../src/fortuna/reliquias/index.js';
+import { GUARDIANS } from '../../src/fortuna/config/guardians.js';
+import { TALISMAN_ICONS } from '../../src/fortuna/ui/icons/talismanIcons.js';
+
+const ALL = new Set(TALISMANS.map((t) => t.id));
+const levels = { simple: 1, doble: 1, triple: 1, cuadruple: 1, color: 1, giro: 1, escalera: 1, limpio: 1 };
+const cells = (n) => Array.from({ length: n }, (_, x) => ({ x, y: 21, t: 'I', u: null }));
+const play = (o = {}) => ({ lines: 1, kind: 'simple', cells: cells(10), color: false, clean: false, spin: false, streak: 0, piece: 'I', hard: true, fromHold: false, heightBefore: 3, heightAfter: 2, modCards: [], mods: [], modded: 0, nth: 0, ...o });
+const state = (o = {}) => ({ levels, talismans: [], coins: 0, left: 10, deckSize: 28, rng: () => 0.9, ...o });
+
+test('hay 58 talismanes con id único e icono que existe', () => {
+  assert.equal(TALISMANS.length, 58);
+  assert.equal(new Set(TALISMANS.map((t) => t.id)).size, 58);
+  for (const t of TALISMANS) assert.ok(TALISMAN_ICONS[t.icon], `${t.id}: icono ${t.icon}`);
+  for (const r of RELIQUIAS) assert.ok(TALISMAN_ICONS[r.icon], `${r.id}: icono ${r.icon}`);
+  for (const [id, g] of Object.entries(GUARDIANS)) assert.ok(TALISMAN_ICONS[g.icon], `${id}: icono ${g.icon}`);
+});
+
+test('el Espejo copia al de su derecha y la Resonancia repite al de su izquierda', () => {
+  const solo = scoreCascade(play(), state({ talismans: [{ id: 'rubi' }] })).mult;
+  const espejo = scoreCascade(play(), state({ talismans: [{ id: 'espejo' }, { id: 'rubi' }] })).mult;
+  assert.equal(espejo - 2, (solo - 2) * 2);
+  const c = scoreCascade(play(), state({ talismans: [{ id: 'rubi' }, { id: 'resonancia' }] }));
+  assert.equal(c.mult - 2, (solo - 2) * 2);
+  assert.ok(c.steps.some((s) => /otra vez/.test(s.label)));
+});
+
+test('sellos: el rojo dobla la mejora, el dorado da monedas, el azul runas y el violeta niveles', () => {
+  const p = play({ modCards: [{ u: 1, mod: 'neon', seal: 'rojo' }, { u: 2, mod: null, seal: 'dorado' }, { u: 3, mod: null, seal: 'azul' }, { u: 4, mod: null, seal: 'violeta' }], mods: ['neon'], modded: 1 });
+  const c = scoreCascade(p, state());
+  assert.equal(c.mult, 2 + 12);
+  assert.equal(c.coins, 2);
+  assert.equal(c.runas, 1);
+  assert.deepEqual(c.levelUps, ['simple']);
+  assert.equal(scoreCascade(p, state({ noMods: true })).mult, 2, 'El Llano apaga mejoras y sellos');
+});
+
+test('el taller sella piezas y duplicar copia el sello', () => {
+  const run = newRun({ seed: 7 });
+  const u = run.deck[0].u;
+  assert.ok(applyService(run, { op: 'sellar', seal: 'azul' }, u));
+  assert.equal(applyService(run, { op: 'sellar', seal: 'azul' }, u), false);
+  assert.ok(applyService(run, { op: 'duplicar' }, u));
+  assert.equal(run.deck[1].seal, 'azul');
+});
+
+test('reliquias: una por sala en la tienda, se compran y hacen efecto', () => {
+  const run = newRun({ seed: 9 });
+  run.phase = 'shop'; run.coins = 99;
+  const shop = openStock(run, ALL);
+  const i = shop.items.findIndex((it) => it.k === 'reliquia');
+  assert.ok(i >= 0);
+  assert.ok(buyItem(run, i).ok);
+  assert.equal(run.relics.length, 1);
+  run.shop = null;
+  assert.equal(openStock(run, ALL).items.some((it) => it.k === 'reliquia'), false, 'ya compraste la de esta sala');
+  const r2 = newRun({ seed: 9 });
+  const p0 = roundPieces(r2, null);
+  r2.relics = ['paciencia', 'escaparate', 'rebaja', 'sobrecito'];
+  assert.equal(roundPieces(r2, null), p0 + 3);
+  r2.shop = null;
+  assert.equal(openStock(r2, ALL).items.filter((it) => it.k === 'talisman').length, 3);
+  assert.equal(rerollPrice(r2), 1);
+  assert.equal(rollPack(r2, 'runas', ALL).length, 4);
+});
+
+test('talismanes pasivos: Banquero, Tesorero y Temerario', () => {
+  const run = newRun({ seed: 2 });
+  run.coins = 40;
+  const base = roundReward(run, { left: 0 }).total;
+  run.talismans = [{ id: 'banquero', v: 0 }];
+  assert.equal(roundReward(run, { left: 0 }).total, base + 2);
+  run.coins = 12;
+  run.talismans = [];
+  const few = roundReward(run, { left: 0 }).total;
+  run.talismans = [{ id: 'tesorero', v: 0 }];
+  assert.equal(roundReward(run, { left: 0 }).total, few + 2);
+  const p = roundPieces(run, null);
+  run.talismans = [{ id: 'temerario', v: 0 }];
+  assert.equal(roundPieces(run, null), p - 3);
+});
+
+test('la Copa de cristal puede romperse al ganar la ronda', () => {
+  const run = newRun({ seed: 3 });
+  run.talismans = [{ id: 'copa', v: 0, dead: true }];
+  const out = finishRound(run, { won: true, left: 0, coins: 0, breaks: [], plays: 1, lines: 1, bestPlay: 1, bestName: 'x' });
+  assert.deepEqual(out.broken, ['copa']);
+  assert.equal(run.talismans.length, 0);
+});
+
+test('El Muro pide un 50 % más en su ronda', () => {
+  const run = newRun({ seed: 1 });
+  run.bosses[1] = 'simple';
+  const t = roundTarget(run, 1, 2);
+  run.bosses[1] = 'muro';
+  assert.equal(roundTarget(run, 1, 2), t * 1.5);
+});

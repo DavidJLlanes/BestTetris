@@ -56,6 +56,7 @@ test('el guardián Exigente anula las simples', () => assert.equal(scoreCascade(
 
 test('objetivos crecientes por ronda y sala, y más con riesgo 3', () => {
   const run = newRun({ seed: 1 });
+  run.bosses[1] = 'simple';
   assert.deepEqual([0, 1, 2].map((r) => roundTarget(run, 1, r)), [600, 900, 1200]);
   assert.ok(roundTarget(run, 8, 2) > roundTarget(run, 7, 2));
   assert.equal(roundTarget(newRun({ seed: 1, risk: 3 }), 1, 0), 750);
@@ -83,7 +84,7 @@ test('ganar lleva a la tienda, comprar y vender cuadra, y perder acaba la partid
   assert.equal(run.phase, 'shop');
   run.coins = 50;
   const shop = openStock(run, ALL);
-  assert.equal(shop.items.length, 8);
+  assert.equal(shop.items.length, 9);
   const i = shop.items.findIndex((it) => it.k === 'talisman');
   const price = shop.items[i].price;
   assert.ok(buyItem(run, i).ok);

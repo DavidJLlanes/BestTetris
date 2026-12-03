@@ -48,7 +48,7 @@ export function bindShop() {
       const it = run.shop.items[+b.dataset.buy];
       if (it.k === 'service') {
         if (run.coins < it.price) { playSfx('denied'); shopToast(REASONS.coins); return; }
-        ui.service = { index: +b.dataset.buy, op: it.op, mod: it.mod };
+        ui.service = { index: +b.dataset.buy, op: it.op, mod: it.mod, seal: it.seal };
         pushOverlay('ov-fdeck');
         return;
       }

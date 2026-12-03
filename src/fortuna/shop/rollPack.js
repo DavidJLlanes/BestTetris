@@ -2,6 +2,7 @@ import { RUNAS } from '../runas/index.js';
 import { ALL_PLAYS } from '../config/plays.js';
 import { pickTalismans } from './pickTalismans.js';
 import { runRandom } from '../run/runRandom.js';
+import { hasRelic } from '../reliquias/hasRelic.js';
 
 /** n distintos de una lista, al azar de la partida. */
 function some(run, list, n) {
@@ -10,9 +11,10 @@ function some(run, list, n) {
   return out;
 }
 
-/** Las 3 cartas de un sobre: { k: 'runa' | 'talisman' | 'prisma', id }. */
+/** Las 3 cartas de un sobre (4 con el Sobre grande): { k: 'runa' | 'talisman' | 'prisma', id }. */
 export function rollPack(run, kind, unlocked) {
-  if (kind === 'runas') return some(run, RUNAS.map((r) => r.id), 3).map((id) => ({ k: 'runa', id }));
-  if (kind === 'talismanes') return pickTalismans(run, 3, unlocked).map((t) => ({ k: 'talisman', id: t.id }));
-  return some(run, ALL_PLAYS, 3).map((id) => ({ k: 'prisma', id }));
+  const n = hasRelic(run, 'sobrecito') ? 4 : 3;
+  if (kind === 'runas') return some(run, RUNAS.map((r) => r.id), n).map((id) => ({ k: 'runa', id }));
+  if (kind === 'talismanes') return pickTalismans(run, n, unlocked).map((t) => ({ k: 'talisman', id: t.id }));
+  return some(run, ALL_PLAYS, n).map((id) => ({ k: 'prisma', id }));
 }

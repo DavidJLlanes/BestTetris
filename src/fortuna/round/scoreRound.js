@@ -2,6 +2,15 @@ import { findFullRows } from '../../core/board/findFullRows.js';
 import { buildPlay } from './buildPlay.js';
 import { scoreCascade } from '../score/scoreCascade.js';
 import { talismanById } from '../talismans/index.js';
+import { applySeals } from './applySeals.js';
+
+/** Lo que miran los talismanes de la segunda hornada: descartes, runas, líneas y mejoras. */
+export const extraState = (c) => ({
+  discardsLeft: c.discards, discarded: c.discarded,
+  runas: (c.run.stats.runas || 0) + c.runasUsed,
+  linesTotal: (c.run.stats.lines || 0) + c.lines,
+  modsInDeck: c.run.deck.filter((x) => x.mod).length,
+});
 
 /** Cada talismán que crece mira cada pieza fijada, haga líneas o no. */
 function placeTalismans(c, play) {
@@ -21,12 +30,13 @@ export function scoreRound(g, lines, tspin) {
   const left = Math.max(0, c.limit - g.stats.pieces);
   const cascade = scoreCascade(play, {
     levels: c.run.levels, talismans: c.run.talismans, coins: c.run.coins + c.coins, left,
-    deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, rng: g.random, boost: c.boost,
+    deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, noMods: c.noMods, rng: g.random, boost: c.boost, ...extraState(c),
   });
   c.boost.x = 1; // el eco rúnico vale para una sola jugada
   c.nth++; c.plays++; c.lines += lines;
   c.coins += cascade.coins;
   c.breaks.push(...cascade.breaks);
+  applySeals(g, cascade);
   if (cascade.total > c.bestPlay) { c.bestPlay = cascade.total; c.bestName = cascade.name; }
   c.cascade = { ...cascade, play, at: g.time };
   c.holdT = (cascade.steps.length + 2) * c.step;

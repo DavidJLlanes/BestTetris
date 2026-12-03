@@ -1,5 +1,6 @@
 import { talismanById } from '../talismans/index.js';
 import { RUNA_SLOTS } from '../runas/index.js';
+import { hasRelic } from '../reliquias/hasRelic.js';
 
 /**
  * Te quedas una carta (de un sobre, de un vale o comprada suelta): runa, talismán o prisma.
@@ -13,8 +14,8 @@ export function takeCard(run, card) {
   } else if (card.k === 'talisman') {
     if (run.talismans.length >= run.slots) return { ok: false, reason: 'slots' };
     const t = { id: card.id, v: 0 }, d = talismanById(card.id);
-    if (d.onRoundStart) d.onRoundStart(t);
+    if (d.onRoundStart) d.onRoundStart(t, run);
     run.talismans.push(t);
-  } else if (card.k === 'prisma') run.levels[card.id] = (run.levels[card.id] || 1) + 1;
+  } else if (card.k === 'prisma') run.levels[card.id] = (run.levels[card.id] || 1) + (hasRelic(run, 'lente') ? 2 : 1);
   return { ok: true };
 }

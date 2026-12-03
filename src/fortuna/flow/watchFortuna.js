@@ -16,7 +16,8 @@ export function watchFortuna() {
     if (!run) return;
     const before = run.coins;
     run.talismans = c.run.talismans; // los que crecen guardan lo ganado en la ronda
-    run.runas = c.run.runas || []; // las runas gastadas jugando no vuelven
+    run.runas = c.run.runas || []; // las runas gastadas jugando no vuelven (y las de sellos azules se quedan)
+    run.levels = c.run.levels; // los sellos violeta suben jugadas
     const result = { won: game.won, left: Math.max(0, c.limit - game.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName, runasUsed: c.runasUsed, discarded: c.discarded };
     const snapshot = { sala: run.sala, ronda: run.ronda, target: c.target, score: game.score, guardian: c.guardian };
     const out = finishRound(run, result);
@@ -25,6 +26,6 @@ export function watchFortuna() {
     saveFortuna();
     ui.result = { ...out, ...snapshot, run, result, at: Date.now() };
     renderResult(ui.result);
-    emit('fortuna', { kind: 'round', run, meta, won: out.won, final: out.final, guardian: c.guardian, game, practice });
+    emit('fortuna', { kind: 'round', run, meta, won: out.won, final: out.final, guardian: c.guardian, broken: out.broken || [], game, practice });
   });
 }

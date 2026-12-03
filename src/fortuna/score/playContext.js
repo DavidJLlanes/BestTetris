@@ -7,5 +7,10 @@ export function playContext(play, state) {
     deckSize: state.deckSize || 0,
     talismans: state.talismans.length,
     levels: Object.values(state.levels).reduce((a, b) => a + b, 0),
+    discardsLeft: state.discardsLeft || 0,
+    discarded: state.discarded || 0,
+    runas: state.runas || 0,
+    linesTotal: state.linesTotal || 0,
+    modsInDeck: state.modsInDeck || 0,
   };
 }

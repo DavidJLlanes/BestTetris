@@ -13,6 +13,12 @@ export const GUARDIANS = {
   avaro: { name: 'El Avaro', rule: 'Tu primer talismán no funciona', icon: 'coin', color: '#ffb13d', mute: 1 },
   austero: { name: 'El Austero', rule: 'Solo tienes 16 piezas', icon: 'hourglass', color: '#46e6ff', pieces: 16 },
   simple: { name: 'El Exigente', rule: 'Las líneas simples no puntúan', icon: 'one', color: '#5cff9d', noSimple: true },
+  manco: { name: 'La Mano Atada', rule: 'No puedes descartar piezas', icon: 'hammer', color: '#ff7a5c', noDiscard: true },
+  mudo: { name: 'El Mudo', rule: 'No puedes usar runas jugando', icon: 'monk', color: '#a98bff', noRunas: true },
+  muro: { name: 'El Muro', rule: 'Pide un 50 % más de puntos', icon: 'column', color: '#d0c8ff', targetMult: 1.5 },
+  silencio: { name: 'El Silencio', rule: 'Tus dos primeros talismanes no funcionan', icon: 'anchor', color: '#7d8bff', mute: 2 },
+  ciego: { name: 'El Ciego', rule: 'No ves dónde caerá la pieza', icon: 'eye', color: '#8fd3ff', rules: { ghost: false } },
+  llano: { name: 'El Llano', rule: 'Las mejoras y sellos de tus piezas no funcionan', icon: 'feather', color: '#c9c3a8', noMods: true },
 };
 
 export const GUARDIAN_IDS = Object.keys(GUARDIANS);

@@ -15,13 +15,13 @@ export function buildPlay(g, rows, tspin) {
   const seen = new Set(), modCards = [];
   for (const cell of cells) {
     const card = cell.u && byU.get(cell.u);
-    if (card && card.mod && !seen.has(card.u)) { seen.add(card.u); modCards.push({ u: card.u, mod: card.mod }); }
+    if (card && (card.mod || card.seal) && !seen.has(card.u)) { seen.add(card.u); modCards.push({ u: card.u, mod: card.mod || null, seal: card.seal || null }); }
   }
   return {
     lines: rows.length, kind: lineKind(rows.length), cells, color, clean,
     spin: tspin === 'full' || !!lock.spin, streak: Math.max(0, c.streak),
     piece: lock.piece, hard: !!lock.hard, fromHold: !!lock.fromHold,
     heightBefore: lock.height || 0, heightAfter: Math.max(0, (lock.height || 0) - rows.length),
-    modCards, mods: modCards.map((m) => m.mod), modded: modCards.length, nth: c.nth,
+    modCards, mods: modCards.filter((m) => m.mod).map((m) => m.mod), modded: modCards.filter((m) => m.mod).length, nth: c.nth,
   };
 }

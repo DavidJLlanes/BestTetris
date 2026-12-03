@@ -18,6 +18,8 @@ export function finishRound(run, result) {
   if (!result.won) { run.phase = 'over'; return { won: false, final: false, reward: null }; }
   run.bonusCoins = 0;
   for (const t of run.talismans) { const d = talismanById(t.id); if (d && d.onRoundWon) d.onRoundWon(t, run); }
+  const broken = run.talismans.filter((t) => t.dead).map((t) => t.id);
+  run.talismans = run.talismans.filter((t) => !t.dead); // la Copa de cristal puede romperse
   const reward = roundReward(run, { left: result.left, coinsNow: run.coins, bonus: run.bonusCoins });
   run.coins += reward.total;
   s.coins += reward.total;
@@ -26,5 +28,5 @@ export function finishRound(run, result) {
   const final = run.ronda === 2 && run.sala === SALAS && !run.endless;
   run.phase = final ? 'won' : 'shop';
   run.shop = null;
-  return { won: true, final, reward };
+  return { won: true, final, reward, broken };
 }
