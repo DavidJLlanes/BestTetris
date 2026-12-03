@@ -153,3 +153,25 @@ test('desafíos: reglas fijas y riesgo 1', async () => {
   assert.equal(newRun({ challenge: 'trio' }).deck.length, 21);
   assert.deepEqual(newRun({ challenge: 'espejos' }).talismans.map((t) => t.id), ['espejo', 'gemelo', 'resonancia']);
 });
+
+test('runas arcanas: solo en el Sobre arcano y con su precio', async () => {
+  const { ARCANAS, RUNAS, runaById } = await import('../../src/fortuna/runas/index.js');
+  assert.equal(ARCANAS.length, 7);
+  assert.ok(!RUNAS.some((r) => r.arcane));
+  assert.ok(runaById('alma'));
+  const run = newRun({ seed: 6 });
+  assert.ok(rollPack(run, 'arcano', ALL).every((c) => runaById(c.id).arcane));
+  run.coins = 9;
+  assert.ok(runaById('ritual').use(run));
+  assert.deepEqual([run.levels.simple, run.coins], [2, 4]);
+  run.talismans = [{ id: 'rubi', v: 0 }];
+  assert.ok(runaById('vacio').use(run));
+  assert.deepEqual([run.talismans[0].ed, run.coins], ['negativa', 0]);
+});
+
+test('la sala 8 trae un gran guardián, y La Corona anula simples y dobles', async () => {
+  const { guardianFor } = await import('../../src/fortuna/run/guardianFor.js');
+  const { GUARDIANS } = await import('../../src/fortuna/config/guardians.js');
+  for (let s = 1; s < 20; s++) { const run = newRun({ seed: s }); assert.ok(GUARDIANS[guardianFor(run, 8)].grand); assert.ok(!GUARDIANS[guardianFor(run, 7)].grand); }
+  assert.equal(scoreCascade(play({ lines: 2, kind: 'doble', cells: cells(20) }), state({ noSimple: ['simple', 'doble'] })).total, 0);
+});

@@ -22,8 +22,8 @@ function roundCard(run, i) {
   const gid = i === 2 ? guardianFor(run, run.sala) : null, gd = gid && GUARDIANS[gid];
   const state = i < run.ronda ? 'done' : i === run.ronda ? 'now' : 'next';
   const reward = i === 2 && riskRules(run.risk).bossNoReward ? 0 : ROUND_REWARD[i];
-  const head = gd ? `<span class="fr-ico" style="--gc:${gd.color}">${talismanIcon(gd.icon)}</span><b>${esc(gd.name)}</b>` : `<b>Ronda ${i + 1}</b>`;
-  return `<div class="fround ${state}${gd ? ' boss' : ''}" style="${gd ? `--gc:${gd.color}` : ''}">
+  const head = gd ? `<span class="fr-ico" style="--gc:${gd.color}">${talismanIcon(gd.icon)}</span><b>${esc(gd.name)}</b>${gd.grand ? '<em class="fround-grand">Gran guardián</em>' : ''}` : `<b>Ronda ${i + 1}</b>`;
+  return `<div class="fround ${state}${gd ? ' boss' : ''}${gd && gd.grand ? ' grand' : ''}" style="${gd ? `--gc:${gd.color}` : ''}">
     ${state === 'now' ? '<em class="fround-tag">Ahora</em>' : state === 'done' ? '<em class="fround-tag">✓</em>' : ''}
     <span class="fround-head">${head}</span>
     ${gd ? `<small class="fround-rule">${esc(gd.rule)}</small>` : ''}

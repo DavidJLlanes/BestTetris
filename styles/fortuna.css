@@ -197,3 +197,6 @@ body:not(.is-touch) .ft.ed-brillante::after, body:not(.is-touch) .ft.ed-holo::af
 /* Donde no se ve la rareza (sala en el móvil, panel lateral), la edición va junto al nombre. */
 .ft-edb { display: none; margin-left: 6px; padding: 1px 6px; border-radius: 99px; font: 700 9px var(--font); font-style: normal; letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; color: #0b0820; background: var(--ec, #fff); }
 .is-phone #fs-mine .ft-edb, .fside-tal .ft-edb { display: inline-block; }
+/* Gran guardián: la tarjeta de la ronda arde con su color */
+.fround.grand { border-color: var(--gc); box-shadow: 0 0 0 1px var(--gc), 0 0 26px color-mix(in srgb, var(--gc) 40%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--gc) 24%, rgba(10, 6, 30, .8)), rgba(10, 6, 30, .85)); }
+.fround-grand { display: block; width: fit-content; margin-top: 2px; padding: 1px 7px; border-radius: 99px; font: 800 9px var(--font); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #0b0820; background: var(--gc); }

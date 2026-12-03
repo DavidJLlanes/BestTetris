@@ -27,6 +27,7 @@ export function renderPack() {
   $('fp-title').textContent = s.name;
   $('fp-kicker').textContent = p.from === 'vale' ? 'Regalo por saltar la ronda · elige 1' : 'Elige 1';
   $('fp-coins').innerHTML = coinsHtml(run.coins);
+  $('fp-cards').style.setProperty('--n', Math.max(1, p.cards.length));
   $('fp-cards').innerHTML = p.cards.map((c, i) => card(c, i, run)).join('') || '<p class="f-note">Este sobre ha salido vacío.</p>';
   $('fp-note').textContent = '';
 }

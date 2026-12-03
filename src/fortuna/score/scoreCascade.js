@@ -27,7 +27,8 @@ function copySource(owned, slot, def) {
  */
 export function scoreCascade(play, state) {
   const lv = (id) => state.levels[id] || 1;
-  const base = state.noSimple && play.kind === 'simple' ? { pts: 0, mult: 0 } : lineValues(play.kind, lv(play.kind));
+  const blocked = state.noSimple === true ? ['simple'] : state.noSimple || []; // El Exigente y La Corona
+  const base = blocked.includes(play.kind) ? { pts: 0, mult: 0 } : lineValues(play.kind, lv(play.kind));
   const acc = { pts: base.pts, mult: base.mult, coins: 0, runas: 0, levelUps: [] };
   const name = describePlay(play);
   const steps = [{ kind: 'base', label: name, ...snap(acc) }];

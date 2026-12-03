@@ -4,7 +4,7 @@ import { MOD_IDS } from '../config/mods.js';
 import { pickTalismans } from './pickTalismans.js';
 import { talismanPrice } from './talismanPrice.js';
 import { runRandom, runPick } from '../run/runRandom.js';
-import { SOBRES, SOBRE_IDS, RUNA_PRICE } from '../config/sobres.js';
+import { SOBRES, SOBRE_POOL, RUNA_PRICE } from '../config/sobres.js';
 import { RUNAS } from '../runas/index.js';
 import { countOf } from '../talismans/passive.js';
 import { hasRelic } from '../reliquias/hasRelic.js';
@@ -35,7 +35,7 @@ export function rollStock(run, unlocked) {
   items.push({ k: 'service', op: runRandom(run) < 0.5 ? 'quitar' : 'duplicar', price: PRICES.quitar });
   if (runRandom(run) < 0.35) items.push({ k: 'service', op: 'sellar', seal: runPick(run, SELLO_IDS), price: SEAL_PRICE });
   else items.push({ k: 'service', op: 'mejorar', mod: runPick(run, MOD_IDS), price: PRICES.mejorar });
-  const sobre = runPick(run, SOBRE_IDS);
+  const sobre = runPick(run, SOBRE_POOL);
   items.push({ k: 'sobre', kind: sobre, price: SOBRES[sobre].price });
   items.push({ k: 'runa', id: runPick(run, RUNAS).id, price: RUNA_PRICE });
   const relic = relicOffer(run);

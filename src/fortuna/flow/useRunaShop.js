@@ -8,5 +8,6 @@ export function useRunaShop(run, slot) {
   if (!r.use(run)) return { ok: false, reason: 'useless' };
   run.runas.splice(slot, 1);
   run.stats.runas = (run.stats.runas || 0) + 1;
+  if (r.arcane) run.stats.arcane = (run.stats.arcane || 0) + 1;
   return { ok: true, id };
 }

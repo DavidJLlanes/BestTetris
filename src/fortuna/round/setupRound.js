@@ -11,7 +11,7 @@ export function setupRound(g, rr, { target, limit, guardian }) {
   const c = g.custom;
   Object.assign(c, {
     run: rr, target, limit, guardian: guardian ? guardian.id : null,
-    mute: guardian && guardian.mute ? guardian.mute : 0, noSimple: !!(guardian && guardian.noSimple),
+    mute: guardian && guardian.mute ? guardian.mute : 0, noSimple: (guardian && guardian.noSimple) || false,
     noMods: !!(guardian && guardian.noMods), noRunas: !!(guardian && guardian.noRunas),
     pile: [], drawn: 0, cardQueue: [], curCard: null, holdCard: null, fromHold: false,
     grid: Array.from({ length: TOTAL }, () => Array(COLS).fill(null)),

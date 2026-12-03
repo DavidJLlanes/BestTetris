@@ -20,6 +20,15 @@ export const GUARDIANS = {
   silencio: { name: 'El Silencio', rule: 'Tus dos primeros talismanes no funcionan', icon: 'anchor', color: '#7d8bff', mute: 2, minSala: 3 },
   ciego: { name: 'El Ciego', rule: 'No ves dónde caerá la pieza', icon: 'eye', color: '#8fd3ff', rules: { ghost: false } },
   llano: { name: 'El Llano', rule: 'Las mejoras y sellos de tus piezas no funcionan', icon: 'feather', color: '#c9c3a8', noMods: true, minSala: 4 },
+  // Grandes guardianes: solo en la sala 8 y cada 8 salas en el modo sin fin.
+  coloso: { name: 'El Coloso', rule: 'Pide un 50 % más de puntos', icon: 'weight', color: '#ff5c2a', targetMult: 1.5, grand: true },
+  tormenta: { name: 'La Tormenta', rule: 'Las piezas caen el doble de rápido y no ves las siguientes', icon: 'bolt', color: '#46e6ff', gravity: 0.5, rules: { previews: 0 }, grand: true },
+  vacio: { name: 'El Vacío', rule: 'Tus tres primeros talismanes no funcionan', icon: 'singularity', color: '#9a5cff', mute: 3, grand: true },
+  corona: { name: 'La Corona', rule: 'Ni las simples ni las dobles puntúan', icon: 'crown', color: '#ffd34f', noSimple: ['simple', 'doble'], grand: true },
+  eclipse: { name: 'El Eclipse', rule: 'Tu pila es casi invisible y no ves dónde caerá la pieza', icon: 'moon', color: '#c9c3ff', rules: { stackAlpha: 0.14, ghost: false }, grand: true },
 };
 
 export const GUARDIAN_IDS = Object.keys(GUARDIANS);
+export const GRAND_IDS = GUARDIAN_IDS.filter((id) => GUARDIANS[id].grand);
+/** Las salas de gran guardián: la 8 y cada 8 después. */
+export const isGrandSala = (sala) => sala % 8 === 0;

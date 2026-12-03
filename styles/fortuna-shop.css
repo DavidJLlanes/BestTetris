@@ -69,7 +69,7 @@ button.fd-card:active { transform: scale(.94); }
 .fs-skip-text b { font-size: 14px; }
 .fs-skip .btn { width: auto; padding: 8px 14px; }
 .fp-cards { display: grid; gap: 10px; grid-template-columns: 1fr; }
-@media (min-width: 700px) { .fp-cards { grid-template-columns: repeat(3, 1fr); } .fp-cards .ft { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px 12px; } .fp-cards .ft-ico { width: 64px; height: 64px; } .fp-cards .ft-ico svg { width: 36px; height: 36px; } }
+@media (min-width: 700px) { .fp-cards { grid-template-columns: repeat(var(--n, 3), 1fr); } .fp-cards .ft { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px 12px; } .fp-cards .ft-ico { width: 64px; height: 64px; } .fp-cards .ft-ico svg { width: 36px; height: 36px; } }
 .fp-cards .ft { animation: fp-in .5s var(--ease-spring) both; }
 .fp-cards .ft:nth-child(2) { animation-delay: .08s; } .fp-cards .ft:nth-child(3) { animation-delay: .16s; }
 @keyframes fp-in { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.92) rotate(-2deg); } }
@@ -92,3 +92,18 @@ button.fd-card:active { transform: scale(.94); }
   body:not(.is-phone).layout-side .fh-own .f-mine { grid-template-columns: repeat(3, 1fr) !important; }
 }
 .fc-used { flex: none; align-self: center; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font: 700 12px var(--font); font-style: normal; color: #0b0820; background: var(--tc); box-shadow: 0 0 10px color-mix(in srgb, var(--tc) 60%, transparent); }
+/* Runas arcanas: borde de varios colores y halo */
+.frune.arcane { border-color: transparent; background: linear-gradient(#1a1035, #1a1035) padding-box, linear-gradient(135deg, #ff8bf0, #a98bff, #46e6ff) border-box; box-shadow: 0 0 22px rgba(255, 139, 240, .22); }
+.frune.arcane .ft-rar { color: #ffb8f2; }
+/* En el móvil el sobre ocupa la pantalla: cartas grandes con el icono arriba y todo centrado */
+#ov-fpack .fcard { min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.is-phone .fp-cards .ft { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px 14px; gap: 6px; }
+.is-phone .fp-cards .ft-ico { width: 58px; height: 58px; } .is-phone .fp-cards .ft-ico svg { width: 32px; height: 32px; }
+#ov-fpack .fp-cards { flex: 1; grid-auto-rows: 1fr; max-height: 640px; }
+#ov-fpack .fp-cards .ft { align-content: center; }
+#ov-fpack .fp-cards .ft { gap: 10px; padding: 22px 18px; }
+#ov-fpack .fp-cards .ft-ico { width: clamp(64px, 10vh, 104px); height: clamp(64px, 10vh, 104px); border-radius: 50%; }
+#ov-fpack .fp-cards .ft-ico svg { width: 55%; height: 55%; }
+#ov-fpack .fp-cards .ft-name { font-size: clamp(17px, 2.6vh, 24px); }
+#ov-fpack .fp-cards .ft-rar { font-size: clamp(10px, 1.4vh, 12px); }
+#ov-fpack .fp-cards .ft-desc { font-size: clamp(13px, 1.9vh, 16px); line-height: 1.4; max-width: 34ch; margin-inline: auto; }
