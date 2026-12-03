@@ -18,10 +18,10 @@ export function playTrack(track, { fade = CROSSFADE } = {}) {
   songs.track = track;
   next.track = track;
   next.el.src = songUrl(track);
-  next.el.currentTime = 0;
+  next.el.currentTime = track.start || 0; // las propias empiezan donde acaba su silencio inicial
   next.gain.gain.value = 0;
   next.el.play().catch(() => {});
-  fadeDeck(next, 1, fade * 0.6);
+  fadeDeck(next, track.gain || 1, fade * 0.6); // las propias, con el volumen igualado al de las originales
   if (prev.track) {
     fadeDeck(prev, 0, fade);
     const old = prev.el;

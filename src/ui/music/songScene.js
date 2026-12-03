@@ -2,7 +2,7 @@ import { app } from '../../app/state.js';
 import { topOverlay } from '../overlays.js';
 import { defaultListFor, listForLevel } from '../../config/music/modeLists.js';
 
-const SETTINGS_LIKE = new Set(['ov-settings', 'ov-profile', 'ov-help', 'ov-stats', 'ov-themes', 'ov-music', 'ov-share']);
+const SETTINGS_LIKE = new Set(['ov-settings', 'ov-profile', 'ov-help', 'ov-stats', 'ov-themes', 'ov-music', 'ov-mymusic', 'ov-share']);
 const RESULTS_LIKE = new Set(['ov-trophies', 'ov-records', 'ov-jresult']);
 
 /** Lista elegida para un modo (la del jugador o la de serie) y si la eligió él. */

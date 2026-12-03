@@ -16,7 +16,8 @@ export function makeDeck(ctx, out) {
   const deck = { el, gain, track: null };
   const near = () => {
     if (!deck.track || songs.decks[songs.active] !== deck || !el.duration) return;
-    if (el.duration - el.currentTime <= CROSSFADE + 0.3 && songs.onNearEnd) songs.onNearEnd();
+    const end = Math.min(el.duration, deck.track.end || Infinity); // las propias acaban antes de su silencio final
+    if (end - el.currentTime <= CROSSFADE + 0.3 && songs.onNearEnd) songs.onNearEnd();
   };
   el.addEventListener('timeupdate', near);
   el.addEventListener('ended', near);

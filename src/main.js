@@ -67,6 +67,8 @@ import { bindChallengeButton } from './ui/challenge/challengeButton.js';
 import { bindVersusPanel } from './ui/versus/versusPanel.js';
 import { bindDecorSettings } from './ui/decorSettings.js';
 import { bindMusicPanel } from './ui/music/musicPanel.js';
+import { bindMyMusicPanel } from './ui/music/mine/myMusicPanel.js';
+import { loadCustom } from './audio/custom/loadCustom.js';
 import { watchSongs } from './ui/music/watchSongs.js';
 import { initDecor } from './decor/index.js';
 import { initJourney } from './journey/initJourney.js';
@@ -129,6 +131,8 @@ bindChallengeButton();
 bindVersusPanel();
 bindDecorSettings();
 bindMusicPanel();
+bindMyMusicPanel();
+loadCustom();          // música propia del jugador (solo en este dispositivo)
 watchSongs();         // canciones: la que toca en cada pantalla
 initDecor();
 bindLiveSky();

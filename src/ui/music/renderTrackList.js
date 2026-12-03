@@ -1,9 +1,8 @@
 import { app } from '../../app/state.js';
 import { MUSIC_LISTS } from '../../config/music/lists.js';
-import { TRACKS } from '../../config/music/tracks/index.js';
 import { ACHIEVEMENTS } from '../../achievements/registry.js';
 import { initAudio } from '../../audio/index.js';
-import { playSongById, isTrackOpen, currentSong } from '../../audio/songs/index.js';
+import { playSongById, isTrackOpen, currentSong, allTracks } from '../../audio/songs/index.js';
 import { ICONS } from './icons.js';
 
 const achName = (id) => (ACHIEVEMENTS.find((a) => a.id === id) || {}).name || id;
@@ -30,7 +29,7 @@ export function renderTrackList(box) {
     sec.className = 'mu-list';
     if (l.id === 'menu') sec.open = true;
     const sum = document.createElement('summary');
-    const items = TRACKS.filter((t) => t.list === l.id);
+    const items = allTracks().filter((t) => t.list === l.id);
     sum.textContent = `${l.name} · ${items.length}`;
     sec.append(sum, ...items.map(row));
     return sec;

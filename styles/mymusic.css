@@ -1,0 +1,62 @@
+/* Tu propia música: guía, espacio usado, listas con sus huecos y restaurar. */
+.sp-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mymusic-card .mm-intro { gap: 10px; }
+.mm-lead { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink); }
+.mm-rules { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.mm-rules b { color: var(--ink); font-weight: 650; }
+.mm-space { display: grid; gap: 5px; }
+.mm-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.mm-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); transform-origin: left; transform: scaleX(0); transition: transform .6s var(--ease-out); }
+.mm-space small { font-size: 11.5px; color: var(--muted); }
+.mm-keep[hidden], .mm-bar[hidden] { display: none; }
+.mm-keep { color: #8ff0b5 !important; }
+.mm-keep.warn { color: var(--gold) !important; }
+
+.mm-lists { display: flex; flex-direction: column; gap: 12px; }
+.mm-col { display: contents; }
+.mm-lists .mu-sec { margin: 0; align-content: start; }
+.mm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.mm-count { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.mm-count.has { color: var(--accent2); font-weight: 700; }
+.mm-tip { line-height: 1.35; }
+.mm-slots { display: grid; gap: 2px; }
+.mm-slot { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px; border-radius: 10px; border: 1px solid transparent; transition: background .2s, border-color .2s; }
+.mm-slot.is-now { border-color: rgba(70, 230, 255, .45); background: rgba(70, 230, 255, .08); }
+.mm-play { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 44px; padding: 4px 6px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; border-radius: 10px; min-width: 0; }
+.mm-play:hover, .mm-play:focus-visible { background: rgba(255, 255, 255, .06); }
+.mm-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, .07); color: var(--muted); }
+.mm-slot.is-mine .mm-n { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0820; }
+.mm-slot:not(.is-mine) .mu-txt b { color: var(--muted); font-weight: 600; }
+.mm-act { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform .18s var(--ease-spring), background .2s; }
+.mm-act svg { width: 17px; height: 17px; }
+.mm-act:active { transform: scale(.9); }
+.mm-del { color: #ff8fa8; }
+.mm-slot:not(.is-mine) .mm-swap { grid-column: span 2; justify-self: end; }
+.mm-add { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.mm-add svg { width: 17px; height: 17px; }
+.mm-status { margin: 0; font-size: 12px; line-height: 1.35; color: var(--accent2); }
+.mm-status:empty { display: none; }
+.mm-list.is-busy { pointer-events: none; }
+.mm-list.is-busy .mm-slots { opacity: .55; }
+.mm-list.is-busy .mm-status { animation: mm-pulse 1.1s ease-in-out infinite alternate; }
+@keyframes mm-pulse { from { opacity: .55; } to { opacity: 1; } }
+body.calm .mm-list.is-busy .mm-status { animation: none; }
+.mm-lists .mm-restore { align-content: center; }
+.mm-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mm-confirm .btn { flex: 1 1 auto; }
+.mm-sure { flex-basis: 100%; font-size: 13px; font-weight: 700; color: var(--gold); }
+.mm-yes { background: rgba(255, 79, 120, .2); border-color: rgba(255, 79, 120, .6); }
+.mm-restore-btn:disabled { opacity: .45; cursor: default; }
+.mu-mine-link .btn { justify-self: start; }
+
+@media (min-width: 700px) {
+  /* dos columnas de igual altura: la última tarjeta de cada una se estira, sin huecos debajo */
+  .mm-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .mm-col { display: flex; flex-direction: column; gap: 12px; }
+  .mm-col > .mu-sec { order: 0 !important; }
+  .mm-col > .mu-sec:last-child { flex: 1; }
+  .mymusic-card .mm-rules { grid-template-columns: 1fr 1fr; column-gap: 22px; }
+}
+@media (min-width: 1100px) {
+  body:not(.is-phone) #ov-mymusic > .card { max-width: 1000px; }
+}

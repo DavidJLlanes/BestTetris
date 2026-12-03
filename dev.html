@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="styles/arcade-art.css">
   <link rel="stylesheet" href="styles/arcade-art3.css">
   <link rel="stylesheet" href="styles/music.css">
+  <link rel="stylesheet" href="styles/mymusic.css">
   <script type="module" src="src/boot.js"></script>
 </head>
 <body>
@@ -288,7 +289,10 @@
                     <button class="sp-btn" id="sp-lock" aria-pressed="false" aria-label="Fijar esta canción en las partidas"></button>
                   </div>
                 </div>
-                <button class="btn ghost sp-open" data-open="ov-music">Canciones, listas y créditos</button>
+                <div class="sp-links">
+                  <button class="btn ghost sp-open" data-open="ov-music">Canciones y créditos</button>
+                  <button class="btn ghost sp-open" data-open="ov-mymusic">Tu propia música</button>
+                </div>
                 <label class="check"><input type="checkbox" id="set-haptics"> Vibración</label>
                 </div>
                 <div class="sound-mix">
@@ -338,10 +342,38 @@
               <p class="mu-hint">En los modos con niveles, la lista de serie sube de intensidad a medida que subes de nivel.</p>
               <div class="mu-modes" id="mu-modes"></div>
             </details>
+            <section class="mu-sec mu-mine-link">
+              <h4>Tu propia música</h4>
+              <p class="mu-hint">Cambia cualquiera de las 40 por canciones tuyas. Se guardan solo en este dispositivo.</p>
+              <button class="btn ghost" data-open="ov-mymusic">Subir mis canciones</button>
+            </section>
             <section class="mu-sec mu-credits">
               <h4>Créditos y licencias</h4>
               <div id="mu-credits"></div>
             </section>
+            <button class="btn ghost" data-back>Volver</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="ov-mymusic" hidden>
+          <div class="card music-card mymusic-card">
+            <h2>Tu propia música</h2>
+            <section class="mu-sec mm-intro">
+              <p class="mm-lead">Cambia cualquiera de las 40 canciones por las tuyas. Las que no cambies siguen sonando las originales.</p>
+              <ul class="mm-rules">
+                <li><b>2 a 4 minutos</b>, sin intros ni finales largos en silencio: el juego recorta el silencio y encadena las canciones con un fundido.</li>
+                <li><b>MP3, M4A u OGG</b> de hasta 10 MB. El volumen se iguala al reproducir, sin tocar tu archivo.</li>
+                <li><b>Solo en este dispositivo</b>: no se suben a ningún servidor ni se guardan en tu cuenta.</li>
+                <li>Usa solo música que sea tuya o que tengas derecho a usar.</li>
+              </ul>
+              <div class="mm-space" id="mm-space">
+                <div class="mm-bar"><i id="mm-bar"></i></div>
+                <small id="mm-space-txt"></small>
+                <small class="mm-keep" id="mm-keep"></small>
+              </div>
+            </section>
+            <div class="mm-lists" id="mm-lists"></div>
+            <input type="file" id="mm-file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac" multiple hidden>
             <button class="btn ghost" data-back>Volver</button>
           </div>
         </div>
