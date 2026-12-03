@@ -1,0 +1,85 @@
+/* Música: reproductor de Ajustes y pantalla de canciones, listas por modo y créditos. */
+.song-player {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px 12px;
+  padding: 12px; border-radius: 14px; border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(255, 79, 216, .14), rgba(70, 230, 255, .1)), rgba(10, 6, 32, .55);
+}
+.sp-eq { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding: 10px 9px; background: rgba(255, 255, 255, .07); }
+.sp-eq i { flex: 1; height: 30%; border-radius: 2px; background: linear-gradient(var(--accent2), var(--accent)); transform-origin: bottom; }
+.song-player[data-state="on"] .sp-eq i { animation: sp-eq .9s ease-in-out infinite alternate; }
+.sp-eq i:nth-child(2) { animation-delay: -.3s !important; }
+.sp-eq i:nth-child(3) { animation-delay: -.55s !important; }
+.sp-eq i:nth-child(4) { animation-delay: -.15s !important; }
+@keyframes sp-eq { from { height: 22%; } to { height: 100%; } }
+body.calm .sp-eq i { animation: none !important; height: 60%; }
+.sp-info { display: grid; gap: 1px; min-width: 0; }
+.sp-title { font-size: 15px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-artist { font-size: 12.5px; color: var(--ink); opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-meta { font-size: 10.5px; color: var(--muted); }
+.sp-ctrl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sp-btn {
+  height: 42px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; transition: transform .18s var(--ease-spring), background .2s;
+}
+.sp-btn svg { width: 20px; height: 20px; }
+.sp-btn:active { transform: scale(.92); }
+.sp-btn:disabled { opacity: .35; cursor: default; }
+.sp-main { background: var(--ink); color: #160f3a; border-color: transparent; }
+.sp-btn[aria-pressed="true"] { background: rgba(255, 211, 79, .16); border-color: rgba(255, 211, 79, .6); color: var(--gold); }
+.sp-open { width: 100%; }
+.settings select#set-musicSource { display: block; width: 100%; font: 600 15px var(--font); color: var(--ink); background: rgba(255, 255, 255, .07); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+.settings select option, .mu-mode select option { background: #1a1440; }
+
+/* Pantalla de música */
+.music-card { text-align: left; }
+.music-card h2 { text-align: center; }
+.mu-sec { display: grid; gap: 8px; margin-bottom: 14px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
+.mu-sec h4 { margin: 0; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent2); }
+.mu-hint { margin: 0; font-size: 12px; color: var(--muted); }
+.mu-modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 12px; }
+.mu-mode { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 8px; font-size: 13px; }
+.mu-mode span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-mode select { width: 100%; font: 600 13px var(--font); color: var(--ink); background: rgba(255, 255, 255, .07); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; }
+.mu-lists { display: grid; gap: 6px; }
+.mu-list { border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); padding: 4px 10px; }
+.mu-list summary { cursor: pointer; font-weight: 700; font-size: 13.5px; padding: 8px 0; }
+.mu-list[open] { padding-bottom: 8px; }
+.mu-list[open] summary { margin-bottom: 4px; }
+.mu-list { display: grid; }
+.mu-list[open] { gap: 4px; }
+.mu-track {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; text-align: left;
+  min-height: 46px; padding: 6px 8px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.mu-track:hover:not(:disabled), .mu-track:focus-visible { background: rgba(255, 255, 255, .06); }
+.mu-ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .07); }
+.mu-ico svg { width: 15px; height: 15px; }
+.mu-txt { display: grid; min-width: 0; }
+.mu-txt b, .mu-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-txt b { font-size: 13.5px; }
+.mu-txt small { font-size: 11.5px; color: var(--muted); }
+.mu-track.is-now { border-color: rgba(70, 230, 255, .45); background: rgba(70, 230, 255, .08); }
+.mu-track.is-now .mu-ico { background: var(--accent2); color: #0b0820; }
+.mu-track.is-locked .mu-txt b::after { content: " · fijada"; color: var(--gold); font-weight: 600; }
+.mu-track:disabled { opacity: .55; cursor: default; }
+.mu-credit-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.mu-credit-list a { color: var(--ink); }
+.mu-credit-list small { font-size: 11px; }
+.is-touch .mu-mode select { min-height: 44px; }
+.mu-modes-box summary { cursor: pointer; list-style-position: inside; padding: 2px 0; }
+.mu-modes-box summary h4 { display: inline; }
+.mu-modes-box[open] summary { margin-bottom: 8px; }
+.mu-modes-box[open] .mu-hint { margin-bottom: 8px; }
+
+/* Sonido ocupa todo el ancho: reproductor a un lado y volúmenes al otro, sin huecos */
+.sound-now, .sound-mix { display: grid; gap: 10px; align-content: start; }
+@media (min-width: 700px) {
+  #ov-settings .set-sound { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; }
+  #ov-settings .set-sound h4 { grid-column: 1 / -1; }
+}
+@media (min-width: 700px) {
+  /* debajo: Controles y Juego a la izquierda, Pantalla (la más larga) a la derecha */
+  #ov-settings .settings > .set-group:nth-child(2) { grid-column: 1; grid-row: 2; }
+  #ov-settings .settings > .set-group:nth-child(3) { grid-column: 1; grid-row: 3; }
+  #ov-settings .settings > .set-group:nth-child(4) { grid-column: 2; grid-row: 2 / span 2; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+}

@@ -1,0 +1,8 @@
+/** Lista «Especiales» (carpeta music/especiales). Créditos completos en music/CREDITOS.md. */
+// De más épica a más sencilla; cada una se abre con su logro (unlock).
+export default [
+  { id: 'especiales-01', file: '01-mine-yours-ours.mp3', title: 'Mine + Yours = Ours', artist: 'George Ellinas', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'ccMixter', url: 'https://ccmixter.org/files/George_Ellinas/28107', bpm: 138.0, beat: 0.093, unlock: 'master', sources: '«Mine + Yours = Ours» de Madam Snowflake', list: 'especiales' },
+  { id: 'especiales-02', file: '02-art-is-born.mp3', title: 'Art is Born', artist: 'Abstract Audio', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'ccMixter', url: 'https://ccmixter.org/files/Citizen_X0/30318', bpm: 125.0, beat: 0.07, unlock: 'arcade-master', sources: '«Emergence» de Madam Snowflake', list: 'especiales' },
+  { id: 'especiales-03', file: '03-here-s-the-keys.mp3', title: "Here's the Keys", artist: 'EJG (aka Laerlooper)', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'ccMixter', url: 'https://ccmixter.org/files/laerlooper/31819', bpm: 135.0, beat: 0.06, unlock: 'lines-1000', list: 'especiales' },
+  { id: 'especiales-04', file: '04-emerge-in-love.mp3', title: 'Emerge In Love', artist: 'Alex Beroza', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'ccMixter', url: 'https://ccmixter.org/files/AlexBeroza/30239', bpm: 125.0, beat: 0.402, unlock: 'games-10', sources: '«vocals Emerging (tech house mix)» de Magic Moon; «Emerge in Love» de SackJo22', list: 'especiales' },
+];

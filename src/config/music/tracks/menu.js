@@ -1,0 +1,8 @@
+/** Lista «Menús» (carpeta music/menu). Créditos completos en music/CREDITOS.md. */
+// role: home (menú principal), settings (ajustes y perfil), results (trofeos y resultados)
+export default [
+  { id: 'menu-01', file: '01-hypnothis.mp3', title: 'Hypnothis', artist: 'Kevin MacLeod', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', source: 'incompetech.com', url: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100634', bpm: 104.0, beat: 0.459, role: 'home', list: 'menu' },
+  { id: 'menu-02', file: '02-warm-vacuum-tube.mp3', title: 'Warm Vacuum Tube', artist: 'Admiral Bob', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'ccMixter', url: 'https://ccmixter.org/files/admiralbob77/59533', bpm: 120.0, beat: 0.057, role: 'home', sources: '«Kalte Ohren (Cold Ears) Stem pack» de starfrosch', list: 'menu' },
+  { id: 'menu-03', file: '03-deliberate-thought.mp3', title: 'Deliberate Thought', artist: 'Kevin MacLeod', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', source: 'incompetech.com', url: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100261', bpm: 69.0, beat: 0.72, role: 'settings', list: 'menu' },
+  { id: 'menu-04', file: '04-again-once-again.mp3', title: 'Again, Once Again', artist: 'fluffy', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'ccMixter', url: 'https://ccmixter.org/files/fluffy/53739', bpm: 128.0, beat: 0.07, role: 'results', sources: '«Once Again (Original RumbleStep Mix)» de cdk', list: 'menu' },
+];

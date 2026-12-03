@@ -23,14 +23,14 @@ function pump() {
 }
 
 export function startMusic() {
-  if (!audio.ctx || seq.playing) return;
+  if (!audio.ctx || seq.playing || audio.songsOn) return; // con canciones, la música en directo calla
   seq.playing = true;
   seq.next = audio.ctx.currentTime + 0.08;
   seq.anchor = seq.next;
   seq.timer = setInterval(pump, INTERVAL_MS);
 }
 /** Golpe del pulso musical 0..1 (1 justo en cada tiempo), para que el fondo lata con la música. */
-export function musicPulse() {
+export function livePulse() {
   if (!seq.playing || !audio.ctx) return 0;
   const beats = (audio.ctx.currentTime - seq.anchor) * (seq.bpm * seq.style.tempo) / 60;
   if (beats < 0) return 0;

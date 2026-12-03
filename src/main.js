@@ -66,6 +66,8 @@ import { bindThemesPanel } from './ui/themes/themesPanel.js';
 import { bindChallengeButton } from './ui/challenge/challengeButton.js';
 import { bindVersusPanel } from './ui/versus/versusPanel.js';
 import { bindDecorSettings } from './ui/decorSettings.js';
+import { bindMusicPanel } from './ui/music/musicPanel.js';
+import { watchSongs } from './ui/music/watchSongs.js';
 import { initDecor } from './decor/index.js';
 import { initJourney } from './journey/initJourney.js';
 import { showDiagnostics } from './ui/diagnostics.js';
@@ -126,6 +128,8 @@ bindThemesPanel();
 bindChallengeButton();
 bindVersusPanel();
 bindDecorSettings();
+bindMusicPanel();
+watchSongs();         // canciones: la que toca en cada pantalla
 initDecor();
 bindLiveSky();
 initJourney();       // Viaje: mapa del espacio, fichas, tienda, Atlas y sus partidas

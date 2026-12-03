@@ -19,7 +19,7 @@ function setChord(t) {
  * el silencio) y entra y sale con fundidos largos.
  */
 export function startMenuAmbience() {
-  if (amb.on || !audio.ctx || audio.ctx.state !== 'running') return;
+  if (amb.on || !audio.ctx || audio.ctx.state !== 'running' || audio.songsOn) return;
   const ctx = audio.ctx, t = ctx.currentTime;
   amb.on = true;
   amb.gain = ctx.createGain();

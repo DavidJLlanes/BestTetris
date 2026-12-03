@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="styles/arcade-cards.css">
   <link rel="stylesheet" href="styles/arcade-art.css">
   <link rel="stylesheet" href="styles/arcade-art3.css">
+  <link rel="stylesheet" href="styles/music.css">
   <script type="module" src="src/boot.js"></script>
 </head>
 <body>
@@ -271,11 +272,31 @@
             <h2>Ajustes</h2>
             <canvas class="set-preview" id="set-preview" aria-hidden="true"></canvas>
             <div class="settings">
-              <section class="set-group"><h4>Sonido</h4>
+              <section class="set-group set-sound"><h4>Sonido</h4>
+                <div class="sound-now">
+                <div class="song-player" id="song-player" data-state="off">
+                  <div class="sp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <div class="sp-info" aria-live="polite">
+                    <b class="sp-title" id="sp-title">Sin música</b>
+                    <span class="sp-artist" id="sp-artist">Toca cualquier botón para empezar</span>
+                    <small class="sp-meta" id="sp-meta"></small>
+                  </div>
+                  <div class="sp-ctrl">
+                    <button class="sp-btn" id="sp-prev" aria-label="Canción anterior"></button>
+                    <button class="sp-btn sp-main" id="sp-play" aria-label="Pausar o reanudar"></button>
+                    <button class="sp-btn" id="sp-next" aria-label="Siguiente canción"></button>
+                    <button class="sp-btn" id="sp-lock" aria-pressed="false" aria-label="Fijar esta canción en las partidas"></button>
+                  </div>
+                </div>
+                <button class="btn ghost sp-open" data-open="ov-music">Canciones, listas y créditos</button>
+                <label class="check"><input type="checkbox" id="set-haptics"> Vibración</label>
+                </div>
+                <div class="sound-mix">
                 <label>Música <input type="range" min="0" max="100" id="set-music"></label>
+                <label>Tipo de música<select id="set-musicSource"><option value="songs">40 canciones electrónicas</option><option value="live">Generada con tus jugadas</option></select></label>
                 <label>Efectos <input type="range" min="0" max="100" id="set-sfx"></label>
                 <label class="check"><input type="checkbox" id="set-musical"> Efectos musicales (cada jugada toca con la canción)</label>
-                <label class="check"><input type="checkbox" id="set-haptics"> Vibración</label>
+                </div>
               </section>
               <section class="set-group"><h4>Controles</h4>
                 <label>Retardo de desplazamiento <span class="val" id="val-das"></span><input type="range" min="50" max="300" step="5" id="set-das"></label>
@@ -300,6 +321,27 @@
                 </details>
               </section>
             </div>
+            <button class="btn ghost" data-back>Volver</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="ov-music" hidden>
+          <div class="card music-card">
+            <h2>Música</h2>
+            <section class="mu-sec">
+              <h4>Canciones</h4>
+              <p class="mu-hint">Toca una para ponerla. Con el candado del reproductor la fijas en todas las partidas.</p>
+              <div class="mu-lists" id="mu-lists"></div>
+            </section>
+            <details class="mu-sec mu-modes-box">
+              <summary><h4>Lista de cada modo</h4></summary>
+              <p class="mu-hint">En los modos con niveles, la lista de serie sube de intensidad a medida que subes de nivel.</p>
+              <div class="mu-modes" id="mu-modes"></div>
+            </details>
+            <section class="mu-sec mu-credits">
+              <h4>Créditos y licencias</h4>
+              <div id="mu-credits"></div>
+            </section>
             <button class="btn ghost" data-back>Volver</button>
           </div>
         </div>

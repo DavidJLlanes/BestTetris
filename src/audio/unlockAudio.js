@@ -1,6 +1,7 @@
 import { audio, initAudio } from './context.js';
 import { usePlaybackSession } from './audioSession.js';
 import { startSilentLoop } from './silentLoop.js';
+import { kickSongs } from './songs/gesture.js';
 
 /**
  * iPhone y otros navegadores solo dejan sonar el audio tras un gesto, lo callan con el
@@ -17,6 +18,7 @@ export function unlockAudio() {
     const ctx = audio.ctx;
     if (!ctx) return;
     resume();
+    kickSongs();
     if (!audio.unlocked) { // un silencio cortísimo: en iOS es lo que abre la salida de sonido
       const src = ctx.createBufferSource();
       src.buffer = ctx.createBuffer(1, 1, 22050);
