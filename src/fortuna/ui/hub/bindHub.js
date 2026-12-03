@@ -11,6 +11,7 @@ import { openSala } from '../../flow/openSala.js';
 import { confirmTap } from '../confirmTap.js';
 import { ui } from '../../flow/state.js';
 import { renderHub } from './renderHub.js';
+import { startTutorial } from '../../tutorial/startTutorial.js';
 
 /** Botones del inicio de Fortuna. */
 export function bindHub() {
@@ -40,4 +41,6 @@ export function bindHub() {
   $('f-collection').addEventListener('click', () => pushOverlay('ov-fcollection'));
   $('f-plays-hub').addEventListener('click', () => pushOverlay('ov-fplays'));
   $('f-howto').addEventListener('click', () => pushOverlay('ov-fhowto'));
+  $('f-tutorial').addEventListener('click', startTutorial);
+  $('f-learn-go').addEventListener('click', startTutorial);
 }

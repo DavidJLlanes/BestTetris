@@ -1,5 +1,5 @@
 import { on, emit } from '../../app/bus.js';
-import { getRun, getMeta, saveFortuna } from '../run/fortunaStore.js';
+import { getRun, getMeta, saveFortuna, inSandbox } from '../run/fortunaStore.js';
 import { finishRound } from '../run/finishRound.js';
 import { recordMeta } from './recordMeta.js';
 import { renderResult } from '../ui/result/renderResult.js';
@@ -19,10 +19,11 @@ export function watchFortuna() {
     const result = { won: game.won, left: Math.max(0, c.limit - game.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName };
     const snapshot = { sala: run.sala, ronda: run.ronda, target: c.target, score: game.score, guardian: c.guardian };
     const out = finishRound(run, result);
-    recordMeta(meta, run, out, Math.max(0, run.coins - before));
+    const practice = inSandbox();
+    if (!practice) recordMeta(meta, run, out, Math.max(0, run.coins - before));
     saveFortuna();
     ui.result = { ...out, ...snapshot, run, result, at: Date.now() };
     renderResult(ui.result);
-    emit('fortuna', { kind: 'round', run, meta, won: out.won, final: out.final, guardian: c.guardian, game });
+    emit('fortuna', { kind: 'round', run, meta, won: out.won, final: out.final, guardian: c.guardian, game, practice });
   });
 }

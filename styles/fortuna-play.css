@@ -53,3 +53,12 @@ body.is-fortuna:not(.is-touch).layout-side .f-side { display: block !important; 
 .is-fortuna .gem-meter em { background: linear-gradient(90deg, #46e6ff, #ffd34f 70%, #ff5fdc); }
 .is-fortuna .stat-time b { color: #ffe9a8; }
 .is-fortuna .stat-level b { color: #9ff2ff; }
+
+/* Valor de la jugada antes de hacerla: una píldora arriba del tablero */
+.f-preview { position: absolute; left: 50%; top: 8px; z-index: 3; display: flex; align-items: baseline; gap: 8px; padding: 5px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap; max-width: 94%;
+  background: rgba(14, 10, 40, .82); border: 1px solid rgba(255, 211, 79, .45); box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  opacity: 0; transform: translate3d(-50%, -6px, 0) scale(.96); transition: opacity .18s, transform .25s var(--ease-out); }
+.f-preview.on { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+.f-preview small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.f-preview b { font-size: 14px; color: #ffe9a8; font-variant-numeric: tabular-nums; }
+.f-cascade.on ~ .f-preview, .f-preview:has(~ .f-cascade.on) { opacity: 0; }

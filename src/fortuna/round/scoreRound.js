@@ -29,6 +29,6 @@ export function scoreRound(g, lines, tspin) {
   if (cascade.total > c.bestPlay) { c.bestPlay = cascade.total; c.bestName = cascade.name; }
   c.cascade = { ...cascade, play, at: g.time };
   c.holdT = (cascade.steps.length + 2) * c.step;
-  g.emit('fortunaPlay', { cascade: c.cascade });
+  g.emit('fortunaPlay', { cascade: c.cascade, practice: !!c.run.tutorial });
   return { points: cascade.total, label: '', combo: c.streak, b2b: false, backToBack: false, comboCount: c.streak };
 }

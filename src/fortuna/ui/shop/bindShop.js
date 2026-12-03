@@ -3,7 +3,7 @@ import { onOpen, pushOverlay } from '../../../ui/overlays.js';
 import { goMenu } from '../../../app/goMenu.js';
 import { playSfx } from '../../../audio/index.js';
 import { emit } from '../../../app/bus.js';
-import { getRun, getMeta, saveFortuna } from '../../run/fortunaStore.js';
+import { getRun, getMeta, saveFortuna, inSandbox } from '../../run/fortunaStore.js';
 import { buyItem } from '../../shop/buyItem.js';
 import { reroll } from '../../shop/rollShop.js';
 import { sellTalisman } from '../../shop/sellTalisman.js';
@@ -13,13 +13,14 @@ import { openSala } from '../../flow/openSala.js';
 import { shopToast } from './shopToast.js';
 import { renderShop } from './renderShop.js';
 import { ui } from '../../flow/state.js';
+import { endTutorial } from '../../tutorial/endTutorial.js';
 
 const REASONS = { coins: 'No te llegan las monedas', slots: 'No te caben más talismanes: vende uno', sold: 'Ya está comprado' };
 
 /** Después de cada cambio: guardar, avisar a los logros y repintar. */
 function changed(run, kind) {
   saveFortuna();
-  emit('fortuna', { kind, run, meta: getMeta() });
+  emit('fortuna', { kind, run, meta: getMeta(), practice: inSandbox() });
   renderShop();
 }
 
@@ -65,6 +66,7 @@ export function bindShop() {
   $('fh-next').addEventListener('click', () => {
     const run = getRun();
     if (!run) return;
+    if (inSandbox()) { endTutorial(); return; } // el tutorial acaba en su tienda
     nextRound(run);
     saveFortuna();
     playSfx('ui');

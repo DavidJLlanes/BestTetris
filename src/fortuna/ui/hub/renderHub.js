@@ -42,5 +42,6 @@ export function renderHub() {
   const r = RISKS[ui.risk - 1];
   $('f-risk-rule').textContent = riskOpen(ui.risk, meta) ? `${r.name}: ${r.n > 1 ? `${r.rule}, y todo lo de los riesgos anteriores.` : r.rule}` : `Gana una partida con riesgo ${r.n - 1} para abrirlo.`;
   $('f-hub-best').innerHTML = meta.bestSala ? `<small>Mejor</small><b>Sala ${meta.bestSala}</b>${meta.wins ? `<small>${meta.wins} ${meta.wins === 1 ? 'victoria' : 'victorias'}</small>` : `<small>jugada ${formatNumber(meta.bestPlay)}</small>`}` : '';
+  $('f-learn').hidden = !!meta.tutorialDone;
   $('f-start').textContent = run && LIVE.has(run.phase) ? 'Empezar otra partida' : 'Nueva partida';
 }

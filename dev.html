@@ -115,6 +115,7 @@
       <div class="board-wrap" id="board-wrap">
         <canvas id="board"></canvas>
         <div class="combo-meter" id="combo-meter" aria-live="polite"><b></b><small></small><span class="cm-bar"><i></i></span></div>
+        <div class="f-preview" id="f-preview" aria-hidden="true"><small id="fp-name"></small><b id="fp-total"></b></div>
         <div class="f-cascade" id="f-cascade" aria-live="polite" hidden><p class="fk-name" id="fk-name"></p><div class="fk-calc"><b class="fk-pts" id="fk-pts">0</b><i>×</i><b class="fk-mult" id="fk-mult">0</b></div><p class="fk-step" id="fk-step"></p><p class="fk-total" id="fk-total"></p></div>
         <div class="board-frame" aria-hidden="true"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i><i class="sheen" id="board-sheen"></i><i class="beat" id="board-beat"></i></div>
         <div class="clip-badge" aria-hidden="true"><i></i>Grabando clip</div>
@@ -617,6 +618,8 @@
     </main>
 
     <!-- Fortuna: partida por rondas con talismanes (src/fortuna) -->
+    <div class="f-coach" id="f-coach" role="dialog" aria-live="polite" hidden><small id="f-coach-step"></small><p id="f-coach-text"></p><div class="f-coach-btns"><button class="btn ghost small" id="f-coach-skip">Saltar tutorial</button><button class="btn primary small" id="f-coach-next">Siguiente</button></div></div>
+
     <div class="overlay fx" id="ov-fortuna" hidden>
       <div class="card fcard">
         <header class="f-head">
@@ -624,6 +627,7 @@
           <div class="f-title"><small>Rondas, talismanes y combos</small><h2>Fortuna</h2></div>
           <span class="f-head-side" id="f-hub-best"></span>
         </header>
+        <section class="f-learn" id="f-learn" hidden><div><b>¿Primera vez?</b><small>Aprende a jugar en 2 minutos con una ronda guiada.</small></div><button class="btn primary" id="f-learn-go">Tutorial</button></section>
         <section class="f-continue" id="f-continue" hidden></section>
         <h3 class="f-sub">Bolsa de piezas</h3>
         <div class="f-bolsas" id="f-bolsas" role="radiogroup" aria-label="Bolsa de piezas"></div>
@@ -635,7 +639,8 @@
           <div class="f-row3">
             <button class="btn ghost" id="f-collection">Talismanes</button>
             <button class="btn ghost" id="f-plays-hub">Jugadas</button>
-            <button class="btn ghost" id="f-howto">Cómo se juega</button>
+            <button class="btn ghost" id="f-howto">Reglas</button>
+            <button class="btn ghost" id="f-tutorial">Tutorial</button>
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import { $ } from '../../../util/dom.js';
 import { onOpen, backOverlay } from '../../../ui/overlays.js';
 import { playSfx } from '../../../audio/index.js';
 import { emit } from '../../../app/bus.js';
-import { getRun, getMeta, saveFortuna } from '../../run/fortunaStore.js';
+import { getRun, getMeta, saveFortuna, inSandbox } from '../../run/fortunaStore.js';
 import { buyItem } from '../../shop/buyItem.js';
 import { renderDeck } from './renderDeck.js';
 import { renderShop } from '../shop/renderShop.js';
@@ -21,7 +21,7 @@ export function bindDeck() {
     playSfx(ui.service.op === 'quitar' ? 'jCrack' : 'jBuy');
     ui.service = null;
     saveFortuna();
-    emit('fortuna', { kind: 'service', run, meta: getMeta() });
+    emit('fortuna', { kind: 'service', run, meta: getMeta(), practice: inSandbox() });
     backOverlay();
     renderShop();
     shopToast('Hecho: tu bolsa ha cambiado');
