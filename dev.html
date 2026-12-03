@@ -60,6 +60,9 @@
   <link rel="stylesheet" href="styles/arcade-art3.css">
   <link rel="stylesheet" href="styles/music.css">
   <link rel="stylesheet" href="styles/mymusic.css">
+  <link rel="stylesheet" href="styles/fortuna.css">
+  <link rel="stylesheet" href="styles/fortuna-shop.css">
+  <link rel="stylesheet" href="styles/fortuna-play.css">
   <script type="module" src="src/boot.js"></script>
 </head>
 <body>
@@ -82,6 +85,7 @@
     <header class="topbar">
       <button class="badge" id="badge" aria-label="Perfil"><span class="avatar-ring" id="badge-ring"><span class="avatar" id="badge-avatar"></span><span class="badge-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="badge-text"><span class="badge-name" id="badge-name"></span><span class="badge-line"><small class="badge-level" id="badge-level"></small><small class="badge-streak" id="badge-streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.8 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.3-.1 2 .7 3.3 2 3.8-.6-3.6.4-6.6.9-9.5z" fill="currentColor"/></svg><b></b></small></span></span><small class="badge-next" id="badge-next"></small></button>
       <div class="logo">BestTris</div>
+      <div class="f-bar" id="f-bar" aria-label="Talismanes"></div>
       <div class="topbar-actions">
         <button class="icon-btn home-btn" id="btn-home" title="Inicio" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h-roof" d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="h-walls" d="M6 10v9.5h12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect class="h-door" x="10.2" y="14" width="3.6" height="5.5" rx="1" fill="currentColor"/><circle class="h-spark" cx="17.5" cy="5.5" r="1.3" fill="currentColor"/></svg><span class="home-ask">¿Salir?</span></button>
         <button class="icon-btn update-btn" id="btn-update" title="Actualizar a la última versión" aria-label="Actualizar a la última versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.6 4.2v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -111,6 +115,7 @@
       <div class="board-wrap" id="board-wrap">
         <canvas id="board"></canvas>
         <div class="combo-meter" id="combo-meter" aria-live="polite"><b></b><small></small><span class="cm-bar"><i></i></span></div>
+        <div class="f-cascade" id="f-cascade" aria-live="polite" hidden><p class="fk-name" id="fk-name"></p><div class="fk-calc"><b class="fk-pts" id="fk-pts">0</b><i>×</i><b class="fk-mult" id="fk-mult">0</b></div><p class="fk-step" id="fk-step"></p><p class="fk-total" id="fk-total"></p></div>
         <div class="board-frame" aria-hidden="true"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i><i class="sheen" id="board-sheen"></i><i class="beat" id="board-beat"></i></div>
         <div class="clip-badge" aria-hidden="true"><i></i>Grabando clip</div>
 
@@ -589,6 +594,8 @@
 
       <section class="box side-card side-left" aria-label="Tu rango"><h3>Tu rango</h3><div id="side-rank"></div></section>
       <section class="box side-card side-right" aria-label="Hoy"><h3>Hoy</h3><div class="result" id="side-today"></div></section>
+      <section class="box side-card f-side side-left" aria-label="Talismanes"><h3>Talismanes</h3><div class="fside-tal" id="fside-tal"></div></section>
+      <section class="box side-card f-side side-right" aria-label="Jugadas"><h3>Jugadas</h3><div class="fside-plays" id="fside-plays"></div></section>
 
       <div class="touch" id="touch" aria-label="Controles táctiles">
         <nav class="touch-group touch-left">
@@ -608,6 +615,149 @@
         </nav>
       </div>
     </main>
+
+    <!-- Fortuna: partida por rondas con talismanes (src/fortuna) -->
+    <div class="overlay fx" id="ov-fortuna" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver al menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small>Rondas, talismanes y combos</small><h2>Fortuna</h2></div>
+          <span class="f-head-side" id="f-hub-best"></span>
+        </header>
+        <section class="f-continue" id="f-continue" hidden></section>
+        <h3 class="f-sub">Bolsa de piezas</h3>
+        <div class="f-bolsas" id="f-bolsas" role="radiogroup" aria-label="Bolsa de piezas"></div>
+        <h3 class="f-sub">Riesgo</h3>
+        <div class="f-risks" id="f-risks" role="radiogroup" aria-label="Riesgo"></div>
+        <p class="f-note" id="f-risk-rule"></p>
+        <div class="menu">
+          <button class="btn primary" id="f-start">Nueva partida</button>
+          <div class="f-row3">
+            <button class="btn ghost" id="f-collection">Talismanes</button>
+            <button class="btn ghost" id="f-plays-hub">Jugadas</button>
+            <button class="btn ghost" id="f-howto">Cómo se juega</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fsala" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" id="fs-back" aria-label="Volver al menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="fs-kicker"></small><h2 id="fs-title">Sala 1</h2></div>
+          <span class="f-head-side" id="fs-coins"></span>
+        </header>
+        <div class="f-path" id="fs-path" aria-hidden="true"></div>
+        <div class="f-rounds" id="fs-rounds"></div>
+        <h3 class="f-sub">Tus talismanes <small id="fs-slots"></small></h3>
+        <div class="f-mine" id="fs-mine"></div>
+        <div class="menu">
+          <button class="btn primary" id="fs-play" autofocus>Jugar la ronda</button>
+          <div class="f-row3">
+            <button class="btn ghost" id="fs-deck">Mi bolsa</button>
+            <button class="btn ghost" id="fs-plays">Jugadas</button>
+            <button class="btn ghost" id="fs-quit">Abandonar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fresult" hidden>
+      <div class="card fcard fresult">
+        <p class="f-kicker" id="fr-kicker"></p>
+        <h2 class="fr-title" id="fr-title"></h2>
+        <div class="fr-score" id="fr-score"></div>
+        <ul class="fr-rows" id="fr-rows"></ul>
+        <p class="f-note" id="fr-note"></p>
+        <div class="menu">
+          <button class="btn primary" id="fr-next">Ir a la tienda</button>
+          <button class="btn ghost" id="fr-menu">Menú</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fshop" hidden>
+      <div class="card fcard fshop">
+        <header class="f-head">
+          <button class="f-back" id="fh-back" aria-label="Volver al menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="fh-kicker"></small><h2>Tienda</h2></div>
+          <span class="f-head-side" id="fh-coins"></span>
+        </header>
+        <div class="fh-grid">
+          <section class="fh-sec fh-tal"><h3 class="f-sub">Talismanes <button class="btn small ghost fh-reroll" id="fh-reroll"></button></h3><div class="fh-items" id="fh-tal"></div></section>
+          <section class="fh-sec"><h3 class="f-sub">Prismas · suben una jugada</h3><div class="fh-items" id="fh-prism"></div></section>
+          <section class="fh-sec"><h3 class="f-sub">Taller · cambia tu bolsa</h3><div class="fh-items" id="fh-serv"></div></section>
+          <section class="fh-sec fh-own"><h3 class="f-sub">Tus talismanes <small id="fh-slots"></small></h3><div class="f-mine" id="fh-mine"></div><p class="f-note" id="fh-sell-note"></p></section>
+        </div>
+        <div class="menu">
+          <button class="btn primary" id="fh-next">Siguiente ronda</button>
+          <div class="f-row3">
+            <button class="btn ghost" id="fh-deck">Mi bolsa</button>
+            <button class="btn ghost" id="fh-plays">Jugadas</button>
+            <button class="btn ghost" id="fh-sell" disabled>Vender</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fdeck" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="fd-kicker"></small><h2>Mi bolsa</h2></div>
+          <span class="f-head-side" id="fd-count"></span>
+        </header>
+        <p class="f-note fd-ask" id="fd-ask" hidden></p>
+        <div class="fd-cols" id="fd-cols"></div>
+        <div class="fd-legend" id="fd-legend"></div>
+        <div class="menu"><button class="btn ghost" data-back id="fd-done">Volver</button></div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fplays" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small>Puntos × mult de cada una</small><h2>Jugadas</h2></div>
+          <span class="f-head-side"></span>
+        </header>
+        <div class="fp-list" id="fp-list"></div>
+        <p class="f-note">Las jugadas extra se suman a la de líneas y multiplican el total: un cuádruple de color con giro final multiplica por las dos. Cada bloque limpiado suma 5 puntos.</p>
+        <div class="menu"><button class="btn ghost" data-back>Volver</button></div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fcollection" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="fc-kicker"></small><h2>Talismanes</h2></div>
+          <span class="f-head-side"></span>
+        </header>
+        <div class="fc-grid" id="fc-grid"></div>
+        <div class="menu"><button class="btn ghost" data-back>Volver</button></div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fhowto" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small>En un minuto</small><h2>Cómo se juega</h2></div>
+          <span class="f-head-side"></span>
+        </header>
+        <ol class="f-howto">
+          <li><b>Rondas con objetivo.</b> Cada ronda te pide unos puntos con un número limitado de piezas. Si se acaban las piezas antes de llegar, se acaba la partida.</li>
+          <li><b>Puntos × mult.</b> Cada jugada da puntos y multiplicador: simple, doble, triple y cuádruple, y encima línea de color, giro final, escalera y tablero limpio, que multiplican entre sí.</li>
+          <li><b>Talismanes.</b> Entre rondas, en la tienda, compras talismanes con monedas. Suman o multiplican en cada jugada, de izquierda a derecha. Caben 5.</li>
+          <li><b>Tu bolsa.</b> Las piezas salen de tu propia bolsa. En el taller puedes quitar las que no quieras, duplicar las buenas y mejorarlas: cristal, oro, brillo y neón.</li>
+          <li><b>Guardianes.</b> Cada tercera ronda hay un guardián que cambia una regla. Vence a los 8 para completar Fortuna.</li>
+          <li><b>Monedas.</b> Ganas por ronda superada, por piezas sin usar y 1 de interés por cada 5 que guardes (hasta 5).</li>
+        </ol>
+        <div class="menu"><button class="btn ghost" data-back>Entendido</button></div>
+      </div>
+    </div>
 
     <!-- Viaje: mapa del espacio y sus pantallas (src/journey) -->
     <div class="overlay jx" id="ov-journey" hidden>

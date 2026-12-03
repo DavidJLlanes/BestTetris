@@ -1,0 +1,29 @@
+import { roundReward } from './roundReward.js';
+import { talismanById } from '../talismans/index.js';
+import { SALAS } from '../config/balance.js';
+
+/**
+ * Cierra una ronda en la partida. Si se gana: talismanes que crecen, monedas cobradas y paso a la
+ * tienda (o victoria al vencer al guardián de la última sala). Si se pierde, la partida acaba.
+ * result: { won, left, coins (ganadas en la ronda), breaks (cartas rotas), stats }. Devuelve el resumen.
+ */
+export function finishRound(run, result) {
+  run.deck = run.deck.filter((c) => !result.breaks.includes(c.u));
+  run.coins += result.coins;
+  run.stats.coins += result.coins;
+  const s = run.stats;
+  s.plays += result.plays; s.lines += result.lines;
+  if (result.bestPlay > s.bestPlay) { s.bestPlay = result.bestPlay; s.bestName = result.bestName; }
+  if (!result.won) { run.phase = 'over'; return { won: false, final: false, reward: null }; }
+  run.bonusCoins = 0;
+  for (const t of run.talismans) { const d = talismanById(t.id); if (d && d.onRoundWon) d.onRoundWon(t, run); }
+  const reward = roundReward(run, { left: result.left, coinsNow: run.coins, bonus: run.bonusCoins });
+  run.coins += reward.total;
+  s.coins += reward.total;
+  s.rounds++;
+  if (run.ronda === 2) s.bosses++;
+  const final = run.ronda === 2 && run.sala === SALAS && !run.endless;
+  run.phase = final ? 'won' : 'shop';
+  run.shop = null;
+  return { won: true, final, reward };
+}

@@ -1,0 +1,20 @@
+import { TOTAL, COLS } from '../../config/board.js';
+import { talismanById } from '../talismans/index.js';
+import { STEP } from '../config/balance.js';
+
+/**
+ * Estado de una ronda (g.custom): la bolsa que se va sacando, qué carta es cada bloque del
+ * tablero (para las mejoras), la escalera, la cascada en curso y lo ganado en la ronda.
+ */
+export function setupRound(g, rr, { target, limit, guardian }) {
+  const c = g.custom;
+  Object.assign(c, {
+    run: rr, target, limit, guardian: guardian ? guardian.id : null,
+    mute: guardian && guardian.mute ? guardian.mute : 0, noSimple: !!(guardian && guardian.noSimple),
+    pile: [], drawn: 0, cardQueue: [], curCard: null, holdCard: null, fromHold: false,
+    grid: Array.from({ length: TOTAL }, () => Array(COLS).fill(null)),
+    streak: -1, nth: 0, coins: 0, breaks: [], plays: 0, lines: 0, bestPlay: 0, bestName: '',
+    holdT: 0, step: STEP, lock: null, cascade: null,
+  });
+  for (const t of rr.talismans) { const d = talismanById(t.id); if (d && d.onRoundStart) d.onRoundStart(t); }
+}

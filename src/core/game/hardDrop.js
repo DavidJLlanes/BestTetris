@@ -10,7 +10,7 @@ export function hardDrop(g) {
   const to = ghostY(g);
   if (to > from) g.lastRotate = false;
   p.y = to;
-  g.score += (to - from) * HARD_DROP_POINTS;
+  if (g.rules.classicScore !== false) g.score += (to - from) * HARD_DROP_POINTS;
   g.emit('hardDrop', { piece: { ...p }, from, distance: to - from });
   lockPiece(g, true);
 }

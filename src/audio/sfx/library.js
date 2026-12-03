@@ -9,6 +9,7 @@ import { CLIMB_SFX } from './climbSfx.js';
 import { METEOR_SFX } from './meteorSfx.js';
 import { PINBALL_SFX } from './pinballSfx.js';
 import { FROG_SFX } from './frogSfx.js';
+import { FORTUNA_SFX } from './fortunaSfx.js';
 
 /**
  * Efectos de sonido. Cada uno recibe (bus, t, opciones) donde opciones puede llevar
@@ -84,4 +85,5 @@ export const SFX = {
   ...METEOR_SFX,
   ...PINBALL_SFX,
   ...FROG_SFX,
+  ...FORTUNA_SFX,
 };

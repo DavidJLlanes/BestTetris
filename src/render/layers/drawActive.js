@@ -15,6 +15,7 @@ export function drawActive(ctx, g) {
   const size = SHAPES[p.type].length;
   const fade = onGround(g) ? 1 - 0.3 * (g.lockTimer / LOCK_DELAY) : 1;
   const sprite = gemSprite(p.type, px, true);
+  const over = g.hooks.pieceOverlay ? g.hooks.pieceOverlay(g, px) : null; // dibujo encima de cada bloque (mejoras de Fortuna)
   const pad = GLOW_PAD * cell;
   const cx = (motion.x + size / 2) * cell, cy = (motion.y - HIDDEN + size / 2) * cell;
 
@@ -32,6 +33,7 @@ export function drawActive(ctx, g) {
     const dx = (x - size / 2) * cell, dy = (y - size / 2) * cell;
     if (cy + dy < -cell) continue;
     ctx.drawImage(sprite, dx - pad, dy - pad, cell + pad * 2, cell + pad * 2);
+    if (over) ctx.drawImage(over, dx, dy, cell, cell);
     if (Math.abs(t) > 0.04) drawSheen(ctx, dx, dy, cell, t);
   }
   ctx.restore();

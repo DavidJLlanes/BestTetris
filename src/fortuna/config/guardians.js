@@ -1,0 +1,18 @@
+/**
+ * Guardianes: la tercera ronda de cada sala. Cada uno cambia una regla para fastidiar.
+ * rules: reglas de la partida que cambia · custom: estado de la ronda que cambia.
+ */
+export const GUARDIANS = {
+  zurdo: { name: 'El Diestro', rule: 'Solo puedes girar hacia la derecha', icon: 'spin', color: '#ff9d4f', rules: { noCcw: true } },
+  niebla: { name: 'La Niebla', rule: 'No ves las piezas siguientes', icon: 'eye', color: '#9fa8ff', rules: { previews: 0 } },
+  peso: { name: 'El Peso', rule: 'Las piezas caen el doble de rápido', icon: 'weight', color: '#ff5c7a', gravity: 0.5 },
+  cerrojo: { name: 'El Cerrojo', rule: 'No puedes reservar piezas', icon: 'lock', color: '#c07bff', rules: { hold: false } },
+  prisa: { name: 'La Prisa', rule: 'Las piezas se fijan en cuanto tocan', icon: 'bolt', color: '#ffd34f', rules: { lockDelay: 0.08 } },
+  escombro: { name: 'El Escombro', rule: 'Empiezas con 4 filas de escombros', icon: 'rubble', color: '#a7a3b8', rules: { garbageRows: 4 } },
+  sombra: { name: 'La Sombra', rule: 'Tu pila es casi invisible', icon: 'moon', color: '#6c5cff', rules: { stackAlpha: 0.14 } },
+  avaro: { name: 'El Avaro', rule: 'Tu primer talismán no funciona', icon: 'coin', color: '#ffb13d', mute: 1 },
+  austero: { name: 'El Austero', rule: 'Solo tienes 16 piezas', icon: 'hourglass', color: '#46e6ff', pieces: 16 },
+  simple: { name: 'El Exigente', rule: 'Las líneas simples no puntúan', icon: 'one', color: '#5cff9d', noSimple: true },
+};
+
+export const GUARDIAN_IDS = Object.keys(GUARDIANS);

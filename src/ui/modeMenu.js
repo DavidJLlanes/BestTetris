@@ -1,6 +1,7 @@
 import { $ } from '../util/dom.js';
 import { MODES, getMode } from '../modes/registry.js';
 import { openJourney } from '../journey/ui/openJourney.js';
+import { openFortuna } from '../fortuna/flow/openFortuna.js';
 import { bestLabel } from '../storage/records.js';
 import { onOpen, pushOverlay } from './overlays.js';
 import { playSfx, menuChord } from '../audio/index.js';
@@ -54,8 +55,8 @@ export function bindModeMenu() {
     if (b && b.classList.contains('locked')) { nopeCard(b); return; }
     if (b) {
       menuChord();
-      const map = getMode(b.dataset.mode).opensMap;
-      launchCard(b, () => (map ? openJourney() : startGame(b.dataset.mode)), { to: map ? 'screen' : 'board' });
+      const m = getMode(b.dataset.mode), screen = m.opensMap || m.opensHub;
+      launchCard(b, () => (m.opensMap ? openJourney() : m.opensHub ? openFortuna() : startGame(b.dataset.mode)), { to: screen ? 'screen' : 'board' });
     }
     const pz = e.target.closest('[data-open-puzzles]');
     if (pz) launchCard(pz, () => { playSfx('ui'); pushOverlay('ov-puzzles'); }, { to: 'screen' });

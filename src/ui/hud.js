@@ -39,13 +39,15 @@ export function updateHud(g) {
     if (grew) { const el = els.score; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   }
   set('score', formatNumber(app.settings.calm ? g.score : rollScore(g.score)));
-  set('level', g.rules.levelUp ? String(g.level) : '—');
+  const h = mode.hud; // un modo puede usar las casillas para lo suyo (Fortuna: objetivo, monedas, sala)
+  set('level', h ? h.level(g) : g.rules.levelUp ? String(g.level) : '—');
   set('lines', mode.progress ? mode.progress(g) : g.rules.goalLines ? `${g.lines}/${g.rules.goalLines}` : String(g.lines));
   const per = g.rules.linesPerLevel || 10;
-  const fill = g.rules.levelUp ? String(Math.round(((g.lines % per) / per) * 100) / 100) : '0';
+  const fill = h ? String(Math.round(h.fill(g) * 100) / 100) : g.rules.levelUp ? String(Math.round(((g.lines % per) / per) * 100) / 100) : '0';
   if (last.gem !== fill) { last.gem = fill; gem.style.setProperty('--p', fill); }
   const remaining = g.rules.timeLimit ? Math.max(0, g.rules.timeLimit - g.time) : g.time;
-  set('time', formatTime(remaining, mode.record === 'time'));
+  set('time', h ? h.time(g) : formatTime(remaining, mode.record === 'time'));
+  if (h) set('best', h.best(g));
   // Reserva solo se puede usar una vez por pieza (o nada, en modos sin reserva): el botón se apaga
   const holdOff = g.holdUsed || !g.rules.hold || (g.rules.holdLimit != null && g.stats.holds >= g.rules.holdLimit);
   if (holdBtn && last.holdOff !== holdOff) { last.holdOff = holdOff; holdBtn.classList.toggle('used', holdOff); }

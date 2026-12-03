@@ -1,0 +1,29 @@
+import { bindHub } from './ui/hub/bindHub.js';
+import { bindSala } from './ui/sala/bindSala.js';
+import { bindResult } from './ui/result/bindResult.js';
+import { bindShop } from './ui/shop/bindShop.js';
+import { bindDeck } from './ui/deck/bindDeck.js';
+import { bindCascadeView } from './ui/play/cascadeView.js';
+import { bindTalismanBar } from './ui/play/talismanBar.js';
+import { bindFortunaSide } from './ui/play/fortunaSide.js';
+import { watchFortuna } from './flow/watchFortuna.js';
+import { watchRoundSounds } from './audio/watchRoundSounds.js';
+import { onOpen } from '../ui/overlays.js';
+import { renderPlays } from './ui/plays/renderPlays.js';
+import { renderCollection } from './ui/collection/renderCollection.js';
+
+/** Conecta Fortuna: pantallas, cascada, barra de talismanes y el cierre de cada ronda. */
+export function initFortuna() {
+  bindHub();
+  bindSala();
+  bindResult();
+  bindShop();
+  bindDeck();
+  bindCascadeView();
+  bindTalismanBar();
+  bindFortunaSide();
+  onOpen('ov-fplays', renderPlays);
+  onOpen('ov-fcollection', renderCollection);
+  watchFortuna();
+  watchRoundSounds();
+}

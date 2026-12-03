@@ -5,7 +5,7 @@
  * se pone a lo ancho).
  */
 export const FAMILIES = [
-  { id: 'aventura', name: 'Aventura', hint: 'Viaje, retos y puzles', color: '#46e6ff', modes: ['journey', 'daily', 'puzzles', 'tutorial'] },
+  { id: 'aventura', name: 'Aventura', hint: 'Viaje, Fortuna, retos y puzles', color: '#46e6ff', modes: ['journey', 'fortuna', 'daily', 'puzzles', 'tutorial'] },
   { id: 'clasicos', name: 'Clásicos', hint: 'Los de siempre, a fondo', color: '#c07bff', modes: ['marathon', 'sprint', 'ultra', 'master', 'purist', 'zen'] },
   { id: 'raros', name: 'Raros', hint: 'Reglas que lo cambian todo', color: '#ff9d4f', modes: ['dig', 'tide', 'shadow', 'seasons', 'sway', 'chaos', 'powers', 'drift'] },
   // Arcade: bloques mezclados con géneros de recreativa. Con número impar, la primera tarjeta ocupa las dos columnas

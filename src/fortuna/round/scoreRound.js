@@ -1,0 +1,34 @@
+import { findFullRows } from '../../core/board/findFullRows.js';
+import { buildPlay } from './buildPlay.js';
+import { scoreCascade } from '../score/scoreCascade.js';
+import { talismanById } from '../talismans/index.js';
+
+/** Cada talismán que crece mira cada pieza fijada, haga líneas o no. */
+function placeTalismans(c, play) {
+  c.run.talismans.forEach((t, i) => { const d = talismanById(t.id); if (d && d.onPlace && i >= c.mute) d.onPlace(t, { play }); });
+}
+
+/**
+ * Cuenta la jugada de Fortuna (gancho scorePlay del núcleo): puntos × mult con su cascada. La
+ * cascada se guarda para la pantalla y retiene la limpieza mientras se enseña (holdT).
+ */
+export function scoreRound(g, lines, tspin) {
+  const c = g.custom;
+  c.streak = lines ? c.streak + 1 : -1;
+  if (!lines) { placeTalismans(c, { lines: 0, streak: 0 }); return { points: 0, label: '', combo: -1, b2b: false, backToBack: false, comboCount: 0 }; }
+  const play = buildPlay(g, findFullRows(g.board), tspin);
+  placeTalismans(c, play);
+  const left = Math.max(0, c.limit - g.stats.pieces);
+  const cascade = scoreCascade(play, {
+    levels: c.run.levels, talismans: c.run.talismans, coins: c.run.coins + c.coins, left,
+    deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, rng: g.random,
+  });
+  c.nth++; c.plays++; c.lines += lines;
+  c.coins += cascade.coins;
+  c.breaks.push(...cascade.breaks);
+  if (cascade.total > c.bestPlay) { c.bestPlay = cascade.total; c.bestName = cascade.name; }
+  c.cascade = { ...cascade, play, at: g.time };
+  c.holdT = (cascade.steps.length + 2) * c.step;
+  g.emit('fortunaPlay', { cascade: c.cascade });
+  return { points: cascade.total, label: '', combo: c.streak, b2b: false, backToBack: false, comboCount: c.streak };
+}

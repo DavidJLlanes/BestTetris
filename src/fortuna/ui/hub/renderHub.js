@@ -1,0 +1,46 @@
+import { $ } from '../../../util/dom.js';
+import { BOLSAS } from '../../config/bolsas.js';
+import { RISKS } from '../../config/risks.js';
+import { getRun, getMeta } from '../../run/fortunaStore.js';
+import { bolsaOpen } from '../../unlock/bolsaOpen.js';
+import { riskOpen } from '../../unlock/riskOpen.js';
+import { trophyName } from '../trophyName.js';
+import { pieceSvg } from '../pieceSvg.js';
+import { formatNumber } from '../../../util/formatNumber.js';
+import { esc } from '../esc.js';
+import { ui } from '../../flow/state.js';
+
+const LIVE = new Set(['intro', 'shop', 'play']);
+
+/** Tarjeta de la partida en curso (si la hay) para continuarla. */
+function renderContinue(run) {
+  const box = $('f-continue');
+  box.hidden = !run || !LIVE.has(run.phase);
+  if (box.hidden) return;
+  const b = BOLSAS.find((x) => x.id === run.bolsaId);
+  box.innerHTML = `<div><small>Partida en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}</small>
+    <b>Sala ${run.sala}${run.endless ? ' (sin fin)' : ''} · ${run.ronda === 2 ? 'Guardián' : `Ronda ${run.ronda + 1}`}</b></div>
+    <button class="btn primary" id="f-resume" autofocus>Continuar</button>`;
+}
+
+/** Inicio de Fortuna: continuar, elegir bolsa y riesgo, y lo conseguido hasta ahora. */
+export function renderHub() {
+  const run = getRun(), meta = getMeta();
+  renderContinue(run);
+  if (!bolsaOpen(BOLSAS.find((b) => b.id === ui.bolsa))) ui.bolsa = 'clasica';
+  if (!riskOpen(ui.risk, meta)) ui.risk = 1;
+  $('f-bolsas').innerHTML = BOLSAS.map((b) => {
+    const open = bolsaOpen(b), on = b.id === ui.bolsa;
+    const pieces = Object.entries(b.counts).map(([t, n]) => `<span class="fb-p">${pieceSvg(t)}<i>${n}</i></span>`).join('');
+    return `<button class="fbolsa${on ? ' on' : ''}${open ? '' : ' locked'}" role="radio" aria-checked="${on}" data-bolsa="${b.id}" style="--bc:${b.color}">
+      <b>${esc(b.name)}</b><small>${open ? esc(b.desc) : `Se abre con el trofeo «${esc(trophyName(b.unlock))}»`}</small><span class="fb-pieces">${pieces}</span></button>`;
+  }).join('');
+  $('f-risks').innerHTML = RISKS.map((r) => {
+    const open = riskOpen(r.n, meta), on = r.n === ui.risk;
+    return `<button class="frisk${on ? ' on' : ''}${open ? '' : ' locked'}" role="radio" aria-checked="${on}" data-risk="${r.n}" aria-label="${r.name}">${r.n}</button>`;
+  }).join('');
+  const r = RISKS[ui.risk - 1];
+  $('f-risk-rule').textContent = riskOpen(ui.risk, meta) ? `${r.name}: ${r.n > 1 ? `${r.rule}, y todo lo de los riesgos anteriores.` : r.rule}` : `Gana una partida con riesgo ${r.n - 1} para abrirlo.`;
+  $('f-hub-best').innerHTML = meta.bestSala ? `<small>Mejor</small><b>Sala ${meta.bestSala}</b>${meta.wins ? `<small>${meta.wins} ${meta.wins === 1 ? 'victoria' : 'victorias'}</small>` : `<small>jugada ${formatNumber(meta.bestPlay)}</small>`}` : '';
+  $('f-start').textContent = run && LIVE.has(run.phase) ? 'Empezar otra partida' : 'Nueva partida';
+}

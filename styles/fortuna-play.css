@@ -1,0 +1,55 @@
+/* Fortuna en partida: barra de talismanes, cascada de la jugada y paneles de PC. */
+.f-bar { display: none; }
+body.is-fortuna .f-bar { display: flex; align-items: center; gap: 6px; min-width: 0; }
+body.is-fortuna .topbar .badge { display: none; }
+.is-phone.is-fortuna .topbar .logo { display: none; }
+.fchip { position: relative; width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 11px; color: var(--tc);
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 38%, transparent), rgba(12, 8, 34, .92) 75%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent); }
+.fchip svg { width: 21px; height: 21px; }
+.fchip[data-rarity="3"] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tc) 80%, #fff), 0 0 12px color-mix(in srgb, var(--tc) 35%, transparent); }
+.fchip.muted { opacity: .3; }
+.fchip.hit { animation: fchip-hit .5s var(--ease-spring); }
+@keyframes fchip-hit { 30% { transform: translateY(3px) scale(1.25) rotate(-6deg); } }
+.fchip-pop { position: absolute; top: 100%; left: 50%; margin-top: 4px; padding: 2px 6px; border-radius: 8px; white-space: nowrap; font: 800 11px var(--font); font-style: normal; color: #fff; background: rgba(255, 79, 216, .85); opacity: 0; transform: translate3d(-50%, -6px, 0); pointer-events: none; z-index: 30; }
+.fchip.hit .fchip-pop { animation: fchip-pop 1s var(--ease-out) both; }
+@keyframes fchip-pop { 15% { opacity: 1; transform: translate3d(-50%, 0, 0); } 75% { opacity: 1; transform: translate3d(-50%, 0, 0); } to { opacity: 0; transform: translate3d(-50%, 4px, 0); } }
+.f-bar-empty { font-size: 11px; color: var(--muted); }
+body.is-fortuna .combo-meter { display: none; }
+
+/* Cascada: sobre el tablero, en el tercio de arriba */
+.f-cascade { position: absolute; left: 50%; top: 20%; z-index: 4; width: min(92%, 360px); display: grid; justify-items: center; gap: 6px; padding: 12px 14px 14px; border-radius: 20px; text-align: center; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 12, 54, .9), rgba(10, 6, 30, .92)); border: 1px solid rgba(220, 200, 255, .28); box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+  opacity: 0; transform: translate3d(-50%, 10px, 0) scale(.94); transition: opacity .2s ease-out, transform .3s var(--ease-out); }
+.f-cascade.on { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+.fk-name { margin: 0; font-size: calc(var(--cell, 30px) * .58); font-weight: 900; letter-spacing: .02em; line-height: 1.15; color: #fff; }
+.fk-calc { display: flex; align-items: center; gap: 8px; }
+.fk-calc b { min-width: 3.2em; padding: 6px 10px; border-radius: 12px; font-size: calc(var(--cell, 30px) * .78); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.fk-pts { color: #dffaff; background: linear-gradient(180deg, rgba(70, 230, 255, .45), rgba(10, 140, 190, .45)); box-shadow: inset 0 0 0 1px rgba(150, 240, 255, .6); }
+.fk-mult { color: #ffe6fa; background: linear-gradient(180deg, rgba(255, 79, 216, .5), rgba(170, 20, 140, .45)); box-shadow: inset 0 0 0 1px rgba(255, 150, 235, .6); }
+.fk-calc i { font-style: normal; font-size: calc(var(--cell, 30px) * .6); font-weight: 900; color: rgba(255,255,255,.7); }
+.fk-step { margin: 0; min-height: 1.2em; font-size: calc(var(--cell, 30px) * .4); font-weight: 700; color: #ffe9a8; }
+.fk-total { margin: 0; font-size: calc(var(--cell, 30px) * .95); font-weight: 900; line-height: 1; color: #fff; opacity: 0; transform: scale(.6); }
+.f-cascade.total .fk-total { opacity: 1; transform: none; transition: opacity .15s, transform .4s var(--ease-spring); text-shadow: 0 0 20px rgba(255, 211, 79, .8); }
+.f-cascade .bump { animation: fk-bump .28s var(--ease-spring); }
+@keyframes fk-bump { 40% { transform: scale(1.18); } }
+
+/* PC: paneles de abajo con tus talismanes y las jugadas */
+.f-side { display: none !important; }
+body.is-fortuna:not(.is-touch).layout-side .side-card:not(.f-side) { display: none; }
+body.is-fortuna:not(.is-touch).layout-side .f-side { display: block !important; align-self: end; max-height: 52vh; overflow-y: auto; }
+.fside-tal { display: grid; gap: 6px; }
+.fside-tal .ft { grid-template-columns: 36px 1fr; padding: 7px 9px; gap: 8px; }
+.fside-tal .ft-ico { width: 36px; height: 36px; border-radius: 11px; }
+.fside-tal .ft-ico svg { width: 22px; height: 22px; }
+.fside-tal .ft-rar { display: none; }
+.fside-plays { display: grid; gap: 4px; }
+.fside-plays .fp-row { padding: 5px 8px; gap: 6px; }
+.fside-plays .fp-name b { font-size: 12px; }
+.fside-plays .fp-val { font-size: 11px; }
+
+/* El objetivo (casilla de nivel) se ve siempre en Fortuna, con su barra de progreso */
+.layout-stacked.no-level.is-fortuna .stat-level { display: block; }
+.no-level.is-fortuna .gem-meter { display: block; }
+.is-fortuna .gem-meter em { background: linear-gradient(90deg, #46e6ff, #ffd34f 70%, #ff5fdc); }
+.is-fortuna .stat-time b { color: #ffe9a8; }
+.is-fortuna .stat-level b { color: #9ff2ff; }

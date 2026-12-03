@@ -9,6 +9,7 @@ export function holdPiece(g) {
   g.hold = type;
   g.holdUsed = true;
   g.stats.holds++;
+  if (g.hooks.onHold) g.hooks.onHold(g); // Fortuna sigue a qué carta de la bolsa va a la reserva
   g.emit('hold', { type });
   spawn(g, swap);
   return true;

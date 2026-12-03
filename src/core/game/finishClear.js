@@ -14,7 +14,7 @@ export function finishClear(g) {
   g.clearing = null;
   g.emit('rowsRemoved', { drops });
 
-  if (isBoardEmpty(g.board)) {
+  if (isBoardEmpty(g.board) && g.rules.classicScore !== false) {
     const bonus = PERFECT_CLEAR_POINTS[Math.min(rows.length, 4)] * g.level;
     g.score += bonus;
     g.stats.perfectClears++;

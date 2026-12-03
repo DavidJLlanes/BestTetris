@@ -23,7 +23,7 @@ export function lockPiece(g, hard = false) {
   g.holdUsed = false;
   g.stats.pieces++;
   g.emit('lock', { type: p.type, cells, hard, piece: { ...p } });
-  if (g.hooks.onLock) g.hooks.onLock(g, p, cells);
+  if (g.hooks.onLock) g.hooks.onLock(g, p, cells, hard);
   if (g.over) return;
 
   if (cells.every(([, y]) => y < HIDDEN)) { topOut(g); return; }

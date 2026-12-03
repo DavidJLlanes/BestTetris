@@ -12,6 +12,7 @@ import secrets from './catalog/secrets.js';
 import progress from './catalog/progress.js';
 import journey from './catalog/journey.js';
 import arcade from './catalog/arcade.js';
+import fortuna from './catalog/fortuna.js';
 
 export const CATEGORIES = [
   { id: 'lines', name: 'Líneas', list: lines },
@@ -23,6 +24,7 @@ export const CATEGORIES = [
   { id: 'progress', name: 'Progreso', list: progress },
   { id: 'journey', name: 'Viaje', list: journey },
   { id: 'arcade', name: 'Arcade', list: arcade },
+  { id: 'fortuna', name: 'Fortuna', list: fortuna },
   { id: 'secrets', name: 'Secretos', list: secrets },
 ];
 

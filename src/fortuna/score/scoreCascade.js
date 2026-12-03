@@ -1,0 +1,54 @@
+import { lineValues, extraValues } from './playValues.js';
+import { describePlay } from './describePlay.js';
+import { applyEffect } from './applyEffect.js';
+import { modSteps } from './modSteps.js';
+import { MODS } from '../config/mods.js';
+import { BLOCK_PTS } from '../config/plays.js';
+import { talismanById } from '../talismans/index.js';
+import { playContext } from './playContext.js';
+
+const snap = (acc) => ({ pts: acc.pts, mult: Math.round(acc.mult * 100) / 100 });
+
+/**
+ * Cuenta una jugada paso a paso, como se enseña en pantalla: nombre y valores base, bloques,
+ * jugadas extra, piezas mejoradas y talismanes (de izquierda a derecha). Función pura salvo el
+ * estado propio de los talismanes que crecen (t.v). state: { levels, talismans, coins, left,
+ * deckSize, mute, noSimple, rng }. Devuelve { name, steps, pts, mult, total, coins, breaks }.
+ */
+export function scoreCascade(play, state) {
+  const lv = (id) => state.levels[id] || 1;
+  const base = state.noSimple && play.kind === 'simple' ? { pts: 0, mult: 0 } : lineValues(play.kind, lv(play.kind));
+  const acc = { pts: base.pts, mult: base.mult, coins: 0 };
+  const name = describePlay(play);
+  const steps = [{ kind: 'base', label: name, ...snap(acc) }];
+  if (base.pts) {
+    acc.pts += play.cells.length * BLOCK_PTS;
+    steps.push({ kind: 'blocks', label: `+${play.cells.length * BLOCK_PTS} puntos · ${play.cells.length} bloques`, ...snap(acc) });
+  }
+  const extras = [['color', play.color], ['giro', play.spin], ['escalera', play.streak > 0], ['limpio', play.clean]];
+  for (const [id, on] of extras) {
+    if (!on || !base.pts) continue;
+    const label = applyEffect(acc, extraValues(id, lv(id), play.streak));
+    steps.push({ kind: 'extra', id, label, ...snap(acc) });
+  }
+  const owned = state.talismans.map((t) => ({ t, def: talismanById(t.id) })).filter((o) => o.def);
+  const has = (flag) => owned.some((o, i) => i >= (state.mute || 0) && o.def[flag]);
+  const breaks = [];
+  if (base.pts) {
+    for (const s of modSteps(play, { echo: has('echo'), unbreakable: has('unbreakable'), rng: state.rng })) {
+      const label = applyEffect(acc, s.effect);
+      if (s.breaks) breaks.push(s.card);
+      steps.push({ kind: 'mod', mod: s.mod, label: `${MODS[s.mod].name}: ${label}${s.breaks ? ' · ¡se rompe!' : ''}`, breaks: !!s.breaks, ...snap(acc) });
+    }
+  }
+  const ctx = playContext(play, state);
+  owned.forEach(({ t, def }, slot) => {
+    if (slot < (state.mute || 0) || !base.pts) return;
+    const e = def.apply(ctx, t);
+    if (!e) return;
+    const label = applyEffect(acc, e);
+    if (label) steps.push({ kind: 'talisman', slot, id: def.id, label, ...snap(acc) });
+  });
+  const total = Math.round(acc.pts * acc.mult);
+  return { name, steps, pts: acc.pts, mult: Math.round(acc.mult * 100) / 100, total, coins: acc.coins, breaks };
+}

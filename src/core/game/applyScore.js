@@ -4,7 +4,8 @@ import { chargeStar } from '../star/chargeStar.js';
 
 /** Aplica al estado la puntuación de un bloqueo y avisa de lo ocurrido. */
 export function applyScore(g, lines, tspin) {
-  const r = scoreClear({ lines, tspin, level: g.level, combo: g.combo, b2b: g.b2b });
+  // Un modo puede contar las jugadas a su manera (Fortuna: puntos × multiplicador)
+  const r = g.hooks.scorePlay ? g.hooks.scorePlay(g, lines, tspin) : scoreClear({ lines, tspin, level: g.level, combo: g.combo, b2b: g.b2b });
   g.score += r.points;
   g.combo = r.combo;
   g.b2b = r.b2b;

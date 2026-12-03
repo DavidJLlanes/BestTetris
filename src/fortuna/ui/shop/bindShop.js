@@ -1,0 +1,76 @@
+import { $ } from '../../../util/dom.js';
+import { onOpen, pushOverlay } from '../../../ui/overlays.js';
+import { goMenu } from '../../../app/goMenu.js';
+import { playSfx } from '../../../audio/index.js';
+import { emit } from '../../../app/bus.js';
+import { getRun, getMeta, saveFortuna } from '../../run/fortunaStore.js';
+import { buyItem } from '../../shop/buyItem.js';
+import { reroll } from '../../shop/rollShop.js';
+import { sellTalisman } from '../../shop/sellTalisman.js';
+import { nextRound } from '../../run/nextRound.js';
+import { unlockedTalismans } from '../../unlock/unlockedTalismans.js';
+import { openSala } from '../../flow/openSala.js';
+import { shopToast } from './shopToast.js';
+import { renderShop } from './renderShop.js';
+import { ui } from '../../flow/state.js';
+
+const REASONS = { coins: 'No te llegan las monedas', slots: 'No te caben más talismanes: vende uno', sold: 'Ya está comprado' };
+
+/** Después de cada cambio: guardar, avisar a los logros y repintar. */
+function changed(run, kind) {
+  saveFortuna();
+  emit('fortuna', { kind, run, meta: getMeta() });
+  renderShop();
+}
+
+/** Compras, cambio de escaparate, venta y salida a la siguiente ronda. */
+export function bindShop() {
+  onOpen('ov-fshop', () => { ui.sellSlot = null; renderShop(); });
+  onOpen('ov-fdeck', () => {}); // el panel de la bolsa se pinta solo (deck/bindDeck)
+  $('ov-fshop').addEventListener('click', (e) => {
+    const run = getRun();
+    const b = e.target.closest('[data-buy]');
+    if (b && run) {
+      const it = run.shop.items[+b.dataset.buy];
+      if (it.k === 'service') {
+        if (run.coins < it.price) { playSfx('denied'); shopToast(REASONS.coins); return; }
+        ui.service = { index: +b.dataset.buy, op: it.op, mod: it.mod };
+        pushOverlay('ov-fdeck');
+        return;
+      }
+      const r = buyItem(run, +b.dataset.buy);
+      if (!r.ok) { playSfx('denied'); shopToast(REASONS[r.reason] || 'No se puede'); return; }
+      playSfx('jBuy');
+      changed(run, 'buy');
+      return;
+    }
+    const slot = e.target.closest('#fh-mine [data-slot]');
+    if (slot) { const i = +slot.dataset.slot; ui.sellSlot = ui.sellSlot === i ? null : i; playSfx('ui'); renderShop(); }
+  });
+  $('fh-reroll').addEventListener('click', () => {
+    const run = getRun();
+    if (!run || !reroll(run, unlockedTalismans())) { playSfx('denied'); return; }
+    playSfx('jWhoosh');
+    changed(run, 'reroll');
+  });
+  $('fh-sell').addEventListener('click', () => {
+    const run = getRun();
+    if (!run || ui.sellSlot == null) return;
+    const got = sellTalisman(run, ui.sellSlot);
+    ui.sellSlot = null;
+    playSfx('jReward', { i: 2 });
+    shopToast(`Vendido por ${got} ${got === 1 ? 'moneda' : 'monedas'}`);
+    changed(run, 'sell');
+  });
+  $('fh-next').addEventListener('click', () => {
+    const run = getRun();
+    if (!run) return;
+    nextRound(run);
+    saveFortuna();
+    playSfx('ui');
+    openSala();
+  });
+  $('fh-back').addEventListener('click', goMenu);
+  $('fh-deck').addEventListener('click', () => { ui.service = null; pushOverlay('ov-fdeck'); });
+  $('fh-plays').addEventListener('click', () => pushOverlay('ov-fplays'));
+}

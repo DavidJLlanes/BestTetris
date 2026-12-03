@@ -1,0 +1,12 @@
+import { RARITY_PRICE } from '../config/balance.js';
+import { riskRules } from '../config/risks.js';
+
+/** Precio de un talismán: según su rareza (fijo por talismán) y el riesgo de la partida. */
+export function talismanPrice(run, t) {
+  const [lo, hi] = RARITY_PRICE[t.rarity];
+  const spread = [...t.id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % (hi - lo + 1);
+  return lo + spread + riskRules(run.risk).priceDelta;
+}
+
+/** Lo que te dan al vender un talismán: la mitad de su precio (al menos 1). */
+export const sellPrice = (run, t) => Math.max(1, Math.floor(talismanPrice(run, t) / 2));

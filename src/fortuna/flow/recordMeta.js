@@ -1,0 +1,15 @@
+import { RISKS } from '../config/risks.js';
+
+/** Apunta en las marcas de Fortuna lo que acaba de pasar en una ronda. */
+export function recordMeta(meta, run, out, coinsEarned) {
+  meta.bestSala = Math.max(meta.bestSala || 0, run.sala);
+  meta.bestPlay = Math.max(meta.bestPlay || 0, run.stats.bestPlay);
+  meta.coinsTotal = (meta.coinsTotal || 0) + coinsEarned;
+  if (out.final) {
+    meta.wins = (meta.wins || 0) + 1;
+    meta.winsByRisk[run.risk] = (meta.winsByRisk[run.risk] || 0) + 1;
+    meta.winsByBolsa = meta.winsByBolsa || {};
+    meta.winsByBolsa[run.bolsaId] = (meta.winsByBolsa[run.bolsaId] || 0) + 1;
+    meta.maxRisk = Math.min(RISKS.length, Math.max(meta.maxRisk || 1, run.risk + 1));
+  }
+}

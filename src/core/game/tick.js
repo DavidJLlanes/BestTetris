@@ -30,11 +30,11 @@ export function tick(g, dt) {
   while (g.gravAcc >= 1) {
     g.gravAcc -= 1;
     if (!tryMove(g, 0, 1)) { g.gravAcc = 0; break; }
-    if (g.softDrop) { g.score += SOFT_DROP_POINTS; g.emit('softDrop', {}); }
+    if (g.softDrop) { if (g.rules.classicScore !== false) g.score += SOFT_DROP_POINTS; g.emit('softDrop', {}); }
   }
   if (onGround(g)) g.gravAcc = 0;
 
   if (!onGround(g)) { g.lockTimer = 0; return; }
   g.lockTimer += dt;
-  if (g.lockTimer >= LOCK_DELAY) lockPiece(g, false);
+  if (g.lockTimer >= (g.rules.lockDelay ?? LOCK_DELAY)) lockPiece(g, false);
 }

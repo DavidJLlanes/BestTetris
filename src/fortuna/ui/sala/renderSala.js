@@ -1,0 +1,42 @@
+import { $ } from '../../../util/dom.js';
+import { getRun } from '../../run/fortunaStore.js';
+import { roundTarget } from '../../run/roundTarget.js';
+import { roundPieces } from '../../run/roundPieces.js';
+import { guardianFor } from '../../run/guardianFor.js';
+import { GUARDIANS } from '../../config/guardians.js';
+import { ROUND_REWARD, SALAS } from '../../config/balance.js';
+import { riskRules } from '../../config/risks.js';
+import { formatNumber } from '../../../util/formatNumber.js';
+import { talismanIcon } from '../icons/talismanIcons.js';
+import { coinsHtml, COIN_SVG } from '../coinsHtml.js';
+import { renderMine } from '../renderMine.js';
+import { esc } from '../esc.js';
+
+/** Una de las tres rondas de la sala: pasada, la de ahora o por venir. */
+function roundCard(run, i) {
+  const gid = i === 2 ? guardianFor(run, run.sala) : null, gd = gid && GUARDIANS[gid];
+  const state = i < run.ronda ? 'done' : i === run.ronda ? 'now' : 'next';
+  const reward = i === 2 && riskRules(run.risk).bossNoReward ? 0 : ROUND_REWARD[i];
+  const head = gd ? `<span class="fr-ico" style="--gc:${gd.color}">${talismanIcon(gd.icon)}</span><b>${esc(gd.name)}</b>` : `<b>Ronda ${i + 1}</b>`;
+  return `<div class="fround ${state}${gd ? ' boss' : ''}" style="${gd ? `--gc:${gd.color}` : ''}">
+    ${state === 'now' ? '<em class="fround-tag">Ahora</em>' : state === 'done' ? '<em class="fround-tag">✓</em>' : ''}
+    <span class="fround-head">${head}</span>
+    ${gd ? `<small class="fround-rule">${esc(gd.rule)}</small>` : ''}
+    <span class="fround-target"><small>Objetivo</small><b>${formatNumber(roundTarget(run, run.sala, i))}</b></span>
+    <span class="fround-meta"><span>${roundPieces(run, gid)} piezas</span><span class="fround-reward">${COIN_SVG}+${reward}</span></span>
+  </div>`;
+}
+
+/** Pantalla de la sala. */
+export function renderSala() {
+  const run = getRun();
+  if (!run) return;
+  $('fs-title').textContent = `Sala ${run.sala}`;
+  $('fs-kicker').textContent = run.endless ? 'Sin fin · cada sala pide más' : `de ${SALAS} · Riesgo ${run.risk}`;
+  $('fs-coins').innerHTML = coinsHtml(run.coins);
+  const total = Math.max(SALAS, run.sala);
+  $('fs-path').innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i + 1 < run.sala ? 'done' : i + 1 === run.sala ? 'now' : ''}"></i>`).join('');
+  $('fs-rounds').innerHTML = [0, 1, 2].map((i) => roundCard(run, i)).join('');
+  renderMine($('fs-mine'), run, { slotsEl: $('fs-slots') });
+  $('fs-play').textContent = run.ronda === 2 ? 'Enfrentarse al guardián' : `Jugar la ronda ${run.ronda + 1}`;
+}

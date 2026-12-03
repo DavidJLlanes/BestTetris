@@ -1,0 +1,35 @@
+/**
+ * Logros de Fortuna. Llegan con dos eventos: 'fortuna' (la partida cambia: ronda terminada,
+ * compra, venta…; trae { kind, run, meta, won, final, guardian }) y 'fortunaPlay' (cada jugada,
+ * trae { cascade }). Muchos abren talismanes y bolsas nuevas (ver src/fortuna/talismans y config/bolsas).
+ */
+const D = ({ data }) => data;
+const run = (c) => D(c).run;
+const won = (c) => D(c).kind === 'round' && D(c).won;
+const play = (c) => D(c).cascade;
+const sala = (n) => (c) => !!run(c) && run(c).sala >= n && D(c).kind !== 'quit';
+const bigPlay = (n) => (c) => play(c).total >= n;
+const ON = ['fortuna'], PLAY = ['fortunaPlay'];
+
+export default [
+  { id: 'f-round1', name: 'Primera fortuna', desc: 'Supera tu primera ronda de Fortuna', tier: 'bronze', icon: '✺', on: ON, test: won },
+  { id: 'f-guardian', name: 'Cazaguardianes', desc: 'Vence a un guardián en Fortuna', tier: 'bronze', icon: '♜', on: ON, test: (c) => won(c) && !!D(c).guardian },
+  { id: 'f-sala3', name: 'Tercera sala', desc: 'Llega a la sala 3 de Fortuna', tier: 'bronze', icon: '3', on: ON, test: sala(3) },
+  { id: 'f-color', name: 'Vidriera', desc: 'Haz una línea de color: una fila entera de un solo color', tier: 'bronze', icon: '▤', on: PLAY, test: (c) => play(c).play.color },
+  { id: 'f-spin', name: 'Último giro', desc: 'Haz una jugada con giro final', tier: 'bronze', icon: '↻', on: PLAY, test: (c) => play(c).play.spin },
+  { id: 'f-10k', name: 'Diez mil', desc: 'Una sola jugada de 10.000 puntos en Fortuna', tier: 'bronze', icon: '×', on: PLAY, test: bigPlay(10000) },
+  { id: 'f-trim', name: 'Bolsa ligera', desc: 'Deja tu bolsa en 22 piezas o menos', tier: 'bronze', icon: '−', on: ON, test: (c) => !!run(c) && run(c).deck.length <= 22 },
+  { id: 'f-sala5', name: 'Mitad del camino', desc: 'Llega a la sala 5 de Fortuna', tier: 'silver', icon: '5', on: ON, test: sala(5) },
+  { id: 'f-clean', name: 'Tabla rasa', desc: 'Deja el tablero vacío en una jugada de Fortuna', tier: 'silver', icon: '□', on: PLAY, test: (c) => play(c).play.clean },
+  { id: 'f-100k', name: 'Cien mil de golpe', desc: 'Una sola jugada de 100.000 puntos en Fortuna', tier: 'silver', icon: '×', on: PLAY, test: bigPlay(100000) },
+  { id: 'f-rich', name: 'Hucha llena', desc: 'Junta 25 monedas a la vez en Fortuna', tier: 'silver', icon: '●', on: ON, test: (c) => !!run(c) && run(c).coins >= 25 },
+  { id: 'f-full', name: 'Coleccionista', desc: 'Llena todos los huecos de talismanes', tier: 'silver', icon: '◆', on: ON, test: (c) => !!run(c) && run(c).talismans.length >= run(c).slots },
+  { id: 'f-mods', name: 'Joyero', desc: 'Ten 6 piezas mejoradas en tu bolsa a la vez', tier: 'silver', icon: '◇', on: ON, test: (c) => !!run(c) && run(c).deck.filter((x) => x.mod).length >= 6 },
+  { id: 'f-legend', name: 'Leyenda', desc: 'Consigue un talismán legendario', tier: 'silver', icon: '♛', on: ON, test: (c) => !!run(c) && run(c).talismans.some((t) => ['corona', 'eco', 'midas', 'vidriero', 'cometa', 'singularidad'].includes(t.id)) },
+  { id: 'f-win', name: 'Fortuna completa', desc: 'Vence a los 8 guardianes de Fortuna', tier: 'gold', icon: '✺', on: ON, test: (c) => !!D(c).final },
+  { id: 'f-win-r3', name: 'Alto riesgo', desc: 'Completa Fortuna con riesgo 3 o más', tier: 'gold', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 3 },
+  { id: 'f-1m', name: 'El millón', desc: 'Una sola jugada de 1.000.000 de puntos en Fortuna', tier: 'gold', icon: '×', on: PLAY, test: bigPlay(1000000) },
+  { id: 'f-endless', name: 'Más allá', desc: 'Llega a la sala 10 de Fortuna (sin fin)', tier: 'gold', icon: '∞', on: ON, test: sala(10) },
+  { id: 'f-win-r5', name: 'Sin red', desc: 'Completa Fortuna con riesgo 5', tier: 'prism', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 5 },
+  { id: 'f-bolsas', name: 'Maestro de la fortuna', desc: 'Completa Fortuna con 3 bolsas distintas', tier: 'prism', icon: '✺', on: ON, test: (c) => Object.keys((D(c).meta || {}).winsByBolsa || {}).length >= 3 },
+];
