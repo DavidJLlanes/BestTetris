@@ -5,8 +5,8 @@
  * versiones tras un git pull y las visitas repetidas casi no piden nada.
  * SHELL lo escribe `npm run build`. Sube CACHE_VERSION al publicar para empezar con una caché limpia.
  */
-const CACHE_VERSION = 'besttris-v72';
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-JHKQTVWX.css", "./dist/boot-GSTXDNJ4.js", "./dist/c-5274TJAP.js", "./dist/c-LW2YHKZT.js", "./dist/solverWorker.js"];
+const CACHE_VERSION = 'besttris-v73';
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-JHKQTVWX.css", "./dist/boot-ZA2RDK7O.js", "./dist/c-DDX5ROV6.js", "./dist/c-7UZWERWC.js", "./dist/solverWorker.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -33,7 +33,9 @@ self.addEventListener('fetch', (e) => {
       .then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; }))));
     return;
   }
-  const key = req.mode === 'navigate' ? './index.html' : req;
+  // Solo la portada del juego se guarda como index.html; abrir otra página (dev.html, un .json…) no la pisa.
+  const isHome = req.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
+  const key = isHome ? './index.html' : req;
   // El resto (la página, el manifiesto): red primero y revalidando, así siempre es la última versión.
   // Sin conexión, la copia guardada.
   e.respondWith(caches.open(CACHE_VERSION).then((cache) => fetch(req, { cache: 'no-cache' })
