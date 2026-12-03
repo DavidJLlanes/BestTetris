@@ -15,7 +15,7 @@ const busy = { on: false };
  * Dos columnas de la misma altura en pantallas anchas (4+6+6+4 canciones y 6+6+8 + restaurar);
  * en el móvil las columnas desaparecen y las tarjetas vuelven a su orden natural.
  */
-const COLUMNS = [['menu', 'calma', 'flujo', 'especiales'], ['energia', 'intensa', 'arcade', 'restore']];
+const COLUMNS = [['menu', 'calma', 'flujo', 'fortuna'], ['energia', 'intensa', 'arcade', 'especiales', 'restore']];
 
 /** Pinta todas las listas y la tarjeta de restaurar. */
 function render() {

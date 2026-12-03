@@ -10,7 +10,7 @@ export const allTracks = () => TRACKS.map(customTrack);
 
 /** Canciones abiertas de una lista (y de un papel, en la de menús). */
 export function poolFor({ list, role = null }) {
-  return allTracks().filter((t) => t.list === list && (!role || t.role === role) && isTrackOpen(t));
+  return allTracks().filter((t) => t.list === list && (role ? t.role === role : !t.solo) && isTrackOpen(t));
 }
 
 export const trackById = (id) => { const t = TRACKS.find((x) => x.id === id); return t ? customTrack(t) : null; };

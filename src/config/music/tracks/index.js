@@ -6,5 +6,6 @@ import energia from './energia.js';
 import intensa from './intensa.js';
 import arcade from './arcade.js';
 import especiales from './especiales.js';
+import fortuna from './fortuna.js';
 
-export const TRACKS = [...menu, ...calma, ...flujo, ...energia, ...intensa, ...arcade, ...especiales];
+export const TRACKS = [...menu, ...calma, ...flujo, ...energia, ...intensa, ...arcade, ...especiales, ...fortuna];

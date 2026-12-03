@@ -1,6 +1,6 @@
 import { app } from '../../app/state.js';
 import { useSongs, songsOn, audioReady } from '../../audio/index.js';
-import { setSongScene, stopSongs } from '../../audio/songs/index.js';
+import { setSongScene, stopSongs, setSongMood } from '../../audio/songs/index.js';
 import { songScene } from './songScene.js';
 
 /**
@@ -14,7 +14,8 @@ export function watchSongs() {
     useSongs(s.musicSource !== 'live');
     if (!songsOn() || !audioReady()) return;
     if (document.hidden) { stopSongs(); return; }
-    const { scene, duck } = songScene();
+    const { scene, duck, mood } = songScene();
+    setSongMood(mood || 'normal');
     setSongScene(scene, { lock: s.songLock, duck });
   };
   setInterval(tick, 400);

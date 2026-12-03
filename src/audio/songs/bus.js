@@ -10,9 +10,14 @@ export function ensureBus() {
   songs.filter.type = 'lowpass';
   songs.filter.frequency.value = 20000;
   songs.filter.Q.value = 0.5;
+  songs.shelf = ctx.createBiquadFilter();
+  songs.shelf.type = 'lowshelf';
+  songs.shelf.frequency.value = 140;
+  songs.shelf.gain.value = 0;
   songs.bus = ctx.createGain();
   songs.bus.gain.value = 1.6; // las canciones están normalizadas: compensa el 0,55 del bus de música
-  songs.filter.connect(songs.bus);
+  songs.filter.connect(songs.shelf);
+  songs.shelf.connect(songs.bus);
   songs.bus.connect(audio.music);
   songs.decks = [makeDeck(ctx, songs.filter), makeDeck(ctx, songs.filter)];
   return true;

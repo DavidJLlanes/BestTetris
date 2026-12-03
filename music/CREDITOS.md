@@ -1,6 +1,6 @@
 # Créditos de la música de BestTris
 
-40 canciones de música electrónica (techno, trance y house) con licencias que permiten usarlas en un juego, también con fines comerciales. Ninguna es NC (no comercial) ni ND (sin obras derivadas).
+46 canciones de música electrónica (techno, trance y house) con licencias que permiten usarlas en un juego, también con fines comerciales. Ninguna es NC (no comercial) ni ND (sin obras derivadas).
 
 - **CC BY 4.0 / CC BY 3.0**: se pueden usar y modificar citando al autor. Por eso cada canción muestra título, artista y licencia en el reproductor de Ajustes y en Ajustes > Música > Créditos.
 - **CC0**: dominio público.
@@ -83,3 +83,16 @@ Las de Kevin MacLeod: «Título» Kevin MacLeod (incompetech.com), Licensed unde
 | 02-art-is-born.mp3 | Art is Born | Abstract Audio (con muestras de «Emergence» de Madam Snowflake) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [ccMixter](https://ccmixter.org/files/Citizen_X0/30318) |
 | 03-here-s-the-keys.mp3 | Here's the Keys | EJG (aka Laerlooper) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [ccMixter](https://ccmixter.org/files/laerlooper/31819) |
 | 04-emerge-in-love.mp3 | Emerge In Love | Alex Beroza (con muestras de «vocals Emerging (tech house mix)» de Magic Moon; «Emerge in Love» de SackJo22) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [ccMixter](https://ccmixter.org/files/AlexBeroza/30239) |
+
+## fortuna/
+
+Música del modo Fortuna. Las tres primeras suenan en las rondas, «Lobby Time» en la sala y la tienda (con un filtro que la apaga), «Club Diver» en la ronda del guardián (con más graves y un 4 % más rápida) y «Voxel Revolution» al completar la partida (recortada a 40 segundos).
+
+| Archivo | Título | Artista | Licencia | Origen |
+|---|---|---|---|---|
+| 01-ethernight-club.mp3 | Ethernight Club | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100002) |
+| 02-laserpack.mp3 | Laserpack | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800018) |
+| 03-raving-energy.mp3 | Raving Energy | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900013) |
+| 04-lobby-time.mp3 | Lobby Time | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600054) |
+| 05-club-diver.mp3 | Club Diver | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200020) |
+| 06-voxel-revolution.mp3 | Voxel Revolution | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000025) |

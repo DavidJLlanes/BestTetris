@@ -13,3 +13,5 @@ export { onSongChange } from './listeners.js';
 export { songPulse } from './pulse.js';
 export { kickSongs } from './gesture.js';
 export { isTrackOpen, allTracks } from './available.js';
+export { setSongMood } from './tone.js';
+export { tapeStop } from './tapeStop.js';

@@ -21,7 +21,7 @@ export function watchFortuna() {
     const out = finishRound(run, result);
     recordMeta(meta, run, out, Math.max(0, run.coins - before));
     saveFortuna();
-    ui.result = { ...out, ...snapshot, run, result };
+    ui.result = { ...out, ...snapshot, run, result, at: Date.now() };
     renderResult(ui.result);
     emit('fortuna', { kind: 'round', run, meta, won: out.won, final: out.final, guardian: c.guardian, game });
   });

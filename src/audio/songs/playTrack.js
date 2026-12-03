@@ -4,6 +4,7 @@ import { ensureBus } from './bus.js';
 import { fadeDeck } from './fadeDeck.js';
 import { emitSongChange } from './listeners.js';
 import { songUrl } from './songUrl.js';
+import { setRate, moodRate } from './tone.js';
 
 /**
  * Pone una canción en el plato libre y la cruza con la que suena. La anterior se apaga y se
@@ -18,6 +19,7 @@ export function playTrack(track, { fade = CROSSFADE } = {}) {
   songs.track = track;
   next.track = track;
   next.el.src = songUrl(track);
+  setRate(next.el, moodRate()); // el ambiente «jefe» va algo más rápido
   next.el.currentTime = track.start || 0; // las propias empiezan donde acaba su silencio inicial
   next.gain.gain.value = 0;
   next.el.play().catch(() => {});

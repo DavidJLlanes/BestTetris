@@ -10,6 +10,7 @@ export const CUSTOM_GUIDE = {
   intensa: { tip: 'Rápida y potente para los niveles altos, 130-150 BPM. Hard trance o techno duro.', lufs: -14 },
   arcade: { tip: 'Divertida y con mucho gancho, 120-140 BPM. Chiptune, electro o synthwave.', lufs: -14 },
   especiales: { tip: 'Tus favoritas, las que más te emocionen. Cualquier ritmo con energía.', lufs: -14 },
+  fortuna: { tip: 'Rondas: house hipnótico, 115-128 BPM. Tienda: algo relajado. Guardián: intensa, 135-145 BPM. Victoria: corta y alegre.', lufs: -14 },
 };
 
 /** Normas comunes a todas las canciones propias. */

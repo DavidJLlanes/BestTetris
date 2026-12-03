@@ -5,6 +5,8 @@
 export const songs = {
   bus: null,        // filtro + volumen comunes, conectados al bus de música
   filter: null,
+  shelf: null,      // graves (ambiente «jefe»)
+  mood: 'normal',   // ambiente: normal, tienda o jefe (tone.js)
   decks: [],        // [{ el, gain, track }]
   active: 0,        // plato que suena
   track: null,      // canción actual

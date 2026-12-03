@@ -7,6 +7,7 @@ const BY_MODE = {
   sprint: 'energia', ultra: 'energia', dig: 'energia', shadow: 'energia', powers: 'energia',
   master: 'intensa', chaos: 'intensa',
   versus: 'arcade',
+  fortuna: 'fortuna',
 };
 
 export const defaultListFor = (mode) => (mode && mode.arcade ? 'arcade' : BY_MODE[mode && mode.id] || 'flujo');
