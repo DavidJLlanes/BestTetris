@@ -3,7 +3,7 @@ import { getUnlocked, markUnlocked } from '../storage/achievements.js';
 import { getProfile } from '../storage/profile.js';
 import { checkAchievements } from './checkAchievements.js';
 
-const EVENTS = ['score', 'clear', 'perfectClear', 'levelUp', 'hold', 'finish', 'xp', 'journey', 'journeyBuy', 'journeyShare', 'fortuna', 'fortunaPlay'];
+const EVENTS = ['score', 'clear', 'perfectClear', 'levelUp', 'hold', 'finish', 'xp', 'journey', 'journeyBuy', 'journeyShare', 'fortuna', 'fortunaPlay', 'fortunaRuna'];
 const WITHOUT_GAME = ['xp', 'journeyBuy', 'journeyShare', 'fortuna']; // sucesos del jugador, no de una partida
 
 /** Escucha la partida y desbloquea logros; avisa con el evento 'achievement'. */

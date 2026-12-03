@@ -16,10 +16,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="dist/app-DHIXW75B.css">
-  <link rel="modulepreload" href="dist/c-ZFTUT4W5.js">
+  <link rel="stylesheet" href="dist/app-BDZZUT6M.css">
+  <link rel="modulepreload" href="dist/c-ANMJPEAP.js">
   <link rel="modulepreload" href="dist/c-4KTMZGBQ.js">
-  <script type="module" src="dist/boot-TKDRU4MH.js"></script>
+  <script type="module" src="dist/boot-MCNDWZQ6.js"></script>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -66,6 +66,7 @@
         <div class="stat stat-lines"><span>Líneas</span><b id="s-lines">0</b></div>
         <div class="stat stat-time"><span>Tiempo</span><b id="s-time">0:00</b></div>
         <div class="stat stat-best"><span>Récord</span><b id="s-best">—</b></div>
+        <div class="f-tools" id="f-tools" aria-label="Runas y descartes"></div>
       </section>
 
       <div class="board-wrap" id="board-wrap">
@@ -611,8 +612,10 @@
         </header>
         <div class="f-path" id="fs-path" aria-hidden="true"></div>
         <div class="f-rounds" id="fs-rounds"></div>
+        <div class="fs-skip" id="fs-skip" hidden></div>
         <h3 class="f-sub">Tus talismanes <small id="fs-slots"></small></h3>
         <div class="f-mine" id="fs-mine"></div>
+        <h3 class="f-sub">Tus runas <small id="fs-runa-slots"></small></h3><div class="f-runas" id="fs-runas"></div><p class="f-note" id="fs-note"></p>
         <div class="menu">
           <button class="btn primary" id="fs-play" autofocus>Jugar la ronda</button>
           <div class="f-row3">
@@ -649,7 +652,8 @@
           <section class="fh-sec fh-tal"><h3 class="f-sub">Talismanes <button class="btn small ghost fh-reroll" id="fh-reroll"></button></h3><div class="fh-items" id="fh-tal"></div></section>
           <section class="fh-sec"><h3 class="f-sub">Prismas · suben una jugada</h3><div class="fh-items" id="fh-prism"></div></section>
           <section class="fh-sec"><h3 class="f-sub">Taller · cambia tu bolsa</h3><div class="fh-items" id="fh-serv"></div></section>
-          <section class="fh-sec fh-own"><h3 class="f-sub">Tus talismanes <small id="fh-slots"></small></h3><div class="f-mine" id="fh-mine"></div><p class="f-note" id="fh-sell-note"></p></section>
+          <section class="fh-sec"><h3 class="f-sub">Sobres y runas</h3><div class="fh-items" id="fh-packs"></div></section>
+          <section class="fh-sec fh-own"><h3 class="f-sub">Tus talismanes <small id="fh-slots"></small></h3><div class="f-mine" id="fh-mine"></div><p class="f-note" id="fh-sell-note"></p><h3 class="f-sub">Tus runas <small id="fh-runa-slots"></small></h3><div class="f-runas" id="fh-runas"></div></section>
         </div>
         <div class="menu">
           <button class="btn primary" id="fh-next">Siguiente ronda</button>
@@ -659,6 +663,19 @@
             <button class="btn ghost" id="fh-sell" disabled>Vender</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fpack" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <span class="f-back-gap"></span>
+          <div class="f-title"><small id="fp-kicker">Elige 1</small><h2 id="fp-title">Sobre</h2></div>
+          <span class="f-head-side" id="fp-coins"></span>
+        </header>
+        <div class="fp-cards" id="fp-cards"></div>
+        <p class="f-note" id="fp-note"></p>
+        <div class="menu"><button class="btn ghost" id="fp-skip">No quiero ninguna</button></div>
       </div>
     </div>
 
@@ -715,6 +732,9 @@
           <li><b>Tu bolsa.</b> Las piezas salen de tu propia bolsa. En el taller puedes quitar las que no quieras, duplicar las buenas y mejorarlas: cristal, oro, brillo y neón.</li>
           <li><b>Guardianes.</b> Cada tercera ronda hay un guardián que cambia una regla. Vence a los 8 para completar Fortuna.</li>
           <li><b>Monedas.</b> Ganas por ronda superada, por piezas sin usar y 1 de interés por cada 5 que guardes (hasta 5).</li>
+          <li><b>Descartes.</b> En cada ronda puedes tirar 3 piezas que no te sirvan sin gastarlas (tecla D, el clic del stick o el botón de la papelera).</li>
+          <li><b>Runas.</b> Cartas de un solo uso que guardas en 2 huecos. Unas se usan jugando (teclas 1 y 2, botón Vista o tocándolas) y otras entre rondas, sobre tu bolsa y tus monedas.</li>
+          <li><b>Sobres y vales.</b> En la tienda hay sobres: abres uno y te quedas 1 de sus 3 cartas. Y puedes saltarte las rondas 1 y 2 de cada sala a cambio de su vale, sin cobrar la ronda.</li>
         </ol>
         <div class="menu"><button class="btn ghost" data-back>Entendido</button></div>
       </div>

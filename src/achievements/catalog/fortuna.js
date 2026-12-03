@@ -9,7 +9,8 @@ const won = (c) => D(c).kind === 'round' && D(c).won;
 const play = (c) => D(c).cascade;
 const sala = (n) => (c) => !!run(c) && run(c).sala >= n && D(c).kind !== 'quit';
 const bigPlay = (n) => (c) => play(c).total >= n;
-const ON = ['fortuna'], PLAY = ['fortunaPlay'];
+const ON = ['fortuna'], PLAY = ['fortunaPlay'], RUNA = ['fortuna', 'fortunaRuna'];
+const kind = (k) => (c) => D(c).kind === k;
 
 export default [
   { id: 'f-round1', name: 'Primera fortuna', desc: 'Supera tu primera ronda de Fortuna', tier: 'bronze', icon: '✺', on: ON, test: won },
@@ -30,6 +31,12 @@ export default [
   { id: 'f-win-r3', name: 'Alto riesgo', desc: 'Completa Fortuna con riesgo 3 o más', tier: 'gold', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 3 },
   { id: 'f-1m', name: 'El millón', desc: 'Una sola jugada de 1.000.000 de puntos en Fortuna', tier: 'gold', icon: '×', on: PLAY, test: bigPlay(1000000) },
   { id: 'f-endless', name: 'Más allá', desc: 'Llega a la sala 10 de Fortuna (sin fin)', tier: 'gold', icon: '∞', on: ON, test: sala(10) },
+  { id: 'f-runa', name: 'Primera runa', desc: 'Usa una runa en Fortuna', tier: 'bronze', icon: 'ᚱ', on: RUNA, test: (c) => kind('runa')(c) || !!D(c).id },
+  { id: 'f-pack', name: 'Sobre sorpresa', desc: 'Quédate una carta de un sobre', tier: 'bronze', icon: '✉', on: ON, test: kind('pack') },
+  { id: 'f-skip', name: 'Atajo', desc: 'Sáltate una ronda a cambio de su vale', tier: 'bronze', icon: '»', on: ON, test: kind('skip') },
+  { id: 'f-skip3', name: 'Con prisa', desc: 'Sáltate 3 rondas en una misma partida', tier: 'silver', icon: '»', on: ON, test: (c) => !!run(c) && (run(c).stats.skips || 0) >= 3 },
+  { id: 'f-runas6', name: 'Runista', desc: 'Usa 6 runas en una misma partida', tier: 'silver', icon: 'ᚱ', on: RUNA, test: (c) => !!run(c) && (run(c).stats.runas || 0) >= 6 },
+  { id: 'f-steady', name: 'Pulso firme', desc: 'Vence a un guardián sin descartar ninguna pieza', tier: 'silver', icon: '✋', on: ON, test: (c) => won(c) && !!D(c).guardian && !!D(c).game && D(c).game.custom.discarded === 0 },
   { id: 'f-win-r5', name: 'Sin red', desc: 'Completa Fortuna con riesgo 5', tier: 'prism', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 5 },
   { id: 'f-bolsas', name: 'Maestro de la fortuna', desc: 'Completa Fortuna con 3 bolsas distintas', tier: 'prism', icon: '✺', on: ON, test: (c) => Object.keys((D(c).meta || {}).winsByBolsa || {}).length >= 3 },
 ];

@@ -11,6 +11,9 @@ import { talismanIcon } from '../icons/talismanIcons.js';
 import { coinsHtml, COIN_SVG } from '../coinsHtml.js';
 import { renderMine } from '../renderMine.js';
 import { esc } from '../esc.js';
+import { renderRunas } from '../renderRunas.js';
+import { valeFor } from '../../run/valeFor.js';
+import { valeById } from '../../config/vales.js';
 
 /** Una de las tres rondas de la sala: pasada, la de ahora o por venir. */
 function roundCard(run, i) {
@@ -38,5 +41,10 @@ export function renderSala() {
   $('fs-path').innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i + 1 < run.sala ? 'done' : i + 1 === run.sala ? 'now' : ''}"></i>`).join('');
   $('fs-rounds').innerHTML = [0, 1, 2].map((i) => roundCard(run, i)).join('');
   renderMine($('fs-mine'), run, { slotsEl: $('fs-slots') });
+  renderRunas($('fs-runas'), run, $('fs-runa-slots'));
+  const vid = run.tutorial ? null : valeFor(run), v = vid && valeById(vid), skip = $('fs-skip');
+  skip.hidden = !v;
+  if (v) skip.innerHTML = `<span class="ft-ico" style="--tc:${v.color}">${talismanIcon(v.icon)}</span><span class="fs-skip-text"><small>Sáltate esta ronda y llévate</small><b>${esc(v.name)}</b><small>${esc(v.desc)}</small></span><button class="btn small ghost" id="fs-skip-go">Saltar</button>`;
+  $('fs-note').textContent = '';
   $('fs-play').textContent = run.ronda === 2 ? 'Enfrentarse al guardián' : `Jugar la ronda ${run.ronda + 1}`;
 }

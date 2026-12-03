@@ -16,3 +16,4 @@ export const RARITY_PRICE = { 1: [4, 5], 2: [6, 8], 3: [10, 12] };
 export const RARITY_ODDS = [[1, 0.7], [2, 0.25], [3, 0.05]];
 export const STEP = 0.22; // segundos por paso de la cascada (si no hay canción que marque el ritmo)
 export const MIN_DECK = 10; // la bolsa nunca baja de aquí
+export const DISCARDS = 3; // piezas que puedes tirar en cada ronda sin perderlas

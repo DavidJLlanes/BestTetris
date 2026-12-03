@@ -4,11 +4,13 @@ import { MOD_IDS } from '../config/mods.js';
 import { pickTalismans } from './pickTalismans.js';
 import { talismanPrice } from './talismanPrice.js';
 import { runRandom, runPick } from '../run/runRandom.js';
+import { SOBRES, SOBRE_IDS, RUNA_PRICE } from '../config/sobres.js';
+import { RUNAS } from '../runas/index.js';
 
 /** Prismas: las jugadas de líneas salen el doble que las extra. */
 const PRISM_POOL = [...BY_LINES, ...BY_LINES, ...Object.keys(EXTRA_PLAYS)];
 
-/** Rellena el escaparate: 2 talismanes, 2 prismas distintos y 2 servicios para tu bolsa. */
+/** Rellena el escaparate: 2 talismanes, 2 prismas distintos, 2 servicios, un sobre y una runa suelta. */
 export function rollStock(run, unlocked) {
   const items = pickTalismans(run, 2, unlocked).map((t) => ({ k: 'talisman', id: t.id, price: talismanPrice(run, t) }));
   const prisms = [];
@@ -16,6 +18,9 @@ export function rollStock(run, unlocked) {
   prisms.forEach((play) => items.push({ k: 'prisma', play, price: PRICES.prisma }));
   items.push({ k: 'service', op: runRandom(run) < 0.5 ? 'quitar' : 'duplicar', price: PRICES.quitar });
   items.push({ k: 'service', op: 'mejorar', mod: runPick(run, MOD_IDS), price: PRICES.mejorar });
+  const sobre = runPick(run, SOBRE_IDS);
+  items.push({ k: 'sobre', kind: sobre, price: SOBRES[sobre].price });
+  items.push({ k: 'runa', id: runPick(run, RUNAS).id, price: RUNA_PRICE });
   return items;
 }
 

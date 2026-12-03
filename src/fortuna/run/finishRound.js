@@ -13,6 +13,7 @@ export function finishRound(run, result) {
   run.stats.coins += result.coins;
   const s = run.stats;
   s.plays += result.plays; s.lines += result.lines;
+  s.runas = (s.runas || 0) + (result.runasUsed || 0);
   if (result.bestPlay > s.bestPlay) { s.bestPlay = result.bestPlay; s.bestName = result.bestName; }
   if (!result.won) { run.phase = 'over'; return { won: false, final: false, reward: null }; }
   run.bonusCoins = 0;

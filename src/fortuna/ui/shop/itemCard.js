@@ -6,6 +6,8 @@ import { talismanCard } from '../talismanCard.js';
 import { talismanIcon } from '../icons/talismanIcons.js';
 import { COIN_SVG } from '../coinsHtml.js';
 import { esc } from '../esc.js';
+import { runaCard } from '../runaCard.js';
+import { SOBRES } from '../../config/sobres.js';
 
 const SERVICES = {
   quitar: { name: 'Quitar una pieza', desc: 'Sácala de tu bolsa para siempre', icon: 'rubble', color: '#ff5c7a' },
@@ -25,6 +27,12 @@ const priceBtn = (it, i, coins) => `<button class="btn small fbuy" data-buy="${i
 export function itemCard(it, i, run) {
   const btn = priceBtn(it, i, run.coins);
   if (it.k === 'talisman') return talismanCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
+  if (it.k === 'runa') return runaCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
+  if (it.k === 'sobre') {
+    const s = SOBRES[it.kind];
+    return `<div class="ft fitem sobre" style="--tc:${s.color}"${it.sold ? ' data-sold' : ''}><span class="ft-ico">${talismanIcon(s.icon)}</span>
+      <span class="ft-text"><b class="ft-name">${esc(s.name)}</b><small class="ft-rar">Sobre</small><small class="ft-desc">${esc(s.desc)}</small></span>${btn}</div>`;
+  }
   if (it.k === 'prisma') {
     const lv = run.levels[it.play] || 1, name = (LINE_PLAYS[it.play] || EXTRA_PLAYS[it.play]).name;
     return `<div class="ft fitem prism" style="--tc:#a98bff"${it.sold ? ' data-sold' : ''}><span class="ft-ico">${talismanIcon('gem')}</span>

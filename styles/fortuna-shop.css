@@ -51,3 +51,29 @@ button.fd-card:active { transform: scale(.94); }
 @media (min-width: 700px) { .fc-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { body:not(.is-phone) .fc-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 700px) { .fh-own .f-mine { grid-template-columns: repeat(2, 1fr) !important; } }
+
+/* Runas, sobres y saltar ronda */
+.f-runas { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .f-runas { grid-template-columns: repeat(2, 1fr); } }
+.f-runas .ft.empty:only-child { grid-column: 1 / -1; }
+.frune .ft-ico { border-radius: 50%; box-shadow: 0 0 18px color-mix(in srgb, var(--tc) 35%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent); }
+.ft .fuse { min-width: 64px; font-size: 14px; padding: 8px 10px; background: linear-gradient(135deg, rgba(169, 139, 255, .35), rgba(255, 79, 216, .22)); border-color: rgba(200, 180, 255, .55); }
+.ft .fuse-later { font-size: 11px; color: var(--muted); text-align: right; max-width: 70px; line-height: 1.2; }
+.fitem.sobre .ft-ico { background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 35%, transparent), rgba(255, 255, 255, .04)); }
+.fs-skip { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; text-align: left;
+  background: rgba(255, 255, 255, .035); border: 1px dashed rgba(200, 190, 255, .3); }
+.fs-skip[hidden] { display: none; }
+.fs-skip .ft-ico { width: 44px; height: 44px; }
+.fs-skip-text { display: grid; gap: 1px; min-width: 0; }
+.fs-skip-text small { font-size: 11px; color: var(--muted); }
+.fs-skip-text b { font-size: 14px; }
+.fs-skip .btn { width: auto; padding: 8px 14px; }
+.fp-cards { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .fp-cards { grid-template-columns: repeat(3, 1fr); } .fp-cards .ft { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px 12px; } .fp-cards .ft-ico { width: 64px; height: 64px; } .fp-cards .ft-ico svg { width: 36px; height: 36px; } }
+.fp-cards .ft { animation: fp-in .5s var(--ease-spring) both; }
+.fp-cards .ft:nth-child(2) { animation-delay: .08s; } .fp-cards .ft:nth-child(3) { animation-delay: .16s; }
+@keyframes fp-in { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.92) rotate(-2deg); } }
+.f-back-gap { width: 40px; }
+.is-touch .fp-cards .ft { animation: none; }
+#ov-fpack.overlay { align-items: center; }
+#ov-fpack .fcard { justify-content: center; }

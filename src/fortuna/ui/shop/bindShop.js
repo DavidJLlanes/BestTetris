@@ -14,8 +14,21 @@ import { shopToast } from './shopToast.js';
 import { renderShop } from './renderShop.js';
 import { ui } from '../../flow/state.js';
 import { endTutorial } from '../../tutorial/endTutorial.js';
+import { openPack } from '../../flow/openPack.js';
+import { useRunaShop } from '../../flow/useRunaShop.js';
 
-const REASONS = { coins: 'No te llegan las monedas', slots: 'No te caben más talismanes: vende uno', sold: 'Ya está comprado' };
+const REASONS = { coins: 'No te llegan las monedas', slots: 'No te caben más talismanes: vende uno', runas: 'No te caben más runas: usa una', sold: 'Ya está comprado' };
+const RUNA_WHY = { round: 'Esta runa se usa jugando la ronda', useless: 'Ahora no tendría efecto' };
+
+/** Usa una runa entre rondas (sala o tienda). Devuelve true si se usó. */
+export function useRunaHere(run, slot, toast) {
+  const r = useRunaShop(run, slot);
+  if (!r.ok) { playSfx('denied'); toast(RUNA_WHY[r.reason] || 'No se puede'); return false; }
+  playSfx('jUnlock');
+  saveFortuna();
+  emit('fortuna', { kind: 'runa', run, meta: getMeta(), practice: inSandbox() });
+  return true;
+}
 
 /** Después de cada cambio: guardar, avisar a los logros y repintar. */
 function changed(run, kind) {
@@ -43,8 +56,11 @@ export function bindShop() {
       if (!r.ok) { playSfx('denied'); shopToast(REASONS[r.reason] || 'No se puede'); return; }
       playSfx('jBuy');
       changed(run, 'buy');
+      if (it.k === 'sobre') openPack(it.kind);
       return;
     }
+    const ru = e.target.closest('[data-use-runa]');
+    if (ru && run) { if (useRunaHere(run, +ru.dataset.useRuna, shopToast)) renderShop(); return; }
     const slot = e.target.closest('#fh-mine [data-slot]');
     if (slot) { const i = +slot.dataset.slot; ui.sellSlot = ui.sellSlot === i ? null : i; playSfx('ui'); renderShop(); }
   });

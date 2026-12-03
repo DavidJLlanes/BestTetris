@@ -24,7 +24,7 @@ export function previewPlay(g) {
   const play = buildPlay({ board, custom: { ...c, grid, lock, streak: c.streak + 1 } }, rows, null);
   const out = scoreCascade(play, {
     levels: c.run.levels, talismans: structuredClone(c.run.talismans), coins: c.run.coins + c.coins,
-    left: Math.max(0, c.limit - g.stats.pieces - 1), deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, rng: () => 1,
+    left: Math.max(0, c.limit - g.stats.pieces - 1), deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, rng: () => 1, boost: c.boost,
   });
   return { name: out.name, total: out.total };
 }

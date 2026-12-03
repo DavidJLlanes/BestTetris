@@ -21,8 +21,9 @@ export function scoreRound(g, lines, tspin) {
   const left = Math.max(0, c.limit - g.stats.pieces);
   const cascade = scoreCascade(play, {
     levels: c.run.levels, talismans: c.run.talismans, coins: c.run.coins + c.coins, left,
-    deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, rng: g.random,
+    deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, rng: g.random, boost: c.boost,
   });
+  c.boost.x = 1; // el eco rúnico vale para una sola jugada
   c.nth++; c.plays++; c.lines += lines;
   c.coins += cascade.coins;
   c.breaks.push(...cascade.breaks);

@@ -13,7 +13,7 @@ function shuffled(list, random) {
 export function drawCard(g) {
   const c = g.custom;
   if (c.cardQueue.length === g.queue.length + 1) { c.curCard = c.cardQueue.shift(); c.fromHold = false; } // una pieza acaba de salir de la cola
-  if (c.drawn >= c.limit) { c.cardQueue.push(null); return null; }
+  if (c.drawn >= c.limit + (c.extra || 0)) { c.cardQueue.push(null); return null; }
   if (!c.pile.length) c.pile = shuffled(c.run.deck, g.random);
   const card = c.pile.pop();
   c.drawn++;

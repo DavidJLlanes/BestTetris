@@ -8,7 +8,7 @@ import { riskRules } from '../config/risks.js';
 export function roundReward(run, { left = 0, coinsNow = run.coins, bonus = 0 } = {}) {
   const base = run.ronda === 2 && riskRules(run.risk).bossNoReward ? 0 : ROUND_REWARD[run.ronda];
   const pieces = Math.floor(left / PIECES_PER_COIN);
-  const interest = Math.min(INTEREST_MAX, Math.floor(Math.max(0, coinsNow) / INTEREST_EVERY));
+  const interest = Math.min(run.interestMax ?? INTEREST_MAX, Math.floor(Math.max(0, coinsNow) / INTEREST_EVERY));
   const rows = [['Recompensa de la ronda', base], ['Piezas sin usar', pieces], ['Intereses', interest]];
   if (bonus) rows.push(['Talismanes', bonus]);
   return { rows: rows.filter(([, v], i) => i === 0 || v > 0), total: base + pieces + interest + bonus };

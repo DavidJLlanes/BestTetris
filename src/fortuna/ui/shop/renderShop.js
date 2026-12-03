@@ -9,6 +9,7 @@ import { coinsHtml, COIN_SVG } from '../coinsHtml.js';
 import { renderMine } from '../renderMine.js';
 import { itemCard } from './itemCard.js';
 import { ui } from '../../flow/state.js';
+import { renderRunas } from '../renderRunas.js';
 
 /** Escaparate de la tienda, tus talismanes (para vender) y lo que viene después. */
 export function renderShop() {
@@ -21,6 +22,8 @@ export function renderShop() {
   $('fh-tal').innerHTML = items.filter(([it]) => it.k === 'talisman').map(([, h]) => h).join('') || '<p class="f-note">No quedan talismanes nuevos por ahora.</p>';
   $('fh-prism').innerHTML = items.filter(([it]) => it.k === 'prisma').map(([, h]) => h).join('');
   $('fh-serv').innerHTML = items.filter(([it]) => it.k === 'service').map(([, h]) => h).join('');
+  $('fh-packs').innerHTML = items.filter(([it]) => it.k === 'sobre' || it.k === 'runa').map(([, h]) => h).join('');
+  renderRunas($('fh-runas'), run, $('fh-runa-slots'));
   const price = rerollPrice(run);
   $('fh-reroll').innerHTML = `Cambiar ${COIN_SVG}${price}`;
   $('fh-reroll').disabled = run.coins < price;

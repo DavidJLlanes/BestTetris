@@ -16,7 +16,8 @@ export function watchFortuna() {
     if (!run) return;
     const before = run.coins;
     run.talismans = c.run.talismans; // los que crecen guardan lo ganado en la ronda
-    const result = { won: game.won, left: Math.max(0, c.limit - game.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName };
+    run.runas = c.run.runas || []; // las runas gastadas jugando no vuelven
+    const result = { won: game.won, left: Math.max(0, c.limit - game.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName, runasUsed: c.runasUsed, discarded: c.discarded };
     const snapshot = { sala: run.sala, ronda: run.ronda, target: c.target, score: game.score, guardian: c.guardian };
     const out = finishRound(run, result);
     const practice = inSandbox();

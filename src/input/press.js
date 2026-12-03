@@ -7,6 +7,7 @@ import { initAudio } from '../audio/index.js';
 import { requestUndo } from '../app/requestUndo.js';
 import { usePower } from '../modes/powers/usePower.js';
 import { startStar } from '../core/star/startStar.js';
+import { fortunaAction } from '../fortuna/round/fortunaAction.js';
 
 const ROTATIONS = { cw: 1, ccw: -1, r180: 2 };
 
@@ -31,6 +32,7 @@ export function press(act) {
     return;
   }
   if (!canControl()) return;
+  if (g.hooks.fortuna && fortunaAction(g, act)) return; // descartes y runas
   if (act === 'hard') hardDrop(g);
   else if (act === 'hold') holdPiece(g);
   else if (act === 'undo') requestUndo(g);

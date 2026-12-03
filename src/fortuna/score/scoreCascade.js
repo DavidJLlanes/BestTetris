@@ -41,6 +41,8 @@ export function scoreCascade(play, state) {
       steps.push({ kind: 'mod', mod: s.mod, label: `${MODS[s.mod].name}: ${label}${s.breaks ? ' · ¡se rompe!' : ''}`, breaks: !!s.breaks, ...snap(acc) });
     }
   }
+  const boost = state.boost || { x: 1, round: 0 };
+  if (base.pts && boost.round) steps.push({ kind: 'runa', label: applyEffect(acc, { mult: boost.round }), ...snap(acc) });
   const ctx = playContext(play, state);
   owned.forEach(({ t, def }, slot) => {
     if (slot < (state.mute || 0) || !base.pts) return;
@@ -49,6 +51,7 @@ export function scoreCascade(play, state) {
     const label = applyEffect(acc, e);
     if (label) steps.push({ kind: 'talisman', slot, id: def.id, label, ...snap(acc) });
   });
+  if (base.pts && boost.x > 1) steps.push({ kind: 'runa', label: `Eco rúnico: ${applyEffect(acc, { x: boost.x })}`, ...snap(acc) });
   const total = Math.round(acc.pts * acc.mult);
   return { name, steps, pts: acc.pts, mult: Math.round(acc.mult * 100) / 100, total, coins: acc.coins, breaks };
 }

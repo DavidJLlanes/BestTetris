@@ -83,7 +83,7 @@ test('ganar lleva a la tienda, comprar y vender cuadra, y perder acaba la partid
   assert.equal(run.phase, 'shop');
   run.coins = 50;
   const shop = openStock(run, ALL);
-  assert.equal(shop.items.length, 6);
+  assert.equal(shop.items.length, 8);
   const i = shop.items.findIndex((it) => it.k === 'talisman');
   const price = shop.items[i].price;
   assert.ok(buyItem(run, i).ok);
