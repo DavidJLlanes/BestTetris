@@ -19,7 +19,7 @@ export function drawStage(ctx, dpr, mz, t) {
   ctx.save();
   if (sh > 0.2) ctx.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
   drawFrame(ctx, layout, dpr, fx.glow, t);
-  drawCells(ctx, dpr, game, layout, mz.overAt ? Math.min(1, (t - mz.overAt) / 0.9) : 0);
+  drawCells(ctx, dpr, game, layout, mz.overAt && !game.won ? Math.min(1, (t - mz.overAt) / 0.9) : 0);
   drawBands(ctx, layout);
   const hand = drag ? { piece: drag.piece, target: drag.target } : cursor.on && game.tray[cursor.slot] ? { piece: game.tray[cursor.slot], target: cursor.target } : null;
   if (hand && !game.over) drawPreview(ctx, dpr, game, layout, hand.piece, hand.target, t);

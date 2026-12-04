@@ -7,7 +7,7 @@ import { isEmpty } from '../board/isEmpty.js';
 import { linePoints } from '../score/linePoints.js';
 import { comboMult } from '../score/comboMult.js';
 import { dealTray } from '../deal/dealTray.js';
-import { checkOver } from './checkOver.js';
+import { settleEnd } from './settleEnd.js';
 
 /**
  * Coloca la pieza del hueco `slot` con su esquina en (x, y). Devuelve lo ocurrido (para los
@@ -30,10 +30,12 @@ export function playPiece(game, slot, x, y) {
   if (perfect) { gain += SCORE.perfect; game.perfects++; }
   points += gain;
   game.score += points; game.lines += n; game.placed++;
+  if (n >= 2) game.multis = (game.multis || 0) + 1;
+  if (game.budget) game.piecesLeft--;
   game.bestCombo = Math.max(game.bestCombo, game.combo);
   game.tray[slot] = null;
   const refill = game.tray.every((p) => !p);
   if (refill) dealTray(game);
-  checkOver(game);
+  settleEnd(game);
   return { piece, x, y, placed, lines, n, cleared, points, gain, combo: game.combo, perfect, refill };
 }

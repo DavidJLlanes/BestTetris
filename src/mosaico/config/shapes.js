@@ -23,3 +23,16 @@ export const SHAPES = {
 
 /** Formas de la partida libre (en la fase de la ciudad se irán desbloqueando). */
 export const FREE_SET = Object.keys(SHAPES);
+
+/** Formas que se suman en cada barrio de la ciudad (las de antes siguen saliendo). */
+export const SHAPES_BY_BARRIO = [
+  ['uno', 'dos', 'tres', 'codo', 'barra', 'cuadro', 'te', 'jota', 'ele'],
+  ['ese', 'zeta'],
+  ['vara'],
+  ['escuadra'],
+  ['losa'],
+  ['bloque'],
+];
+
+/** Formas que pueden salir en un barrio (0 a 11). */
+export const shapesFor = (barrio) => SHAPES_BY_BARRIO.slice(0, barrio + 1).flat();

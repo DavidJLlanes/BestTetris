@@ -3,21 +3,30 @@ import { $ } from '../../util/dom.js';
 import { initAudio } from '../../audio/index.js';
 import { hideOverlays } from '../../ui/overlays.js';
 import { createGame } from '../core/game/createGame.js';
+import { buildLevel } from '../levels/buildLevel.js';
 import { resetFx } from '../fx/resetFx.js';
+import { resetHud } from '../ui/hud/resetHud.js';
 import { mz } from './state.js';
 
-/** Empieza una partida de Mosaico (por ahora, la partida libre). */
-export function startMosaico(kind = 'free') {
+/** Empieza una partida de Mosaico: la libre o el nivel n de la ciudad. */
+export function startMosaico(kind = 'free', n = mz.levelN) {
   initAudio();
   mz.kind = kind;
-  mz.game = createGame();
-  mz.drag = null; mz.overAt = 0; mz.shown = false;
+  mz.levelN = n;
+  mz.level = kind === 'level' ? buildLevel(n) : null;
+  mz.game = createGame(mz.level || {});
+  mz.drag = null; mz.overAt = 0;
   mz.cursor.slot = 0; mz.cursor.x = 2; mz.cursor.y = 2;
   resetFx();
   hideOverlays();
   app.game = null;
   app.modeId = 'mosaico';
   document.body.classList.add('mosaico-on');
-  $('mosaico').hidden = false;
+  const root = $('mosaico');
+  root.hidden = false;
+  root.classList.toggle('mz-level', kind === 'level');
+  if (mz.level) { root.style.setProperty('--mz-a', mz.level.color); }
+  else root.style.removeProperty('--mz-a');
+  resetHud(mz);
   app.screen = 'mosaico';
 }

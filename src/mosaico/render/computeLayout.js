@@ -28,7 +28,7 @@ export function computeLayout(w, h, size) {
   }
   const side = Math.floor(Math.min((h - PAD * 2) / (1 + (FRAME * 2) / size), w * 0.56));
   const cell = side / size;
-  const colW = Math.min(360, Math.floor((w - side) / 2 - PAD * 2));
+  const colW = Math.min(360, Math.floor((w - side * (1 + (FRAME * 2) / size)) / 2 - PAD * 2));
   const total = side * (1 + (FRAME * 2) / size) + colW * 2 + PAD * 4;
   const x0 = Math.round((w - total) / 2);
   const fr = (side / size) * FRAME;

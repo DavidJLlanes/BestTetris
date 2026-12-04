@@ -30,7 +30,7 @@ export function updateMosaico(dt) {
   if (!layout) return;
   if (mz.cursor.on) cursorTarget(g, mz.cursor);
   drawStage(ctx, dpr, mz, t);
-  renderHud(g, (getMosaico().best[mz.kind] || 0));
+  renderHud(g, mz.kind === 'level' ? ((getMosaico().levelBest || {})[mz.levelN] || 0) : (getMosaico().best.free || 0));
   keyHint();
   if (playing && g.over && mz.overAt && t > mz.overAt + RESULT_DELAY) finishMosaico();
 }

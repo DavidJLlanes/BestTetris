@@ -16,10 +16,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="dist/app-CWQRUKVU.css">
-  <link rel="modulepreload" href="dist/c-KHJLQMPZ.js">
-  <link rel="modulepreload" href="dist/c-QBFQIJ6M.js">
-  <script type="module" src="dist/boot-TPQEZPFB.js"></script>
+  <link rel="stylesheet" href="dist/app-PMLISRRF.css">
+  <link rel="modulepreload" href="dist/c-WRROH7YA.js">
+  <link rel="modulepreload" href="dist/c-QGMNSVNB.js">
+  <script type="module" src="dist/boot-H6EXDX4Z.js"></script>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -580,6 +580,8 @@
         <div class="mz-stat mz-best"><small>Récord</small><b id="mz-best">0</b></div>
         <div class="mz-stat mz-score"><small>Puntos</small><b id="mz-score">0</b></div>
         <div class="mz-stat mz-lines"><small>Líneas</small><b id="mz-lines">0</b></div>
+        <div class="mz-goal" id="mz-goal"></div>
+        <div class="mz-stat mz-pieces"><small>Piezas</small><b id="mz-pieces">0</b><span class="mz-pstars" id="mz-pstars"></span></div>
         <div class="mz-combo" id="mz-combo" aria-live="polite"><b id="mz-combo-n"></b><span class="mz-pips" id="mz-pips"><i></i><i></i><i></i></span></div>
       </div>
       <canvas class="mz-stage" id="mz-stage" aria-label="Tablero de Mosaico"></canvas>
@@ -589,21 +591,64 @@
     <div class="overlay fx" id="ov-mosaico" hidden>
       <div class="card fcard mzcard">
         <header class="f-head">
-          <button class="f-back" data-back aria-label="Volver al menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="f-title"><small>Coloca, encaja e ilumina</small><h2>Mosaico</h2></div>
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small>Coloca, encaja e ilumina la ciudad</small><h2>Mosaico</h2></div>
           <span class="f-head-side" id="mz-hub-best"></span>
         </header>
-        <section class="mz-free" id="mz-free">
-          <div class="mz-free-art" aria-hidden="true" id="mz-free-art"></div>
-          <div class="mz-free-text"><small>Partida libre</small><b>Sin límite de piezas</b><p>Arrastra las piezas al tablero y llena filas y columnas. La partida acaba cuando ninguna cabe.</p></div>
-          <button class="btn primary" id="mz-free-go" autofocus>Jugar</button>
-        </section>
-        <h3 class="f-sub">Cómo se juega</h3>
+        <div class="mz-hub">
+          <div class="mz-hub-side">
+            <section class="mz-barrio" id="mz-barrio">
+              <div class="mz-sky-wrap" id="mz-sky"></div>
+              <div class="mz-barrio-info">
+                <button class="mz-bnav" id="mz-bprev" aria-label="Barrio anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="mz-btext"><small id="mz-bkicker"></small><b id="mz-bname"></b><span id="mz-bline"></span></div>
+                <button class="mz-bnav" id="mz-bnext" aria-label="Barrio siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <div class="mz-bprog"><span class="mz-bstars" id="mz-bstars"></span><i class="mz-bbar" id="mz-bbar"><em></em></i></div>
+            </section>
+            <div class="mz-hub-links">
+              <button class="mz-free" id="mz-free-go"><span class="mz-free-art" aria-hidden="true" id="mz-free-art"></span><span class="mz-free-text"><small>Partida libre</small><b>Sin límite</b><span id="mz-free-best"></span></span></button>
+              <button class="btn ghost" id="mz-howto">Cómo se juega</button>
+            </div>
+          </div>
+          <div class="mz-levels" id="mz-levels" aria-label="Niveles del barrio"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-mlevel" hidden>
+      <div class="card fcard mzlevel">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="ml-kicker"></small><h2 id="ml-title"></h2></div>
+          <span class="f-head-side" id="ml-best"></span>
+        </header>
+        <div class="ml-body">
+          <div class="ml-board" id="ml-board" aria-hidden="true"></div>
+          <div class="ml-info">
+            <h3 class="f-sub">Objetivo</h3>
+            <ul class="ml-goals" id="ml-goals"></ul>
+            <div class="ml-facts" id="ml-facts"></div>
+            <p class="ml-starsrule" id="ml-starsrule"></p>
+          </div>
+        </div>
+        <div class="menu"><button class="btn primary" id="ml-go" autofocus>Jugar</button></div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-mhowto" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small>En un minuto</small><h2>Cómo se juega</h2></div>
+          <span class="f-head-side"></span>
+        </header>
         <ol class="f-howto mz-rules">
           <li><b>Arrastra</b> una pieza de la bandeja al tablero. No hay caída ni reloj: piensa lo que quieras.</li>
           <li><b>Filas y columnas</b> completas se limpian, y varias a la vez valen mucho más.</li>
           <li><b>Combo:</b> limpiar con piezas seguidas multiplica los puntos. Se pierde tras 3 piezas sin limpiar.</li>
-          <li><b>Tablero limpio:</b> déjalo vacío para un premio enorme.</li>
+          <li><b>Niveles:</b> cada nivel te da unas piezas y un objetivo. Cúmplelo antes de que se acaben. Cuantas más piezas te sobren, más estrellas (hasta 3).</li>
+          <li><b>Barrios:</b> la Ciudad Neón tiene 12 barrios de 25 niveles. El último de cada barrio es su jefe, y al superarlo se abre el siguiente.</li>
           <li><b>Sin sitio:</b> si ninguna pieza de la bandeja cabe, se acaba. Una pieza apagada es una que ya no cabe.</li>
           <li class="mz-only-keys"><b>Teclado y mando:</b> flechas o cruceta mueven la pieza, Q/E o LB/RB la cambian, Espacio o A la colocan.</li>
         </ol>
@@ -626,10 +671,12 @@
       <div class="card fcard mzover">
         <p class="f-kicker" id="mo-kicker">Sin sitio</p>
         <h2 class="fr-title" id="mo-title">Partida libre</h2>
+        <div class="mo-stars" id="mo-stars" hidden></div>
         <div class="mo-score"><small>Puntos</small><b id="mo-score">0</b><span class="mo-best" id="mo-best"></span></div>
         <ul class="fr-rows" id="mo-rows"></ul>
         <div class="menu">
           <button class="btn primary" id="mo-again" autofocus>Otra vez</button>
+          <button class="btn" id="mo-retry" hidden>Repetir</button>
           <button class="btn ghost" id="mo-hub">Volver a Mosaico</button>
         </div>
       </div>

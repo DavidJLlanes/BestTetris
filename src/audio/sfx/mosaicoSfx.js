@@ -29,6 +29,12 @@ export const MOSAICO_SFX = {
     [74, 78, 81, 86, 90, 93].forEach((m, k) => tone(bus, { freq: mtof(m), type: k % 2 ? 'sine' : 'triangle', t: t + k * 0.06, dur: 1.1 - k * 0.08, vol: 0.06, r: 0.8 }));
     noise(bus, { t, dur: 0.8, vol: 0.05, type: 'highpass', freq: 7000 });
   },
+  mWin: (bus, t) => {
+    [62, 66, 69, 74, 78, 81, 86].forEach((m, k) => tone(bus, { freq: mtof(m), type: 'triangle', t: t + k * 0.07, dur: 0.9 - k * 0.06, vol: 0.07, r: 0.6 }));
+    [74, 78, 81].forEach((m) => tone(bus, { freq: mtof(m), type: 'sine', t: t + 0.55, dur: 1.4, vol: 0.05, r: 1.1 }));
+    noise(bus, { t: t + 0.5, dur: 0.9, vol: 0.05, type: 'highpass', freq: 6000 });
+  },
+  mStar: (bus, t, { i = 0 }) => { const f = mtof(at(5 + i * 2)); tone(bus, { freq: f, type: 'triangle', t, dur: 0.5, vol: 0.08, r: 0.4 }); tone(bus, { freq: f * 2, type: 'sine', t, dur: 0.3, vol: 0.04, r: 0.25 }); },
   mOver: (bus, t) => {
     [69, 66, 62, 57].forEach((m, k) => tone(bus, { freq: mtof(m), type: 'triangle', t: t + k * 0.14, dur: 0.45, vol: 0.06, r: 0.35 }));
     tone(bus, { freq: 98, glideTo: 49, type: 'sine', t: t + 0.5, dur: 0.9, vol: 0.12 });

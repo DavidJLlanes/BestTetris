@@ -5,6 +5,7 @@ import { FONT } from '../../config/font.js';
 /** Rótulos de las jugadas: entran con un salto, suben y se desvanecen. */
 export function drawTexts(ctx) {
   for (const s of fx.texts) {
+    if (s.t < 0) continue;
     const k = s.t / FX_TIME.TEXT;
     const pop = k < 0.15 ? 0.6 + (k / 0.15) * 0.55 : k < 0.25 ? 1.15 - ((k - 0.15) / 0.1) * 0.15 : 1;
     const a = k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;

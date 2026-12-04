@@ -48,3 +48,41 @@ test('la bandeja se rellena al gastar las tres piezas y la partida acaba si nada
   playPiece(h, 1, 1, 0);
   assert.equal(h.over, true);
 });
+
+import { buildLevel } from '../../src/mosaico/levels/buildLevel.js';
+import { LEVEL_COUNT } from '../../src/mosaico/config/barrios.js';
+import { starsFor } from '../../src/mosaico/core/level/starsFor.js';
+import { computeLayout } from '../../src/mosaico/render/computeLayout.js';
+
+test('los 300 niveles se construyen, son siempre iguales y no traen líneas llenas', () => {
+  assert.equal(LEVEL_COUNT, 300);
+  for (let n = 1; n <= LEVEL_COUNT; n++) {
+    const L = buildLevel(n);
+    assert.ok(L.pieces > 0 && L.goals.length > 0, `nivel ${n}`);
+    const g = createGame(L);
+    assert.deepEqual(fullLines(g.grid, g.size), { rows: [], cols: [] }, `nivel ${n}`);
+  }
+  assert.equal(JSON.stringify(buildLevel(77)), JSON.stringify(buildLevel(77)));
+});
+
+test('un nivel se gana al cumplir el objetivo y las estrellas dependen de las piezas que sobran', () => {
+  const g = createGame({ seed: 5, pieces: 10, goals: [{ kind: 'lines', need: 1 }] });
+  for (let x = 0; x < 7; x++) g.grid[x] = 'I';
+  g.tray[0] = makePiece('uno');
+  playPiece(g, 0, 7, 0);
+  assert.equal(g.won, true); assert.equal(g.end, 'win');
+  assert.equal(starsFor(g), 3);
+  const h = createGame({ seed: 6, pieces: 1, goals: [{ kind: 'lines', need: 5 }] });
+  h.tray[0] = makePiece('uno');
+  playPiece(h, 0, 0, 0);
+  assert.equal(h.over, true); assert.equal(h.end, 'pieces'); assert.equal(starsFor(h), 0);
+});
+
+test('la pantalla de juego cabe entera en los cuatro tamaños de referencia', () => {
+  for (const [w, h] of [[440, 689], [800, 1102], [1280, 710], [1920, 952]]) for (const size of [8, 9, 10]) {
+    const L = computeLayout(w, h, size), fr = L.cell * 0.35;
+    assert.ok(L.board.x - fr >= 0 && L.board.x + L.board.s + fr <= w, `${w}x${h} ancho`);
+    assert.ok(L.hud.x >= 0 && L.hud.x + L.hud.w <= w, `${w}x${h} marcador`);
+    L.slots.forEach((r) => assert.ok(r.x >= 0 && r.x + r.w <= w + 0.5 && r.y + r.h <= h + 0.5, `${w}x${h} bandeja`));
+  }
+});
