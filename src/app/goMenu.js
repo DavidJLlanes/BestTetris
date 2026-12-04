@@ -3,8 +3,11 @@ import { stopMusic } from '../audio/index.js';
 import { showOverlay } from '../ui/overlays.js';
 import { resetEffects } from '../effects/resetEffects.js';
 import { emit } from './bus.js';
+import { forfeitGame } from './forfeit/forfeitGame.js';
 
+/** Vuelve a la pantalla principal (una ronda de Fortuna a medias cuenta como perdida). */
 export function goMenu() {
+  forfeitGame();
   stopMusic();
   app.screen = 'menu';
   document.body.classList.remove('is-paused', 'is-arcade');

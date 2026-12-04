@@ -16,6 +16,6 @@ export function startRound() {
   run.phase = 'play';
   saveFortuna();
   const mode = run.tutorial ? tutorialRound(makeRoundMode(run)) : makeRoundMode(run);
-  mode.relaunch = startRound; // «otra vez» repite la ronda (la partida guardada no cambia a medias)
+  mode.relaunch = startRound; // en el tutorial, «Reiniciar» repite la ronda; en una partida, reiniciar es perderla (ver app/forfeit)
   startGame(mode);
 }

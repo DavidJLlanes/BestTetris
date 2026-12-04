@@ -17,7 +17,8 @@ import { drawMods, activeModSprite } from '../render/drawMods.js';
 
 /**
  * Convierte la ronda actual de una partida en un modo de juego. Trabaja sobre una copia de la
- * partida (rr): si se sale a medias, la partida guardada no cambia y la ronda empieza de nuevo.
+ * partida (rr): si se cierra la app a medias, la ronda empieza de nuevo; salir o reiniciar desde
+ * la pausa la cuenta como perdida (forfeit).
  */
 export function makeRoundMode(run) {
   const rr = structuredClone(run);
@@ -35,6 +36,7 @@ export function makeRoundMode(run) {
     run: rr, roundGoal: target, limit, guardian,
     ...(rr.daily || rr.seeded ? { seed: (rr.seed + rr.sala * 1009 + rr.ronda * 97) >>> 0 } : {}), // la del día y las retadas: mismas piezas para todos
     overPanel: 'ov-fresult',
+    forfeit: !rr.tutorial, // salir o reiniciar a medias cuenta como ronda perdida (cerrar la app no)
     countdown: 2,
     intro: guardian ? `${guardian.name}: ${guardian.rule}` : `Consigue ${formatNumber(target)} puntos con ${limit} piezas`,
     rules: {

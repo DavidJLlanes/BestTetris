@@ -121,3 +121,13 @@ test('la copia de Clon de un talismán de alquiler sigue siendo de alquiler', as
   assert.ok(runaById('clon').use(run));
   assert.equal(run.talismans[1].stk, 'alquiler');
 });
+
+test('las rondas de Fortuna se pierden al salir a medias; el tutorial no', async () => {
+  const { makeRoundMode } = await import('../../src/fortuna/round/makeRoundMode.js');
+  const { forfeits } = await import('../../src/app/forfeit/forfeits.js');
+  const run = newRun({ seed: 1 });
+  assert.equal(forfeits({ over: false, hooks: makeRoundMode(run) }), true);
+  assert.equal(forfeits({ over: true, hooks: makeRoundMode(run) }), false);
+  run.tutorial = true;
+  assert.equal(forfeits({ over: false, hooks: makeRoundMode(run) }), false);
+});
