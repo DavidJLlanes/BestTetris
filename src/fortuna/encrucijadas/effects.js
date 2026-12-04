@@ -6,6 +6,7 @@ import { RELIQUIAS } from '../reliquias/index.js';
 import { buyRelic } from '../reliquias/buyRelic.js';
 import { talismanById } from '../talismans/index.js';
 import { MIN_DECK } from '../config/balance.js';
+import { noTalismans } from '../run/noTalismans.js';
 
 /** Piezas fáciles de contar: los efectos de las encrucijadas, cada uno devuelve el texto de lo que pasó. */
 export const runaRoom = (run) => (run.runaSlots || RUNA_SLOTS) - (run.runas || []).length;
@@ -59,7 +60,7 @@ export function loseTalisman(run) {
 }
 
 export function newRelic(run) {
-  const pool = RELIQUIAS.filter((r) => !(run.relics || []).includes(r.id));
+  const pool = RELIQUIAS.filter((r) => !(run.relics || []).includes(r.id) && !(r.id === 'bolsillo' && noTalismans(run)));
   if (!pool.length) return null;
   const r = runPick(run, pool);
   buyRelic(run, r.id);

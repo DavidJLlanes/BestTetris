@@ -5,6 +5,7 @@ import { talismanById } from '../talismans/index.js';
 import { applySeals } from './applySeals.js';
 import { contratoById } from '../config/contratos.js';
 import { roundSummary } from '../contratos/roundSummary.js';
+import { roundRng } from './roundRng.js';
 
 /** Avisa en cuanto se cumple el contrato de la ronda (los de final de ronda se miran al acabar). */
 function checkContract(g, c, left) {
@@ -42,7 +43,7 @@ export function scoreRound(g, lines, tspin) {
   const left = Math.max(0, c.limit - g.stats.pieces);
   const cascade = scoreCascade(play, {
     levels: c.run.levels, talismans: c.run.talismans, coins: c.run.coins + c.coins, left,
-    deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, noMods: c.noMods, rng: g.random, boost: c.boost, ...extraState(c),
+    deckSize: c.run.deck.length, mute: c.mute, noSimple: c.noSimple, noMods: c.noMods, rng: roundRng(g), boost: c.boost, ...extraState(c),
   });
   c.boost.x = 1; // el eco rúnico vale para una sola jugada
   c.nth++; c.plays++; c.lines += lines;

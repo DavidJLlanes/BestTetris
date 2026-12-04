@@ -13,6 +13,7 @@ import { RELIC_PRICE } from '../reliquias/index.js';
 import { SELLO_IDS, SEAL_PRICE } from '../config/sellos.js';
 import { rollEdition } from '../ediciones/rollEdition.js';
 import { rollSticker } from '../pegatinas/rollSticker.js';
+import { noTalismans } from '../run/noTalismans.js';
 import { EDICIONES } from '../config/ediciones.js';
 
 /** Artículo de talismán con su edición y su pegatina (si salen) y su precio (el de alquiler cuesta 1). */
@@ -40,7 +41,7 @@ export function rollStock(run, unlocked) {
   items.push({ k: 'service', op: runRandom(run) < 0.5 ? 'quitar' : 'duplicar', price: PRICES.quitar });
   if (runRandom(run) < 0.35) items.push({ k: 'service', op: 'sellar', seal: runPick(run, SELLO_IDS), price: SEAL_PRICE });
   else items.push({ k: 'service', op: 'mejorar', mod: runPick(run, MOD_IDS), price: PRICES.mejorar });
-  const sobre = runPick(run, SOBRE_POOL);
+  const sobre = runPick(run, noTalismans(run) ? SOBRE_POOL.filter((k) => k !== 'talismanes') : SOBRE_POOL);
   items.push({ k: 'sobre', kind: sobre, price: SOBRES[sobre].price });
   items.push({ k: 'runa', id: runPick(run, RUNAS).id, price: RUNA_PRICE });
   const relic = relicOffer(run);

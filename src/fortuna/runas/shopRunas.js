@@ -32,7 +32,7 @@ export default [
     use: (run) => {
       if (!run.talismans.length || usedSlots(run) >= run.slots) return false;
       const t = run.talismans[Math.floor(runRandom(run) * run.talismans.length)];
-      const copy = { id: t.id, v: 0 };
+      const copy = { id: t.id, v: 0, ...(t.stk && t.stk !== 'eterno' ? { stk: t.stk } : {}), ...(t.stk === 'efimero' ? { left: t.left } : {}) }; // la copia de un efímero o de alquiler lo sigue siendo
       const d = talismanById(t.id);
       if (d.onRoundStart) d.onRoundStart(copy);
       run.talismans.push(copy);

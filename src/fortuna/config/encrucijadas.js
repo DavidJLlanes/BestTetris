@@ -2,6 +2,7 @@ import * as fx from '../encrucijadas/effects.js';
 import { EDICIONES } from './ediciones.js';
 import { talismanById } from '../talismans/index.js';
 import { runPick } from '../run/runRandom.js';
+import { noTalismans } from '../run/noTalismans.js';
 
 const PIECE = { I: 'barra', O: 'cuadrado', T: 'T', S: 'S', Z: 'Z', J: 'J', L: 'L' };
 
@@ -14,7 +15,7 @@ export const ENCRUCIJADAS = [
     { label: 'Lanzar 5 monedas', desc: 'Sube un nivel 3 jugadas al azar', can: (r) => r.coins >= 5, go: (r) => { r.coins -= 5; fx.levelUp(r, 3); return 'Tres jugadas suben un nivel.'; } },
     { label: 'Llenar el bolsillo', desc: '+4 monedas', go: (r) => { r.coins += 4; return 'Te llevas 4 monedas del fondo.'; } }] },
   { id: 'pacto', name: 'Pacto en la sombra', desc: 'Una voz ofrece poder a cambio de que la próxima sala sea más dura.', icon: 'eye', color: '#c07bff', opts: [
-    { label: 'Firmar el pacto', desc: '+1 hueco de talismán para siempre; la próxima sala pide ×1,4', go: (r) => { r.slots++; r.curse = { sala: r.sala + 1, x: 1.4 }; return 'Tienes un hueco más. La próxima sala pide ×1,4.'; } },
+    { label: 'Firmar el pacto', desc: '+1 hueco de talismán para siempre; la próxima sala pide ×1,4', can: (r) => !noTalismans(r), go: (r) => { r.slots++; r.curse = { sala: r.sala + 1, x: 1.4 }; return 'Tienes un hueco más. La próxima sala pide ×1,4.'; } },
     { label: 'Un trato pequeño', desc: '+6 monedas; la próxima sala pide ×1,15', go: (r) => { r.coins += 6; r.curse = { sala: r.sala + 1, x: 1.15 }; return '+6 monedas. La próxima sala pide ×1,15.'; } }] },
   { id: 'forja', name: 'La forja', desc: 'Un yunque al rojo vivo y un herrero que no hace preguntas.', icon: 'hammer', color: '#ff7a5c', opts: [
     { label: 'Templar (6 monedas)', desc: 'Un talismán sin edición se vuelve Brillante u Holográfico', can: (r) => r.coins >= 6 && fx.plainEd(r).length > 0, go: (r) => { r.coins -= 6; const t = runPick(r, fx.plainEd(r)); t.ed = runPick(r, ['brillante', 'brillante', 'holo']); return `${talismanById(t.id).name} sale ${EDICIONES[t.ed].name.toLowerCase()}.`; } },

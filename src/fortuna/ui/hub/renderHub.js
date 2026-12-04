@@ -18,12 +18,13 @@ const LIVE = new Set(['intro', 'shop', 'play']);
 /** Tarjeta de la partida en curso (si la hay) para continuarla. */
 function renderContinue(run) {
   const box = $('f-continue');
-  box.hidden = !run || !LIVE.has(run.phase);
+  const won = !!run && run.phase === 'won' && !run.challenge && !run.tutorial; // ganada y sin seguir: aún puede ir sin fin
+  box.hidden = !run || !(LIVE.has(run.phase) || won);
   if (box.hidden) return;
   const b = BOLSAS.find((x) => x.id === run.bolsaId), ch = run.challenge && desafioById(run.challenge);
-  box.innerHTML = `<div><small>${run.daily ? `Fortuna del día en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}` : ch ? `Desafío en curso · ${esc(ch.name)}` : `Partida en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}`}</small>
-    <b>Sala ${run.sala}${run.endless ? ' (sin fin)' : ''} · ${run.ronda === 2 ? 'Guardián' : `Ronda ${run.ronda + 1}`}</b></div>
-    <button class="btn primary" id="f-resume" autofocus>Continuar</button>`;
+  box.innerHTML = `<div><small>${run.daily ? `Fortuna del día en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}` : ch ? `Desafío en curso · ${esc(ch.name)}` : `${won ? 'Partida ganada' : 'Partida en curso'} · ${esc(b ? b.name : '')} · Riesgo ${run.risk}`}</small>
+    <b>${won ? '¡Fortuna completa! Puedes seguir sin fin' : `Sala ${run.sala}${run.endless ? ' (sin fin)' : ''} · ${run.ronda === 2 ? 'Guardián' : `Ronda ${run.ronda + 1}`}`}</b></div>
+    <button class="btn primary" id="f-resume" autofocus>${won ? 'Seguir sin fin' : 'Continuar'}</button>`;
 }
 
 /** Botón de desafíos: cuántos llevas, o qué falta para abrirlos. */
