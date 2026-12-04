@@ -6,6 +6,8 @@ import { createGame } from '../core/game/createGame.js';
 import { buildLevel } from '../levels/buildLevel.js';
 import { resetFx } from '../fx/resetFx.js';
 import { resetHud } from '../ui/hud/resetHud.js';
+import { resetBar } from '../ui/boost/resetBar.js';
+import { setRescue } from './setRescue.js';
 import { mz } from './state.js';
 
 /** Empieza una partida de Mosaico: la libre o el nivel n de la ciudad. */
@@ -15,7 +17,8 @@ export function startMosaico(kind = 'free', n = mz.levelN) {
   mz.levelN = n;
   mz.level = kind === 'level' ? buildLevel(n) : null;
   mz.game = createGame(mz.level || {});
-  mz.drag = null; mz.overAt = 0;
+  setRescue(mz.game, kind);
+  mz.drag = null; mz.overAt = 0; mz.aim = null; mz.bar.on = false;
   mz.cursor.slot = 0; mz.cursor.x = 2; mz.cursor.y = 2;
   resetFx();
   hideOverlays();
@@ -28,5 +31,6 @@ export function startMosaico(kind = 'free', n = mz.levelN) {
   if (mz.level) { root.style.setProperty('--mz-a', mz.level.color); }
   else root.style.removeProperty('--mz-a');
   resetHud(mz);
+  resetBar();
   app.screen = 'mosaico';
 }

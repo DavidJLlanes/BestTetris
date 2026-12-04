@@ -29,6 +29,7 @@ export function buildLevel(n) {
   const level = {
     n, barrio: b, index: i, boss, d, size, goals: task.goals, pieces: task.pieces, gemRate: task.gemRate || 0,
     preset, tiles, intro: plan.intro,
+    spins: plan.intro || d < 0.3 ? 3 : d < 0.6 ? 2 : 1, // giros del nivel
     set: shapesFor(b), mercy: d < 0.25 ? 3 : d < 0.7 ? 2 : 1,
     seed: n * 104729 + 7, color: BARRIOS[b].a,
   };

@@ -16,10 +16,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="dist/app-UNNDIDZD.css">
-  <link rel="modulepreload" href="dist/c-7YNU5FNA.js">
-  <link rel="modulepreload" href="dist/c-QGMNSVNB.js">
-  <script type="module" src="dist/boot-YJAMHGA2.js"></script>
+  <link rel="stylesheet" href="dist/app-DHGLKGF3.css">
+  <link rel="modulepreload" href="dist/c-F2K5HKEL.js">
+  <link rel="modulepreload" href="dist/c-UI3SP6TH.js">
+  <script type="module" src="dist/boot-MXY4NBDT.js"></script>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -585,6 +585,8 @@
         <div class="mz-combo" id="mz-combo" aria-live="polite"><b id="mz-combo-n"></b><span class="mz-pips" id="mz-pips"><i></i><i></i><i></i></span></div>
       </div>
       <canvas class="mz-stage" id="mz-stage" aria-label="Tablero de Mosaico"></canvas>
+      <div class="mz-boost" id="mz-boost" aria-label="Potenciadores"></div>
+      <div class="mz-stuck" id="mz-stuck" role="alert" hidden><p id="mz-stuck-t"></p><button class="btn" id="mz-giveup">Terminar</button></div>
       <p class="mz-keys" id="mz-keys"></p>
     </section>
 
@@ -608,7 +610,10 @@
             </section>
             <div class="mz-hub-links">
               <button class="mz-free" id="mz-free-go"><span class="mz-free-art" aria-hidden="true" id="mz-free-art"></span><span class="mz-free-text"><small>Partida libre</small><b>Sin límite</b><span id="mz-free-best"></span></span></button>
-              <button class="btn ghost" id="mz-howto">Cómo se juega</button>
+              <div class="mz-hub-btns">
+                <button class="btn mz-shop-go" id="mz-shop"><span id="mz-shop-coins"></span>Tienda</button>
+                <button class="btn ghost" id="mz-howto">Cómo se juega</button>
+              </div>
             </div>
           </div>
           <div class="mz-levels" id="mz-levels" aria-label="Niveles del barrio"></div>
@@ -637,6 +642,18 @@
       </div>
     </div>
 
+    <div class="overlay fx" id="ov-mshop" hidden>
+      <div class="card fcard mzshop">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small>Ayudas para los niveles difíciles</small><h2>Tienda</h2></div>
+          <span class="f-head-side" id="msh-coins"></span>
+        </header>
+        <p class="msh-note">Las monedas se ganan jugando: al superar un nivel (más la primera vez y por cada estrella nueva) y en la partida libre. Nunca se compran con dinero.</p>
+        <ul class="msh-list" id="msh-list"></ul>
+      </div>
+    </div>
+
     <div class="overlay fx" id="ov-mhowto" hidden>
       <div class="card fcard">
         <header class="f-head">
@@ -652,8 +669,11 @@
           <li><b>Barrios:</b> la Ciudad Neón tiene 12 barrios de 25 niveles. El último de cada barrio es su jefe, y al superarlo se abre el siguiente.</li>
           <li><b>Obstáculos:</b> gemas (limpia su línea para recogerlas), hielo (una o dos capas), piedra (no se rompe), candados (impiden limpiar su línea hasta que limpies una pegada) y bombas (desactívalas antes de que su cuenta llegue a cero).</li>
           <li><b>Misiones de color:</b> solo cuentan las líneas que completes con una pieza del color pedido. Esas piezas brillan en la bandeja.</li>
-          <li><b>Sin sitio:</b> si ninguna pieza de la bandeja cabe, se acaba. Una pieza apagada es una que ya no cabe.</li>
-          <li class="mz-only-keys"><b>Teclado y mando:</b> flechas o cruceta mueven la pieza, Q/E o LB/RB la cambian, Espacio o A la colocan.</li>
+          <li><b>Giros:</b> toca una pieza de la bandeja (sin arrastrarla) para girarla. Cada nivel da unos pocos giros; en la partida libre se ganan limpiando líneas.</li>
+          <li><b>Potenciadores:</b> martillo, cambio, giros extra, comodín, cohete, deshacer, más piezas y bomba. Se abren al avanzar por la ciudad, la primera vez te regalan dos y luego se compran con monedas en la tienda (o en plena partida, si te llegan).</li>
+          <li><b>Monedas:</b> se ganan al superar niveles (más la primera vez y por cada estrella nueva) y en la partida libre. Nunca se compran con dinero.</li>
+          <li><b>Sin sitio:</b> si ninguna pieza de la bandeja cabe (ni girándola), se acaba, salvo que tengas un potenciador que te saque del apuro. Una pieza apagada es una que ya no cabe.</li>
+          <li class="mz-only-keys"><b>Teclado y mando:</b> flechas o cruceta mueven la pieza, Q/E o LB/RB la cambian, R o Y la giran, Espacio o A la colocan, F o X abren los potenciadores.</li>
         </ol>
       </div>
     </div>

@@ -8,5 +8,7 @@ export const mz = {
   drag: null,        // { slot, piece, x, y, touch, lift, target }
   cursor: { slot: 0, x: 2, y: 2, on: false },
   layout: null,
-  overAt: 0,         // instante en que acabó la partida (para el fundido antes del resultado)
+  overAt: 0,
+  aim: null,         // potenciador con diana esperando casilla: { id, x, y }
+  bar: { on: false, i: 0 }, // barra de potenciadores con foco (teclado y mando)         // instante en que acabó la partida (para el fundido antes del resultado)
 };

@@ -19,9 +19,14 @@ export function drawTray(ctx, dpr, game, layout, drag, cursor) {
     const o = slotOrigin(layout, slot, piece);
     const fits = fitsAnywhere(game.grid, game.size, piece);
     const wanted = fits && game.goals.some((g) => g.kind === 'color' && g.color === piece.color);
-    if (wanted) { ctx.save(); ctx.shadowColor = COLORS[piece.color][0]; ctx.shadowBlur = o.s * 0.9; }
+    ctx.save();
+    if (fx.spin && fx.spin.slot === slot) { // recién girada: llega dando el último cuarto de vuelta
+      const k = 1 - easeOutCubic(Math.min(1, fx.spin.t / FX_TIME.SPIN)), mx = o.x + (piece.w * o.s) / 2, my = o.y + (piece.h * o.s) / 2;
+      ctx.translate(mx, my); ctx.rotate(-k * Math.PI / 2); ctx.translate(-mx, -my);
+    }
+    if (wanted) { ctx.shadowColor = COLORS[piece.color][0]; ctx.shadowBlur = o.s * 0.9; }
     drawPieceAt(ctx, dpr, piece, o.x, o.y, o.s, fits ? 1 : 0.28, fits ? piece.color : 'X');
-    if (wanted) ctx.restore();
+    ctx.restore();
   });
   const b = fx.back;
   if (b && game.tray[b.slot]) {

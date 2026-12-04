@@ -25,7 +25,7 @@ export function renderLevel(n) {
   const intro = L.intro && MECHANICS[L.intro];
   $('ml-intro').hidden = !intro;
   if (intro) $('ml-intro').innerHTML = `<b>Novedad: ${intro.name}</b><span>${intro.intro}</span>`;
-  $('ml-facts').innerHTML = `<span><b>${L.pieces}</b> piezas</span><span><b>${L.size}×${L.size}</b> tablero</span>`;
+  $('ml-facts').innerHTML = `<span><b>${L.pieces}</b> piezas</span><span><b>${L.spins}</b> ${L.spins === 1 ? 'giro' : 'giros'}</span><span><b>${L.size}×${L.size}</b> tablero</span>`;
   const two = Math.ceil(L.pieces * STAR_LEFT[0]), three = Math.ceil(L.pieces * STAR_LEFT[1]);
   $('ml-starsrule').textContent = `Gana con 1 estrella. 2 si te sobran ${two} piezas, 3 si te sobran ${three}.`;
 }

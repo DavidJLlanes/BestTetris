@@ -22,6 +22,7 @@ export function startDrag(slot, x, y, touch) {
   if (!piece) return false;
   if (fx.back && fx.back.slot === slot) fx.back = null;
   mz.drag = { slot, piece, x, y, touch, lift: 0, target: null };
+  mz.cursor.slot = slot; // el botón de girar actúa sobre la última pieza tocada
   mz.cursor.on = false;
   playSfx('mPick');
   vibrate(6);

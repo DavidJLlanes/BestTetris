@@ -2,8 +2,8 @@ import { $ } from '../../util/dom.js';
 import { app } from '../../app/state.js';
 
 const TEXT = {
-  keys: 'Flechas: mover · Q/E: cambiar pieza · Espacio: colocar · Esc: pausa',
-  pad: 'Cruceta: mover · LB/RB: cambiar pieza · A: colocar · Start: pausa',
+  keys: 'Flechas: mover · Q/E: cambiar pieza · R: girar · Espacio: colocar · F: potenciadores · Esc: pausa',
+  pad: 'Cruceta: mover · LB/RB: cambiar pieza · Y: girar · A: colocar · X: potenciadores · Start: pausa',
 };
 
 /** Pista de controles bajo el tablero (solo con teclado o mando; en táctil no hace falta). */

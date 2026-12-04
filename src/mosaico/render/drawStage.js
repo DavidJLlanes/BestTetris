@@ -9,6 +9,7 @@ import { drawShelf } from './drawShelf.js';
 import { drawDragged } from './drawDragged.js';
 import { drawParticles } from './drawParticles.js';
 import { drawTexts } from './drawTexts.js';
+import { drawAim } from './drawAim.js';
 
 /** Un fotograma de Mosaico: tablero (con su temblor), avance de la jugada, bandeja, pieza en la mano y efectos. */
 export function drawStage(ctx, dpr, mz, t) {
@@ -24,10 +25,11 @@ export function drawStage(ctx, dpr, mz, t) {
   drawTiles(ctx, dpr, game, layout, t);
   drawBands(ctx, layout);
   const hand = drag ? { piece: drag.piece, target: drag.target } : cursor.on && game.tray[cursor.slot] ? { piece: game.tray[cursor.slot], target: cursor.target } : null;
-  if (hand && !game.over) drawPreview(ctx, dpr, game, layout, hand.piece, hand.target, t);
+  if (hand && !game.over && !mz.aim) drawPreview(ctx, dpr, game, layout, hand.piece, hand.target, t);
   ctx.restore();
   drawShelf(ctx, layout);
   drawTray(ctx, dpr, game, layout, drag, cursor);
+  drawAim(ctx, game, layout, mz.aim, t);
   drawDragged(ctx, dpr, layout, drag);
   drawParticles(ctx);
   drawTexts(ctx);

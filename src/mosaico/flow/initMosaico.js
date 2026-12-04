@@ -3,6 +3,8 @@ import { bindKeys } from '../input/bindKeys.js';
 import { bindHub } from '../ui/bindHub.js';
 import { bindScreens } from '../ui/bindScreens.js';
 import { bindLevel } from '../ui/level/bindLevel.js';
+import { bindBar } from '../ui/boost/bindBar.js';
+import { bindShop } from '../ui/shop/bindShop.js';
 
 /** Conecta Mosaico: inicio, pantallas de pausa y resultado, dedo, ratón, teclado. */
 export function initMosaico() {
@@ -11,4 +13,6 @@ export function initMosaico() {
   bindLevel();
   bindPointer();
   bindKeys();
+  bindBar();
+  bindShop();
 }

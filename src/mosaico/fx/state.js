@@ -8,4 +8,5 @@ export const fx = {
   shake: 0,          // temblor del tablero (decae solo)
   back: null,        // pieza que vuelve a la bandeja: { piece, slot, x, y, t }
   glow: 0,           // brillo del marco tras una gran jugada
+  spin: null,        // pieza de la bandeja que acaba de girar: { slot, t }
 };
