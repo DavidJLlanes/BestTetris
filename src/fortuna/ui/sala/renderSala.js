@@ -16,17 +16,20 @@ import { valeFor } from '../../run/valeFor.js';
 import { valeById } from '../../config/vales.js';
 import { relicList } from '../relicList.js';
 import { desafioById } from '../../config/desafios.js';
+import { contractFor } from '../../contratos/contractFor.js';
 
 /** Una de las tres rondas de la sala: pasada, la de ahora o por venir. */
 function roundCard(run, i) {
   const gid = i === 2 ? guardianFor(run, run.sala) : null, gd = gid && GUARDIANS[gid];
   const state = i < run.ronda ? 'done' : i === run.ronda ? 'now' : 'next';
   const reward = i === 2 && riskRules(run.risk).bossNoReward ? 0 : ROUND_REWARD[i];
+  const k = contractFor(run, run.sala, i);
   const head = gd ? `<span class="fr-ico" style="--gc:${gd.color}">${talismanIcon(gd.icon)}</span><b>${esc(gd.name)}</b>${gd.grand ? '<em class="fround-grand">Gran guardián</em>' : ''}` : `<b>Ronda ${i + 1}</b>`;
   return `<div class="fround ${state}${gd ? ' boss' : ''}${gd && gd.grand ? ' grand' : ''}" style="${gd ? `--gc:${gd.color}` : ''}">
     ${state === 'now' ? '<em class="fround-tag">Ahora</em>' : state === 'done' ? '<em class="fround-tag">✓</em>' : ''}
     <span class="fround-head">${head}</span>
     ${gd ? `<small class="fround-rule">${esc(gd.rule)}</small>` : ''}
+    ${k && state !== 'done' ? `<small class="fround-contract"><b>Contrato</b> ${esc(k.text(roundTarget(run, run.sala, i)))} · ${COIN_SVG}+${k.reward}</small>` : ''}
     <span class="fround-target"><small>Objetivo</small><b>${formatNumber(roundTarget(run, run.sala, i))}</b></span>
     <span class="fround-meta"><span>${roundPieces(run, gid)} piezas</span><span class="fround-reward">${COIN_SVG}+${reward}</span></span>
   </div>`;

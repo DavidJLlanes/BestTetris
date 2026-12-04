@@ -244,3 +244,6 @@ body:not(.is-touch) .ft.ed-brillante::after, body:not(.is-touch) .ft.ed-holo::af
 .f-seed input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); color: var(--ink); font: 700 15px var(--font); letter-spacing: .08em; text-transform: uppercase; }
 .fr-share { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 14px; border: 1px dashed rgba(159, 239, 255, .45); background: rgba(70, 230, 255, .06); }
 .fr-share span { display: grid; gap: 1px; text-align: left; } .fr-share small { font-size: 11px; color: var(--muted); } .fr-share b { font: 800 18px var(--font); letter-spacing: .08em; color: #9fefff; }
+.fround-contract { display: block; font-size: 11px; line-height: 1.35; color: #ffe7a3; }
+.fround-contract b { margin-right: 4px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #ffd34f; }
+.fround-contract svg { width: 11px; height: 11px; vertical-align: -1px; }

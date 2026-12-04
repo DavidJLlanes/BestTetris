@@ -87,3 +87,11 @@ body.is-fortuna .f-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-con
 body:not(.is-touch) .f-cascade.blaze { animation: fk-blaze .5s ease-in-out infinite alternate; }
 @keyframes fk-blaze { from { box-shadow: 0 0 0 2px rgba(255, 177, 61, .85), 0 0 50px rgba(255, 110, 40, .75), 0 -8px 40px rgba(255, 200, 80, .5); } to { box-shadow: 0 0 0 2px rgba(255, 220, 120, .95), 0 0 76px rgba(255, 90, 30, .95), 0 -16px 62px rgba(255, 210, 90, .7); } }
 .fk-goal { display: block; margin-top: 2px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #ffd9a0; }
+/* Contrato de la ronda: al final de la barra de talismanes; se vuelve dorado al cumplirlo */
+.fcontract { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px; margin-left: auto; border-radius: 10px; font-size: 11px; white-space: nowrap;
+  border: 1px dashed rgba(255, 211, 79, .55); background: rgba(255, 211, 79, .07); color: #ffe7a3; transition: background .3s, border-color .3s, box-shadow .3s; }
+.fcontract small { font-weight: 800; color: #ffd34f; }
+.fcontract.done { border-style: solid; border-color: #ffd34f; background: linear-gradient(135deg, rgba(255, 211, 79, .35), rgba(255, 140, 60, .2)); box-shadow: 0 0 16px rgba(255, 211, 79, .45); animation: fc-done .6s var(--ease-spring); }
+.fcontract.done b::before { content: '✓ '; }
+@keyframes fc-done { 40% { transform: scale(1.15); } }
+.is-phone .fcontract { padding: 0 7px; font-size: 10px; }

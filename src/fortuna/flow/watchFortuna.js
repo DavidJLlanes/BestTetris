@@ -4,6 +4,8 @@ import { finishRound } from '../run/finishRound.js';
 import { recordMeta } from './recordMeta.js';
 import { renderResult } from '../ui/result/renderResult.js';
 import { ui } from './state.js';
+import { contratoById } from '../config/contratos.js';
+import { roundSummary } from '../contratos/roundSummary.js';
 
 /**
  * Al terminar una ronda: la partida guardada recoge lo ganado (monedas, talismanes que crecieron,
@@ -19,6 +21,8 @@ export function watchFortuna() {
     run.runas = c.run.runas || []; // las runas gastadas jugando no vuelven (y las de sellos azules se quedan)
     run.levels = c.run.levels; // los sellos violeta suben jugadas
     const result = { won: game.won, left: Math.max(0, c.limit - game.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName, runasUsed: c.runasUsed, discarded: c.discarded };
+    const k = c.contract && contratoById(c.contract);
+    if (k && game.won && k.met(roundSummary(c, result.left))) result.contract = k.id; // contrato cumplido
     const snapshot = { sala: run.sala, ronda: run.ronda, target: c.target, score: game.score, guardian: c.guardian };
     const out = finishRound(run, result);
     const practice = inSandbox();

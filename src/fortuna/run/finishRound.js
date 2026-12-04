@@ -1,5 +1,6 @@
 import { roundReward } from './roundReward.js';
 import { rollEvent } from '../encrucijadas/rollEvent.js';
+import { contratoById } from '../config/contratos.js';
 import { tickStickers } from '../pegatinas/tickStickers.js';
 import { talismanById } from '../talismans/index.js';
 import { SALAS, MIN_DECK } from '../config/balance.js';
@@ -27,7 +28,10 @@ export function finishRound(run, result) {
   for (const t of run.talismans) if (t.stk === 'eterno') delete t.dead; // los eternos no se rompen
   const broken = run.talismans.filter((t) => t.dead).map((t) => t.id);
   run.talismans = run.talismans.filter((t) => !t.dead); // la Copa de cristal puede romperse
-  const reward = roundReward(run, { left: result.left, coinsNow: run.coins, bonus: run.bonusCoins });
+  const k = result.contract && contratoById(result.contract);
+  run.contractStreak = k ? (run.contractStreak || 0) + 1 : 0;
+  if (k) s.contracts = (s.contracts || 0) + 1;
+  const reward = roundReward(run, { left: result.left, coinsNow: run.coins, bonus: run.bonusCoins, contract: k ? k.reward : 0 });
   run.coins = Math.max(0, run.coins + reward.total); // el alquiler puede dejarte a cero, nunca en negativo
   s.coins += Math.max(0, reward.total);
   s.rounds++;
@@ -36,5 +40,5 @@ export function finishRound(run, result) {
   run.phase = final ? 'won' : 'shop';
   run.shop = null;
   if (run.ronda === 2 && !final && !run.tutorial) rollEvent(run); // tras el guardián, una encrucijada
-  return { won: true, final, reward, broken };
+  return { won: true, final, reward, broken, contract: k ? k.id : null };
 }

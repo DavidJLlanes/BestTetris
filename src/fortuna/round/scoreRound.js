@@ -3,6 +3,16 @@ import { buildPlay } from './buildPlay.js';
 import { scoreCascade } from '../score/scoreCascade.js';
 import { talismanById } from '../talismans/index.js';
 import { applySeals } from './applySeals.js';
+import { contratoById } from '../config/contratos.js';
+import { roundSummary } from '../contratos/roundSummary.js';
+
+/** Avisa en cuanto se cumple el contrato de la ronda (los de final de ronda se miran al acabar). */
+function checkContract(g, c, left) {
+  const k = c.contract && !c.contractDone && contratoById(c.contract);
+  if (!k || k.end || !k.met(roundSummary(c, left))) return;
+  c.contractDone = true;
+  g.emit('fortunaContract', { id: k.id, reward: k.reward });
+}
 
 /** Lo que miran los talismanes de la segunda hornada: descartes, runas, líneas y mejoras. */
 export const extraState = (c) => ({
@@ -36,6 +46,9 @@ export function scoreRound(g, lines, tspin) {
   });
   c.boost.x = 1; // el eco rúnico vale para una sola jugada
   c.nth++; c.plays++; c.lines += lines;
+  c.kinds[play.kind] = (c.kinds[play.kind] || 0) + 1; // para los contratos
+  c.maxStreak = Math.max(c.maxStreak, c.streak);
+  if (play.color) c.colors++;
   c.coins += cascade.coins;
   c.breaks.push(...cascade.breaks);
   applySeals(g, cascade);
@@ -43,5 +56,6 @@ export function scoreRound(g, lines, tspin) {
   c.cascade = { ...cascade, play, at: g.time };
   c.holdT = (cascade.steps.length + 2) * c.step;
   g.emit('fortunaPlay', { cascade: c.cascade, practice: !!c.run.tutorial });
+  checkContract(g, c, left);
   return { points: cascade.total, label: '', combo: c.streak, b2b: false, backToBack: false, comboCount: c.streak };
 }

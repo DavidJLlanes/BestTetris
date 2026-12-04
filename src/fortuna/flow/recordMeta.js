@@ -9,6 +9,7 @@ export function recordMeta(meta, run, out, coinsEarned) {
   meta.bestPlay = Math.max(meta.bestPlay || 0, run.stats.bestPlay);
   meta.coinsTotal = (meta.coinsTotal || 0) + coinsEarned;
   meta.used = [...new Set([...(meta.used || []), ...run.talismans.map((t) => t.id)])]; // colección: talismanes que has llevado
+  if (out.won && out.contract) { meta.contracts = (meta.contracts || 0) + 1; meta.contractKinds = [...new Set([...(meta.contractKinds || []), out.contract])]; }
   if (out.won) out.mastered = addMastery(meta, run); // maestría: rondas ganadas con cada talismán
   if (out.final || !out.won) recordHistory(meta, run, out);
   if (run.daily && (out.final || !out.won)) recordDaily(meta, run, !!(out.final || run.endless));
