@@ -7,6 +7,8 @@ import { createGame, spawn, tick, hardDrop } from '../../src/core/game/index.js'
 import { newRun } from '../../src/fortuna/run/newRun.js';
 import { makeRoundMode } from '../../src/fortuna/round/makeRoundMode.js';
 import { finishRound } from '../../src/fortuna/run/finishRound.js';
+import { fusionsReady } from '../../src/fortuna/shop/fusionsReady.js';
+import { fuseTalismans } from '../../src/fortuna/shop/fuseTalismans.js';
 import { chooseEvent } from '../../src/fortuna/encrucijadas/chooseEvent.js';
 import { encrucijadaById } from '../../src/fortuna/config/encrucijadas.js';
 import { nextRound } from '../../src/fortuna/run/nextRound.js';
@@ -67,6 +69,7 @@ export function playRun(seed, risk = 1, bolsaId = 'clasica', challenge = null) {
     if (!r.won || r.final) return { sala: run.sala, ronda: run.ronda, won: r.final, log, run };
     if (run.event) pickEvent(run);
     shop(run, ALL);
+    for (const f of fusionsReady(run)) fuseTalismans(run, f.id);
     nextRound(run);
   }
   return { sala: run.sala, log, run };

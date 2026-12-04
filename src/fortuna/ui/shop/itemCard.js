@@ -10,6 +10,8 @@ import { runaCard } from '../runaCard.js';
 import { SOBRES } from '../../config/sobres.js';
 import { SELLOS } from '../../config/sellos.js';
 import { relicCard } from '../relicCard.js';
+import { fusionPartner } from '../../shop/fusionsReady.js';
+import { talismanById } from '../../talismans/index.js';
 
 const SERVICES = {
   quitar: { name: 'Quitar una pieza', desc: 'Sácala de tu bolsa para siempre', icon: 'rubble', color: '#ff5c7a' },
@@ -28,7 +30,10 @@ const priceBtn = (it, i, coins) => `<button class="btn small fbuy" data-buy="${i
 /** Tarjeta de un artículo del escaparate con su botón de compra. */
 export function itemCard(it, i, run) {
   const btn = priceBtn(it, i, run.coins);
-  if (it.k === 'talisman') return talismanCard(it.id, { ed: it.ed, stk: it.stk, extra: btn, attrs: it.sold ? 'data-sold' : '' });
+  if (it.k === 'talisman') {
+    const f = !it.sold && fusionPartner(run, it.id), note = f ? `Se funde con tu ${talismanById(f.a === it.id ? f.b : f.a).name} en ${talismanById(f.id).name}` : '';
+    return talismanCard(it.id, { ed: it.ed, stk: it.stk, extra: btn, attrs: it.sold ? 'data-sold' : '', note });
+  }
   if (it.k === 'reliquia') return relicCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
   if (it.k === 'runa') return runaCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
   if (it.k === 'sobre') {

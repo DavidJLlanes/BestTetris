@@ -16,6 +16,8 @@ import { ui } from '../../flow/state.js';
 import { endTutorial } from '../../tutorial/endTutorial.js';
 import { openPack } from '../../flow/openPack.js';
 import { useRunaShop } from '../../flow/useRunaShop.js';
+import { fuseTalismans } from '../../shop/fuseTalismans.js';
+import { talismanById } from '../../talismans/index.js';
 
 const REASONS = { coins: 'No te llegan las monedas', slots: 'No te caben más talismanes: vende uno', runas: 'No te caben más runas: usa una', sold: 'Ya está comprado' };
 const RUNA_WHY = { round: 'Esta runa se usa jugando la ronda', useless: 'Ahora no tendría efecto' };
@@ -57,6 +59,17 @@ export function bindShop() {
       playSfx('jBuy');
       changed(run, 'buy');
       if (it.k === 'sobre') openPack(it.kind);
+      return;
+    }
+    const fu = e.target.closest('[data-fuse]');
+    if (fu && run) {
+      const r = fuseTalismans(run, fu.dataset.fuse);
+      if (!r.ok) { playSfx('denied'); shopToast(REASONS[r.reason] || 'No se puede'); return; }
+      playSfx('jUnlock');
+      shopToast(`¡Fusión! Ahora llevas ${talismanById(r.id).name}`);
+      ui.sellSlot = null;
+      if (!inSandbox()) { const m = getMeta(); m.fused = [...new Set([...(m.fused || []), r.id])]; } // fusiones descubiertas
+      changed(run, 'fuse');
       return;
     }
     const ru = e.target.closest('[data-use-runa]');

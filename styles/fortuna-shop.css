@@ -136,3 +136,22 @@ button.fd-card:active { transform: scale(.94); }
 .fe-badge { width: clamp(44px, 7vh, 72px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font: 900 clamp(18px, 3vh, 30px) var(--font); color: #0b0820; background: radial-gradient(circle at 35% 30%, #fff, var(--tc) 60%); box-shadow: 0 0 24px color-mix(in srgb, var(--tc) 55%, transparent); margin-bottom: 4px; }
 .fe-opt.gamble .fe-badge { background: radial-gradient(circle at 35% 30%, #fff, #ffd34f 60%); }
 .fe-opt:disabled .fe-badge { filter: grayscale(1); }
+/* Fusiones: aviso en el escaparate y botones para fundir en «Tus talismanes» */
+.ft-fnote { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; color: #ffd34f; }
+.ft-fnote::before { content: '⚭ '; }
+.f-fuses { display: grid; gap: 8px; }
+.f-fuses:empty { display: none; }
+.f-fuse { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; text-align: left; color: var(--ink); font: inherit; cursor: pointer;
+  background: linear-gradient(135deg, #2a1a52, #170f33) padding-box, linear-gradient(120deg, var(--tc), #ffd34f, var(--tc)) border-box; border: 2px solid transparent;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--tc) 30%, transparent); animation: ff-glow 2.4s ease-in-out infinite; }
+.f-fuse:disabled { opacity: .5; animation: none; cursor: default; }
+@keyframes ff-glow { 50% { box-shadow: 0 0 36px color-mix(in srgb, var(--tc) 50%, transparent); } }
+.ff-ico { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: var(--tc); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tc) 45%, transparent), rgba(255, 255, 255, .03)); }
+.ff-ico svg { width: 26px; height: 26px; }
+.ff-text { display: grid; gap: 1px; min-width: 0; }
+.ff-text small { font-size: 11px; color: var(--muted); } .ff-text small:first-child { color: #ffd34f; letter-spacing: .04em; }
+.ff-text b { font: 800 16px var(--font); }
+.ff-price { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: #ffe08a; }
+.ff-price svg { width: 16px; height: 16px; }
+.ft[data-rarity="4"] { border-color: transparent; background: linear-gradient(#170f33, #170f33) padding-box, linear-gradient(120deg, var(--tc), #ffd34f, var(--tc)) border-box; }
+.ft[data-rarity="4"] .ft-rar { color: #ffd34f; }

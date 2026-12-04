@@ -11,6 +11,7 @@ import { itemCard } from './itemCard.js';
 import { ui } from '../../flow/state.js';
 import { renderRunas } from '../renderRunas.js';
 import { relicList } from '../relicList.js';
+import { fusionBar } from './fusionBar.js';
 
 /** Escaparate de la tienda, tus talismanes (para vender) y lo que viene después. */
 export function renderShop() {
@@ -35,6 +36,7 @@ export function renderShop() {
   const t = ui.sellSlot != null && talismanById(run.talismans[ui.sellSlot].id);
   $('fh-sell').disabled = !t;
   $('fh-sell').innerHTML = t ? `Vender ${COIN_SVG}${sellPrice(run, t, run.talismans[ui.sellSlot].ed)}` : 'Vender';
+  $('fh-fuse').innerHTML = fusionBar(run);
   $('fh-next').textContent = run.tutorial ? 'Terminar tutorial' : 'Siguiente ronda';
   $('fh-sell-note').textContent = run.talismans.length ? (t ? `${t.name} seleccionado.` : 'Toca un talismán para venderlo. Se aplican de izquierda a derecha.') : '';
 }

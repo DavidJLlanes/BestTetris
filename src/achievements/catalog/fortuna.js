@@ -3,6 +3,9 @@
  * compra, venta…; trae { kind, run, meta, won, final, guardian }) y 'fortunaPlay' (cada jugada,
  * trae { cascade }). Muchos abren talismanes y bolsas nuevas (ver src/fortuna/talismans y config/bolsas).
  */
+import { RECIPES } from '../../fortuna/talismans/fusions.js';
+
+const FUSED = new Set(RECIPES.map((r) => r.id));
 const D = ({ data }) => data;
 const run = (c) => D(c).run;
 const won = (c) => D(c).kind === 'round' && D(c).won;
@@ -59,6 +62,11 @@ export default [
   { id: 'f-eternal', name: 'Para siempre', desc: 'Lleva 2 talismanes eternos a la vez', tier: 'silver', icon: '∞', on: ON, test: (c) => !!run(c) && run(c).talismans.filter((t) => t.stk === 'eterno').length >= 2 },
   { id: 'f-runs50', name: 'Veterano', desc: 'Juega 50 partidas de Fortuna', tier: 'gold', icon: '✺', on: ON, test: (c) => ((D(c).meta || {}).runs || 0) >= 50 },
   { id: 'f-rent', name: 'Inquilino', desc: 'Completa Fortuna llevando un talismán de alquiler', tier: 'gold', icon: '⌂', on: ON, test: (c) => !!D(c).final && run(c).talismans.some((t) => t.stk === 'alquiler') },
+  { id: 'f-fuse', name: 'Aleación', desc: 'Funde dos talismanes en uno en la tienda de Fortuna', tier: 'bronze', icon: '⚭', on: ON, test: kind('fuse') },
+  { id: 'f-fuse2', name: 'Doble forja', desc: 'Haz dos fusiones en la misma partida de Fortuna', tier: 'silver', icon: '⚭', on: ON, test: (c) => kind('fuse')(c) && (run(c).fusions || 0) >= 2 },
+  { id: 'f-fuse5', name: 'Alquimista', desc: 'Descubre 5 fusiones distintas', tier: 'gold', icon: '⚗', on: ON, test: (c) => ((D(c).meta || {}).fused || []).length >= 5 },
+  { id: 'f-fuseall', name: 'Piedra filosofal', desc: 'Descubre las 10 fusiones', tier: 'prism', icon: '⚗', on: ON, test: (c) => ((D(c).meta || {}).fused || []).length >= 10 },
+  { id: 'f-fusewin', name: 'Obra maestra', desc: 'Completa Fortuna llevando un talismán fundido', tier: 'gold', icon: '⚭', on: ON, test: (c) => !!D(c).final && (run(c).talismans || []).some((t) => FUSED.has(t.id)) },
   { id: 'f-event', name: 'Cruce de caminos', desc: 'Toma un camino en una encrucijada de Fortuna', tier: 'bronze', icon: '✣', on: ON, test: (c) => kind('event')(c) && D(c).opt >= 0 },
   { id: 'f-pact', name: 'Firmado', desc: 'Firma el pacto en la sombra', tier: 'silver', icon: '✒', on: ON, test: (c) => kind('event')(c) && D(c).event === 'pacto' && D(c).opt === 0 },
   { id: 'f-gamble', name: 'Cara o cruz', desc: 'Planta cara al ladrón de caminos y gana', tier: 'silver', icon: '⚄', on: ON, test: (c) => kind('event')(c) && !!D(c).gambleWon },
