@@ -19,6 +19,8 @@ import { progressCards } from '../album/progressCards.js';
 import { giveCards } from '../album/giveCards.js';
 import { winDaily } from '../daily/winDaily.js';
 import { mz } from './state.js';
+import { tut } from '../tutorial/tutorialState.js';
+import { endTutorial } from '../tutorial/endTutorial.js';
 
 /** Fin de la partida: guarda récord, estrellas, monedas y contadores, abre potenciadores y enseña el resultado. */
 export function finishMosaico() {
@@ -26,6 +28,7 @@ export function finishMosaico() {
   const s = data.stats;
   s.games = (s.games || 0) + 1; s.lines = (s.lines || 0) + g.lines; s.pieces = (s.pieces || 0) + g.placed;
   s.perfects = (s.perfects || 0) + g.perfects; s.bestCombo = Math.max(s.bestCombo || 0, g.bestCombo);
+  if (tut.on) endTutorial(); // la partida del tutorial terminó (también si se rindió o usó un potenciador)
   let info, cards = 0;
   if (mz.kind === 'level') {
     const stars = starsFor(g), prevBest = (data.levelBest || {})[mz.levelN] || 0, total = totalStars();

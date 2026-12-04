@@ -24,7 +24,7 @@ function effect(game, b, arg) {
     case 'wild': {
       const p = game.tray[arg.slot];
       if (!p || p.shape === 'uno') return null;
-      game.tray[arg.slot] = { ...makePiece('uno'), color: p.color };
+      game.tray[arg.slot] = { ...makePiece('uno'), color: p.color, gem: p.gem >= 0 ? 0 : -1 }; // la gema que traía se queda
       return {};
     }
     case 'undo': {

@@ -11,6 +11,7 @@ import { makePiece } from '../../src/mosaico/core/shapes/makePiece.js';
 import { mosaicoXp } from '../../src/progress/mosaicoXp.js';
 import { buyBoost } from '../../src/mosaico/store/buyBoost.js';
 import { coins } from '../../src/mosaico/store/coins.js';
+import { applyBoost } from '../../src/mosaico/core/boost/applyBoost.js';
 
 test('un progreso importado o de la cuenta no cuela estrellas, niveles, monedas ni textos raros', () => {
   const d = cleanMosaico({
@@ -74,4 +75,12 @@ test('Mosaico da experiencia al perfil (menos si se deshizo) y la tienda no vend
   const before = coins();
   assert.equal(buyBoost('blast'), false); // se abre en el nivel 66
   assert.equal(coins(), before);
+});
+
+test('el comodín conserva la gema de la pieza', () => {
+  const g = createGame({ seed: 2, pieces: 10, goals: [{ kind: 'gems', need: 1 }] });
+  g.tray[0] = { ...makePiece('barra'), gem: 2 };
+  applyBoost(g, 'wild', { slot: 0 });
+  assert.equal(g.tray[0].shape, 'uno');
+  assert.equal(g.tray[0].gem, 0);
 });

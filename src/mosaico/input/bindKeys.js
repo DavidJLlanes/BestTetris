@@ -3,6 +3,7 @@ import { setInput } from '../../input/setInput.js';
 import { mz } from '../flow/state.js';
 import { pauseMosaico } from '../flow/pauseMosaico.js';
 import { spinSlot } from '../flow/spinSlot.js';
+import { giveUp } from '../flow/giveUp.js';
 import { cursorMove, cursorSelect, cursorPlace, cursorPick } from './cursorActions.js';
 import { barToggle, barMove, barUse, aimMove, aimFire, barCancel } from './barActions.js';
 
@@ -29,7 +30,7 @@ function boostKey(c, e) {
 /**
  * Teclado en Mosaico (se adelanta al del juego normal): flechas o WASD mueven la pieza elegida,
  * Q/E, Tab o Z/X la cambian, 1-2-3 eligen hueco, R la gira, Espacio o Intro la colocan, F abre los
- * potenciadores y Esc cancela o pausa.
+ * potenciadores, Esc cancela o pausa y, sin sitio, T termina la partida.
  */
 export function bindKeys() {
   addEventListener('keydown', (e) => {
@@ -38,6 +39,7 @@ export function bindKeys() {
     let done = true;
     if ((mz.aim || mz.bar.on) && !mz.game.over && boostKey(c, e)) done = true;
     else if (c === 'Escape' || c === 'KeyP') pauseMosaico();
+    else if (mz.game.stuck && (c === 'KeyT' || c === 'Backspace')) giveUp(); // sin sitio: terminar (como el botón)
     else if (mz.game.over || mz.drag) done = !!(MOVE[c] || SELECT[c] || PLACE.has(c));
     else if (MOVE[c]) cursorMove(...MOVE[c]);
     else if (SELECT[c] !== undefined) { if (!e.repeat) cursorSelect(e.shiftKey && c === 'Tab' ? -1 : SELECT[c]); }

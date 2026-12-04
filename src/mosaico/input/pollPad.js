@@ -6,6 +6,7 @@ import { pauseMosaico } from '../flow/pauseMosaico.js';
 import { cursorMove, cursorSelect, cursorPlace } from './cursorActions.js';
 import { barToggle, barMove, barUse, aimMove, aimFire, barCancel } from './barActions.js';
 import { spinSlot } from '../flow/spinSlot.js';
+import { giveUp } from '../flow/giveUp.js';
 
 const held = {};
 let rep = 0;
@@ -13,7 +14,7 @@ const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
 /**
  * Mando en Mosaico: cruceta o stick mueven (con repetición), LB/RB cambian de pieza, A coloca,
- * Y gira, X abre los potenciadores (izquierda/derecha y A), B cancela y Start pausa.
+ * Y gira, X abre los potenciadores (izquierda/derecha y A), B cancela (o, sin sitio, termina) y Start pausa.
  */
 export function pollPad(dt, entering = false) {
   const gp = readPad();
@@ -34,7 +35,7 @@ export function pollPad(dt, entering = false) {
     let repeat = false;
     if (moving) { rep += dt; if (rep > MENU_REPEAT.first) { rep -= MENU_REPEAT.next; repeat = true; } } else rep = 0;
     const dirs = Object.keys(DIRS).filter((k) => edge(k) || (repeat && st[k]));
-    if (edge('b')) barCancel();
+    if (edge('b')) { if (!barCancel() && mz.game.stuck) giveUp(); } // B cancela; sin sitio y sin nada que cancelar, termina
     else if (mz.aim) { dirs.forEach((k) => aimMove(...DIRS[k])); if (edge('a')) aimFire(); }
     else if (mz.bar.on) { dirs.forEach((k) => { if (!DIRS[k][1]) barMove(DIRS[k][0]); }); if (edge('a')) barUse(); if (edge('x')) barToggle(); }
     else {
