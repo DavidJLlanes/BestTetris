@@ -33,6 +33,7 @@ export function makeRoundMode(run) {
     fortuna: true,
     achievementCategory: 'fortuna', // sus puntos gigantes no cuentan para los trofeos de puntuación de los demás modos
     run: rr, roundGoal: target, limit, guardian,
+    ...(rr.daily || rr.seeded ? { seed: (rr.seed + rr.sala * 1009 + rr.ronda * 97) >>> 0 } : {}), // la del día y las retadas: mismas piezas para todos
     overPanel: 'ov-fresult',
     countdown: 2,
     intro: guardian ? `${guardian.name}: ${guardian.rule}` : `Consigue ${formatNumber(target)} puntos con ${limit} piezas`,

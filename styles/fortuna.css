@@ -233,3 +233,14 @@ body:not(.is-touch) .ft.ed-brillante::after, body:not(.is-touch) .ft.ed-holo::af
 .fst-run-tal i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; color: var(--tc); background: color-mix(in srgb, var(--tc) 14%, transparent); }
 .fst-run-tal i svg { width: 14px; height: 14px; }
 @media (min-width: 700px) { .fst-run { grid-template-columns: 1fr auto auto; } .fst-run-tal { grid-column: auto; } }
+
+/* Fortuna del día */
+.f-daily { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--bc, #ffd34f) 60%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--bc, #ffd34f) 18%, rgba(10, 6, 30, .7)), rgba(10, 6, 30, .6)); box-shadow: 0 0 24px color-mix(in srgb, var(--bc, #ffd34f) 16%, transparent); }
+.fd-main { display: grid; gap: 2px; min-width: 0; }
+.fd-main small { font-size: 12px; color: var(--muted); } .fd-main small:first-child { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--bc) 70%, #fff); }
+.fd-main b { font: 800 16px var(--font); }
+/* Partida retada y código del final */
+.f-seed { display: flex; gap: 8px; }
+.f-seed input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); color: var(--ink); font: 700 15px var(--font); letter-spacing: .08em; text-transform: uppercase; }
+.fr-share { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 14px; border: 1px dashed rgba(159, 239, 255, .45); background: rgba(70, 230, 255, .06); }
+.fr-share span { display: grid; gap: 1px; text-align: left; } .fr-share small { font-size: 11px; color: var(--muted); } .fr-share b { font: 800 18px var(--font); letter-spacing: .08em; color: #9fefff; }

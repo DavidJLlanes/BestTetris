@@ -3,6 +3,8 @@ import { formatNumber } from '../../../util/formatNumber.js';
 import { GUARDIANS } from '../../config/guardians.js';
 import { COIN_SVG } from '../coinsHtml.js';
 import { esc } from '../esc.js';
+import { runCode } from '../../daily/seedCode.js';
+import { BOLSAS } from '../../config/bolsas.js';
 
 const row = (k, v, i) => `<li style="--d:${0.25 + i * 0.22}s"><span>${esc(k)}</span><b>${v}</b></li>`;
 
@@ -16,6 +18,9 @@ export function renderResult(r) {
   $('fr-kicker').textContent = `Sala ${r.sala} · ${roundName}`;
   $('fr-score').innerHTML = `<b>${formatNumber(r.score)}</b><small>de ${formatNumber(r.target)}</small>`;
   const s = r.run.stats;
+  const end = r.final || !r.won, bi = BOLSAS.findIndex((b) => b.id === r.run.bolsaId);
+  $('fr-share').hidden = !end || !!r.run.tutorial || !!r.run.challenge || bi < 0; // los desafíos y el tutorial no tienen código de reto
+  if (!$('fr-share').hidden) $('fr-code').textContent = runCode(r.run, bi);
   if (r.final) {
     $('fr-title').textContent = '¡Fortuna completa!';
     $('fr-rows').innerHTML = [['Rondas superadas', s.rounds], ['Guardianes vencidos', s.bosses], ['Mejor jugada', formatNumber(s.bestPlay)], ['Monedas ganadas', s.coins]].map(([k, v], i) => row(k, v, i)).join('');

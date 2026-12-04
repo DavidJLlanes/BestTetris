@@ -2,11 +2,14 @@ import { $ } from '../../../util/dom.js';
 import { goMenu } from '../../../app/goMenu.js';
 import { onOpen } from '../../../ui/overlays.js';
 import { playSfx } from '../../../audio/index.js';
-import { getRun, saveFortuna } from '../../run/fortunaStore.js';
+import { getRun, getMeta, saveFortuna } from '../../run/fortunaStore.js';
 import { goEndless } from '../../run/nextRound.js';
 import { openShop } from '../../flow/openShop.js';
 import { openFortuna } from '../../flow/openFortuna.js';
 import { ui } from '../../flow/state.js';
+import { fortunaCard } from '../share/fortunaCard.js';
+import { shareCard } from '../../../share/shareCard.js';
+import { emit } from '../../../app/bus.js';
 
 /** Botones del final de ronda; al abrirse suenan las monedas una a una. */
 export function bindResult() {
@@ -24,4 +27,11 @@ export function bindResult() {
     openShop();
   });
   $('fr-menu').addEventListener('click', goMenu);
+  $('fr-share-go').addEventListener('click', async () => {
+    const r = ui.result;
+    if (!r) return;
+    const canvas = await fortunaCard(r.run, { won: !!(r.final || r.run.endless), code: $('fr-code').textContent });
+    const how = await shareCard(canvas, 'fortuna');
+    if (how !== 'cancelled') emit('fortuna', { kind: 'share', run: r.run, meta: getMeta() });
+  });
 }

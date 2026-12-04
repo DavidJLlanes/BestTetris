@@ -9,6 +9,7 @@ import { pieceSvg } from '../pieceSvg.js';
 import { formatNumber } from '../../../util/formatNumber.js';
 import { esc } from '../esc.js';
 import { ui } from '../../flow/state.js';
+import { renderDaily } from '../daily/renderDaily.js';
 import { DESAFIOS, desafioById } from '../../config/desafios.js';
 import { challengesOpen, CHALLENGES_AT } from '../../unlock/challengesOpen.js';
 
@@ -20,7 +21,7 @@ function renderContinue(run) {
   box.hidden = !run || !LIVE.has(run.phase);
   if (box.hidden) return;
   const b = BOLSAS.find((x) => x.id === run.bolsaId), ch = run.challenge && desafioById(run.challenge);
-  box.innerHTML = `<div><small>${ch ? `Desafío en curso · ${esc(ch.name)}` : `Partida en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}`}</small>
+  box.innerHTML = `<div><small>${run.daily ? `Fortuna del día en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}` : ch ? `Desafío en curso · ${esc(ch.name)}` : `Partida en curso · ${esc(b ? b.name : '')} · Riesgo ${run.risk}`}</small>
     <b>Sala ${run.sala}${run.endless ? ' (sin fin)' : ''} · ${run.ronda === 2 ? 'Guardián' : `Ronda ${run.ronda + 1}`}</b></div>
     <button class="btn primary" id="f-resume" autofocus>Continuar</button>`;
 }
@@ -38,6 +39,7 @@ export function renderHub() {
   const run = getRun(), meta = getMeta();
   renderContinue(run);
   renderChallengeButton(meta);
+  renderDaily(meta);
   if (!bolsaOpen(BOLSAS.find((b) => b.id === ui.bolsa))) ui.bolsa = 'clasica';
   if (!riskOpen(ui.risk, meta)) ui.risk = 1;
   $('f-bolsas').innerHTML = BOLSAS.map((b) => {

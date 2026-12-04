@@ -23,7 +23,7 @@ export function startGame(modeOrId, { quick = false } = {}) {
   const modeId = mode.id;
   app.modeId = modeId;
   app.modeDef = mode;
-  const seed = mode.createRng ? null : newSeed();
+  const seed = mode.createRng ? null : (mode.seed ?? newSeed()); // un modo puede fijar su semilla (Fortuna diaria o con semilla)
   app.game = createGame(mode, { emit: (name, data) => emit(name, { ...data, game: app.game }), rng: seed === null ? null : seededRandom(seed) });
   app.game.seed = seed;
   releaseAll();

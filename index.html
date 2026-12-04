@@ -16,10 +16,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="dist/app-SP6NASNI.css">
-  <link rel="modulepreload" href="dist/c-U6U2PTNG.js">
+  <link rel="stylesheet" href="dist/app-AJNHOL4J.css">
+  <link rel="modulepreload" href="dist/c-UPOINZQH.js">
   <link rel="modulepreload" href="dist/c-WOF4YZ2Y.js">
-  <script type="module" src="dist/boot-QIP6FKQE.js"></script>
+  <script type="module" src="dist/boot-TRRWG7SW.js"></script>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -591,6 +591,7 @@
         <h3 class="f-sub">Riesgo</h3>
         <div class="f-risks" id="f-risks" role="radiogroup" aria-label="Riesgo"></div>
         <p class="f-note" id="f-risk-rule"></p>
+        <section class="f-daily" id="f-daily"></section>
         <div class="f-hub-links"><button class="f-chall-open" id="f-chall"></button><button class="f-chall-open f-stats-open" id="f-stats"></button></div>
         <div class="menu">
           <button class="btn primary" id="f-start">Nueva partida</button>
@@ -636,6 +637,7 @@
         <div class="fr-score" id="fr-score"></div>
         <ul class="fr-rows" id="fr-rows"></ul>
         <p class="f-note" id="fr-note"></p>
+        <div class="fr-share" id="fr-share" hidden><span><small>Reta a alguien con este código</small><b id="fr-code"></b></span><button class="btn small" id="fr-share-go">Compartir</button></div>
         <div class="menu">
           <button class="btn primary" id="fr-next">Ir a la tienda</button>
           <button class="btn ghost" id="fr-menu">Menú</button>
@@ -738,6 +740,9 @@
         </header>
         <p class="f-note">Partidas con reglas fijas, siempre con riesgo 1. Se completan venciendo al guardián de la sala 8.</p>
         <div class="fc-grid" id="fch-grid"></div>
+        <h3 class="f-sub">Partida retada</h3>
+        <form class="f-seed" id="f-seed" autocomplete="off"><input id="f-seed-code" maxlength="10" placeholder="Código, p. ej. K3F9QZ-12" aria-label="Código de reto" spellcheck="false"><button class="btn small" type="submit">Jugar</button></form>
+        <p class="f-note" id="f-seed-note">Juega la misma partida que otra persona: mismas piezas, tienda y guardianes.</p>
         <div class="menu"><button class="btn ghost" data-back>Volver</button></div>
       </div>
     </div>

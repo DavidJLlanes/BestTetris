@@ -1,3 +1,4 @@
+import { bindDaily } from './ui/daily/bindDaily.js';
 import { bindChallenges } from './ui/challenges/bindChallenges.js';
 import { bindHub } from './ui/hub/bindHub.js';
 import { bindSala } from './ui/sala/bindSala.js';
@@ -22,6 +23,7 @@ import { bindPack } from './ui/pack/bindPack.js';
 export function initFortuna() {
   bindHub();
   bindChallenges();
+  bindDaily();
   bindSala();
   bindResult();
   bindShop();

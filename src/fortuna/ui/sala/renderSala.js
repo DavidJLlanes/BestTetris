@@ -38,7 +38,7 @@ export function renderSala() {
   if (!run) return;
   $('fs-title').textContent = `Sala ${run.sala}`;
   const ch = run.challenge && desafioById(run.challenge);
-  $('fs-kicker').textContent = run.endless ? 'Sin fin · cada sala pide más' : ch ? `de ${SALAS} · Desafío: ${ch.name}` : `de ${SALAS} · Riesgo ${run.risk}`;
+  $('fs-kicker').textContent = run.endless ? 'Sin fin · cada sala pide más' : run.daily ? `de ${SALAS} · Fortuna del día · Riesgo ${run.risk}` : ch ? `de ${SALAS} · Desafío: ${ch.name}` : `de ${SALAS} · Riesgo ${run.risk}`;
   $('fs-coins').innerHTML = coinsHtml(run.coins);
   const total = Math.max(SALAS, run.sala);
   $('fs-path').innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i + 1 < run.sala ? 'done' : i + 1 === run.sala ? 'now' : ''}"></i>`).join('');
