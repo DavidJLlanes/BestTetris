@@ -30,8 +30,8 @@ export function levelTask(plan, d, size, b, rng) {
     }
     case 'locks': { const count = 2 + Math.round(d * 4); return withBoss({ goals: [{ kind: 'locks', need: count }], tiles: [{ k: 'lock', count }], pieces: by(count + 2) }); }
     case 'bombs': {
-      const count = 1 + (d > 0.55) + (d > 0.85), timer = 9 + Math.round((1 - d) * 6);
-      return withBoss({ goals: [{ kind: 'bombs', need: count }], tiles: [{ k: 'bomb', count, n: (c) => timer + c * 3 }], pieces: by(count * 1.5 + 2) });
+      const count = 1 + (d > 0.55) + (d > 0.85), timer = 12 + Math.round((1 - d) * 6);
+      return withBoss({ goals: [{ kind: 'bombs', need: count }], tiles: [{ k: 'bomb', count, n: (c) => timer + c * 4 }], pieces: by(count * 1.5 + 2) });
     }
     default: return withBoss({ goals: [{ kind: 'lines', need: L }], tiles: [], pieces: by(L) });
   }

@@ -16,8 +16,8 @@ export function renderLevel(n) {
   const L = buildLevel(n), B = BARRIOS[L.barrio];
   const card = $('ov-mlevel').querySelector('.mzlevel');
   card.style.setProperty('--ba', B.a); card.style.setProperty('--bb', B.b);
-  $('ml-kicker').textContent = `${B.name} · ${L.index + 1} de 25`;
-  $('ml-title').textContent = L.boss ? `Nivel ${n} · Jefe del barrio` : `Nivel ${n}`;
+  $('ml-kicker').textContent = L.boss ? `${B.name} · Jefe del barrio` : `${B.name} · ${L.index + 1} de 25`;
+  $('ml-title').textContent = `Nivel ${n}`;
   const stars = levelStars(n), best = (getMosaico().levelBest || {})[n];
   $('ml-best').innerHTML = stars ? `<span class="mz-stars">${starsHtml(stars)}</span>${best ? `<small>${formatNumber(best)}</small>` : ''}` : '';
   $('ml-board').innerHTML = presetSvg(L.size, L.preset, L.tiles);

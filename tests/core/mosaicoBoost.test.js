@@ -63,3 +63,15 @@ test('monedas: más la primera vez, solo estrellas nuevas al repetir', () => {
   assert.equal(levelCoins({ boss: false }, 1, 3), 3);
   assert.equal(freeCoins(100000), 50);
 });
+
+test('los 300 niveles están calibrados', async () => {
+  const { LEVEL_TUNING } = await import('../../src/mosaico/config/levelTuning.js');
+  const { buildLevel } = await import('../../src/mosaico/levels/buildLevel.js');
+  assert.equal(LEVEL_TUNING.length, 300);
+  for (let n = 1; n <= 300; n++) {
+    const L = buildLevel(n), [pieces, ease] = LEVEL_TUNING[n - 1];
+    assert.equal(L.pieces, pieces); assert.ok(pieces >= 5 && pieces <= 120, `nivel ${n}: ${pieces} piezas`);
+    assert.ok(ease >= 0 && ease <= 5);
+    L.goals.forEach((o) => assert.ok(o.need >= 1));
+  }
+});

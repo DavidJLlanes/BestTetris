@@ -288,3 +288,8 @@ body:not(.is-phone).layout-side .mc-body { grid-template-columns: minmax(0, 1.1f
 .is-phone #ov-mover .fr-rows { gap: 5px; }
 .is-phone #ov-mover .fr-rows li { padding: 6px 12px; font-size: 13px; }
 .is-phone #ov-mover .mo-score { padding-block: 8px; }
+/* ficha de nivel en vertical: el tablero de salida ocupa todo el alto que sobra (sin huecos abajo) */
+:is(.is-phone, .layout-stacked) #ov-mlevel .mzlevel { min-height: 100%; display: flex; flex-direction: column; }
+:is(.is-phone, .layout-stacked) #ov-mlevel .ml-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+:is(.is-phone, .layout-stacked) #ov-mlevel .ml-board { position: relative; flex: 1 1 auto; min-height: 150px; }
+:is(.is-phone, .layout-stacked) #ov-mlevel .ml-board svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); max-height: none; }
