@@ -15,6 +15,7 @@ import { renderShop } from './renderShop.js';
 import { ui } from '../../flow/state.js';
 import { endTutorial } from '../../tutorial/endTutorial.js';
 import { openPack } from '../../flow/openPack.js';
+import { openEvent } from '../../flow/openEvent.js';
 import { useRunaShop } from '../../flow/useRunaShop.js';
 import { fuseTalismans } from '../../shop/fuseTalismans.js';
 import { talismanById } from '../../talismans/index.js';
@@ -97,10 +98,12 @@ export function bindShop() {
     const run = getRun();
     if (!run) return;
     if (inSandbox()) { endTutorial(); return; } // el tutorial acaba en su tienda
+    if (run.phase !== 'shop') return; // la tienda ya se cerró: no se salta una ronda
+    if (run.event) { openEvent(); return; } // la encrucijada se decide antes de seguir
     nextRound(run);
     saveFortuna();
     playSfx('ui');
-    openSala();
+    openSala({ fromShop: true });
   });
   $('fh-back').addEventListener('click', goMenu);
   $('fh-deck').addEventListener('click', () => { ui.service = null; pushOverlay('ov-fdeck'); });

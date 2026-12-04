@@ -69,6 +69,19 @@ export function pushOverlay(id, { layer = false } = {}) {
   stack.push(id);
   reveal(id);
 }
+/** Cambia la pantalla de arriba por otra (volver atrás ya no lleva a la que se ha dejado). */
+export function replaceOverlay(id) {
+  if (stack.length) { const top = stack.pop(); layered.delete(top); lastFocus.delete(top); conceal(top); }
+  lastFocus.delete(id);
+  stack.push(id);
+  reveal(id);
+}
+/** Deja `id` debajo de la pantalla de arriba sin enseñarla: volver atrás llevará a ella. */
+export function stackBelow(id) {
+  if (!stack.length || stack.includes(id)) return;
+  lastFocus.delete(id); // al volver, el foco va a lo principal (Continuar), no a lo último pulsado
+  stack.splice(stack.length - 1, 0, id);
+}
 export function backOverlay() {
   if (stack.length <= 1) return false;
   const top = stack.pop();

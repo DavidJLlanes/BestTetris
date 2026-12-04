@@ -28,8 +28,9 @@ export function renderResult(r) {
   if (r.final) {
     $('fr-title').textContent = '¡Fortuna completa!';
     $('fr-rows').innerHTML = [['Rondas superadas', s.rounds], ['Guardianes vencidos', s.bosses], ['Mejor jugada', formatNumber(s.bestPlay)], ['Monedas ganadas', s.coins]].map(([k, v], i) => row(k, v, i)).join('');
-    $('fr-note').textContent = s.bestName ? `Tu mejor jugada fue ${s.bestName}. Puedes seguir sin fin: cada sala pide más.` : '';
-    $('fr-next').textContent = 'Seguir sin fin';
+    const endless = !r.run.challenge; // un desafío termina aquí (como en el inicio, que no ofrece seguir)
+    $('fr-note').textContent = !endless ? 'Desafío completado.' : s.bestName ? `Tu mejor jugada fue ${s.bestName}. Puedes seguir sin fin: cada sala pide más.` : 'Puedes seguir sin fin: cada sala pide más.';
+    $('fr-next').textContent = endless ? 'Seguir sin fin' : 'Volver a Fortuna';
   } else if (r.won) {
     $('fr-title').textContent = g ? `¡${g.name} vencido!` : '¡Ronda superada!';
     $('fr-rows').innerHTML = [...r.reward.rows.map(([k, v]) => [k, `${COIN_SVG}${v < 0 ? `−${-v}` : `+${v}`}`]), ['Tienes', `${COIN_SVG}${r.run.coins}`]].map(([k, v], i) => row(k, v, i)).join('');
