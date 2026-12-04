@@ -14,7 +14,7 @@ export function takeCard(run, card) {
     run.runas.push(card.id);
   } else if (card.k === 'talisman') {
     if (card.ed !== 'negativa' && usedSlots(run) >= run.slots) return { ok: false, reason: 'slots' };
-    const t = { id: card.id, v: 0, ...(card.ed ? { ed: card.ed } : {}) }, d = talismanById(card.id);
+    const t = { id: card.id, v: 0, ...(card.ed ? { ed: card.ed } : {}), ...(card.stk ? { stk: card.stk } : {}) }, d = talismanById(card.id);
     if (d.onRoundStart) d.onRoundStart(t, run);
     run.talismans.push(t);
   } else if (card.k === 'prisma') run.levels[card.id] = (run.levels[card.id] || 1) + (hasRelic(run, 'lente') ? 2 : 1);

@@ -1,6 +1,7 @@
 import { ROUND_REWARD, PIECES_PER_COIN, INTEREST_EVERY, INTEREST_MAX } from '../config/balance.js';
 import { riskRules } from '../config/risks.js';
 import { countOf } from '../talismans/passive.js';
+import { PEGATINAS } from '../config/pegatinas.js';
 
 /**
  * Monedas por ganar una ronda, desglosadas: recompensa de la ronda, piezas sin usar, intereses por
@@ -15,5 +16,7 @@ export function roundReward(run, { left = 0, coinsNow = run.coins, bonus = 0 } =
   const interest = Math.min(cap, Math.floor(Math.max(0, coinsNow) / every));
   const rows = [['Recompensa de la ronda', base], ['Piezas sin usar', pieces], ['Intereses', interest]];
   if (bonus) rows.push(['Talismanes', bonus]);
-  return { rows: rows.filter(([, v], i) => i === 0 || v > 0), total: base + pieces + interest + bonus };
+  const rent = -PEGATINAS.alquiler.fee * run.talismans.filter((t) => t.stk === 'alquiler' && !t.dead).length;
+  if (rent) rows.push(['Alquiler de talismanes', rent]);
+  return { rows: rows.filter(([, v], i) => i === 0 || v !== 0), total: base + pieces + interest + bonus + rent };
 }

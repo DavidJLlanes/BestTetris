@@ -6,11 +6,11 @@ export const RISKS = [
   { n: 1, name: 'Riesgo 1', rule: 'La partida normal' },
   { n: 2, name: 'Riesgo 2', rule: 'Los guardianes no dan monedas de recompensa' },
   { n: 3, name: 'Riesgo 3', rule: 'Los objetivos suben un 25 %' },
-  { n: 4, name: 'Riesgo 4', rule: '3 piezas menos en cada ronda' },
+  { n: 4, name: 'Riesgo 4', rule: '3 piezas menos en cada ronda, y salen talismanes eternos (no se venden)' },
   { n: 5, name: 'Riesgo 5', rule: 'Las piezas caen más rápido y los talismanes cuestan 1 más' },
-  { n: 6, name: 'Riesgo 6', rule: 'Cada ronda da 1 moneda menos de recompensa' },
+  { n: 6, name: 'Riesgo 6', rule: 'Cada ronda da 1 moneda menos, y salen talismanes efímeros (duran 5 rondas)' },
   { n: 7, name: 'Riesgo 7', rule: 'Un descarte menos en cada ronda' },
-  { n: 8, name: 'Riesgo 8', rule: 'Los guardianes piden un 50 % más de puntos' },
+  { n: 8, name: 'Riesgo 8', rule: 'Los guardianes piden un 50 % más, y salen talismanes de alquiler (pagas 3 por ronda)' },
 ];
 
 /** Reglas efectivas para un riesgo (acumuladas). */

@@ -12,10 +12,15 @@ import { relicOffer } from '../reliquias/relicOffer.js';
 import { RELIC_PRICE } from '../reliquias/index.js';
 import { SELLO_IDS, SEAL_PRICE } from '../config/sellos.js';
 import { rollEdition } from '../ediciones/rollEdition.js';
+import { rollSticker } from '../pegatinas/rollSticker.js';
 import { EDICIONES } from '../config/ediciones.js';
 
-/** Artículo de talismán con su edición (si sale) y su precio. */
-const talItem = (run, t) => { const e = rollEdition(run); return { k: 'talisman', id: t.id, ed: e, price: talismanPrice(run, t) + (e ? EDICIONES[e].price : 0) }; };
+/** Artículo de talismán con su edición y su pegatina (si salen) y su precio (el de alquiler cuesta 1). */
+const talItem = (run, t) => {
+  const e = rollEdition(run), stk = rollSticker(run);
+  const price = stk === 'alquiler' ? 1 : talismanPrice(run, t) + (e ? EDICIONES[e].price : 0);
+  return { k: 'talisman', id: t.id, ed: e, stk, price };
+};
 
 /** Prismas: las jugadas de líneas salen el doble que las extra. */
 const PRISM_POOL = [...BY_LINES, ...BY_LINES, ...Object.keys(EXTRA_PLAYS)];

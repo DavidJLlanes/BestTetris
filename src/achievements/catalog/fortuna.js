@@ -55,6 +55,10 @@ export default [
   { id: 'f-soul', name: 'Alma legendaria', desc: 'Crea un talismán legendario con la runa Alma', tier: 'silver', icon: '♛', on: ON, test: (c) => !!run(c) && (run(c).stats.souls || 0) >= 1 },
   { id: 'f-arcane5', name: 'Hechicero', desc: 'Usa 5 runas arcanas en una misma partida', tier: 'gold', icon: '✧', on: ON, test: (c) => !!run(c) && (run(c).stats.arcane || 0) >= 5 },
   { id: 'f-grand', name: 'Gigantomaquia', desc: 'Vence a un gran guardián', tier: 'gold', icon: '♜', on: ON, test: (c) => won(c) && !!D(c).guardian && ['coloso', 'tormenta', 'vacio', 'corona', 'eclipse'].includes(D(c).guardian) },
+  { id: 'f-runs10', name: 'Habitual', desc: 'Juega 10 partidas de Fortuna', tier: 'bronze', icon: '✺', on: ON, test: (c) => ((D(c).meta || {}).runs || 0) >= 10 },
+  { id: 'f-eternal', name: 'Para siempre', desc: 'Lleva 2 talismanes eternos a la vez', tier: 'silver', icon: '∞', on: ON, test: (c) => !!run(c) && run(c).talismans.filter((t) => t.stk === 'eterno').length >= 2 },
+  { id: 'f-runs50', name: 'Veterano', desc: 'Juega 50 partidas de Fortuna', tier: 'gold', icon: '✺', on: ON, test: (c) => ((D(c).meta || {}).runs || 0) >= 50 },
+  { id: 'f-rent', name: 'Inquilino', desc: 'Completa Fortuna llevando un talismán de alquiler', tier: 'gold', icon: '⌂', on: ON, test: (c) => !!D(c).final && run(c).talismans.some((t) => t.stk === 'alquiler') },
   { id: 'f-win-r5', name: 'Sin red', desc: 'Completa Fortuna con riesgo 5', tier: 'prism', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 5 },
   { id: 'f-bolsas', name: 'Maestro de la fortuna', desc: 'Completa Fortuna con 3 bolsas distintas', tier: 'prism', icon: '✺', on: ON, test: (c) => Object.keys((D(c).meta || {}).winsByBolsa || {}).length >= 3 },
   { id: 'f-win-r8', name: 'Riesgo máximo', desc: 'Completa Fortuna con riesgo 8', tier: 'prism', icon: '⚠', on: ON, test: (c) => !!D(c).final && run(c).risk >= 8 },
@@ -63,4 +67,5 @@ export default [
   { id: 'f-sala15', name: 'Infinito', desc: 'Llega a la sala 15 de Fortuna (sin fin)', tier: 'prism', icon: '∞', on: ON, test: sala(15) },
   { id: 'f-challall', name: 'Sin excusas', desc: 'Completa los 6 desafíos de Fortuna', tier: 'prism', icon: '⚑', on: ON, test: (c) => ((D(c).meta || {}).challenges || []).length >= 6 },
   { id: 'f-grand5', name: 'Matagigantes', desc: 'Vence a los 5 grandes guardianes', tier: 'prism', icon: '♜', on: ON, test: (c) => ['coloso', 'tormenta', 'vacio', 'corona', 'eclipse'].every((g) => ((D(c).meta || {}).beaten || []).includes(g)) },
+  { id: 'f-allbolsas', name: 'Todas las bolsas', desc: 'Completa Fortuna con las 9 bolsas', tier: 'prism', icon: '✺', on: ON, test: (c) => Object.keys((D(c).meta || {}).winsByBolsa || {}).length >= 9 },
 ];

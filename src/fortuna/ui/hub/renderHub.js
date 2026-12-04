@@ -29,6 +29,7 @@ function renderContinue(run) {
 function renderChallengeButton(meta) {
   const open = challengesOpen(meta), done = (meta.challenges || []).length, el = $('f-chall');
   el.classList.toggle('locked', !open);
+  $('f-stats').innerHTML = `<span><b>Récords</b><small>${meta.history && meta.history.length ? `Mejor sala ${meta.bestSala || 0} · ${meta.wins || 0} ${meta.wins === 1 ? 'victoria' : 'victorias'}` : 'Tus partidas y estadísticas'}</small></span><i aria-hidden="true">›</i>`;
   el.innerHTML = `<span><b>Desafíos</b><small>${open ? `Partidas con reglas fijas · ${done} de ${DESAFIOS.length} completados` : `Se abren al llegar a la sala ${CHALLENGES_AT}`}</small></span><i aria-hidden="true">›</i>`;
 }
 

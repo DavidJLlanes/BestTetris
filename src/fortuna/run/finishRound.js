@@ -1,4 +1,5 @@
 import { roundReward } from './roundReward.js';
+import { tickStickers } from '../pegatinas/tickStickers.js';
 import { talismanById } from '../talismans/index.js';
 import { SALAS, MIN_DECK } from '../config/balance.js';
 
@@ -21,11 +22,13 @@ export function finishRound(run, result) {
   if (!result.won) { run.phase = 'over'; return { won: false, final: false, reward: null }; }
   run.bonusCoins = 0;
   for (const t of run.talismans) { const d = talismanById(t.id); if (d && d.onRoundWon) d.onRoundWon(t, run); }
+  tickStickers(run); // los efímeros se gastan (el alquiler lo cobra roundReward)
+  for (const t of run.talismans) if (t.stk === 'eterno') delete t.dead; // los eternos no se rompen
   const broken = run.talismans.filter((t) => t.dead).map((t) => t.id);
   run.talismans = run.talismans.filter((t) => !t.dead); // la Copa de cristal puede romperse
   const reward = roundReward(run, { left: result.left, coinsNow: run.coins, bonus: run.bonusCoins });
-  run.coins += reward.total;
-  s.coins += reward.total;
+  run.coins = Math.max(0, run.coins + reward.total); // el alquiler puede dejarte a cero, nunca en negativo
+  s.coins += Math.max(0, reward.total);
   s.rounds++;
   if (run.ronda === 2) s.bosses++;
   const final = run.ronda === 2 && run.sala === SALAS && !run.endless;

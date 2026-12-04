@@ -1,4 +1,5 @@
 import { RISKS } from '../config/risks.js';
+import { recordHistory } from './recordHistory.js';
 
 /** Apunta en las marcas de Fortuna lo que acaba de pasar en una ronda. */
 export function recordMeta(meta, run, out, coinsEarned) {
@@ -6,6 +7,7 @@ export function recordMeta(meta, run, out, coinsEarned) {
   meta.bestPlay = Math.max(meta.bestPlay || 0, run.stats.bestPlay);
   meta.coinsTotal = (meta.coinsTotal || 0) + coinsEarned;
   meta.used = [...new Set([...(meta.used || []), ...run.talismans.map((t) => t.id)])]; // colección: talismanes que has llevado
+  if (out.final || !out.won) recordHistory(meta, run, out);
   if (out.won && run.ronda === 2 && run.bosses[run.sala]) meta.beaten = [...new Set([...(meta.beaten || []), run.bosses[run.sala]])];
   if (out.final && run.challenge) {
     meta.challenges = [...new Set([...(meta.challenges || []), run.challenge])];

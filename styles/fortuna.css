@@ -200,3 +200,36 @@ body:not(.is-touch) .ft.ed-brillante::after, body:not(.is-touch) .ft.ed-holo::af
 /* Gran guardián: la tarjeta de la ronda arde con su color */
 .fround.grand { border-color: var(--gc); box-shadow: 0 0 0 1px var(--gc), 0 0 26px color-mix(in srgb, var(--gc) 40%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--gc) 24%, rgba(10, 6, 30, .8)), rgba(10, 6, 30, .85)); }
 .fround-grand { display: block; width: fit-content; margin-top: 2px; padding: 1px 7px; border-radius: 99px; font: 800 9px var(--font); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #0b0820; background: var(--gc); }
+/* Pegatinas de riesgo (eterno, efímero, alquiler): siempre a la vista junto al nombre */
+.ft-stk { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; font: 700 9px var(--font); font-style: normal; letter-spacing: .05em; text-transform: uppercase; vertical-align: 2px; color: var(--sk); border: 1px dashed var(--sk); background: color-mix(in srgb, var(--sk) 12%, transparent); }
+
+/* Inicio: desafíos y récords lado a lado */
+.f-hub-links { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.f-stats-open { border-color: rgba(70, 230, 255, .45); background: linear-gradient(135deg, rgba(70, 230, 255, .12), rgba(108, 92, 255, .1)); }
+.f-stats-open b, .f-stats-open i { color: #9fefff; }
+
+/* Récords */
+.fst-tiles { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) { .fst-tiles { grid-template-columns: repeat(4, 1fr); } }
+.fst-tile { display: grid; gap: 2px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); }
+.fst-tile small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.fst-tile b { font: 800 22px var(--font); color: #ffe08a; }
+.fst-grid { display: grid; gap: 12px; }
+@media (min-width: 900px) { body:not(.is-phone) .fst-bolsas { grid-template-columns: repeat(9, 1fr); } }
+.fst-sec { display: grid; gap: 8px; align-content: start; }
+.fst-risks { display: grid; gap: 6px; grid-template-columns: repeat(8, 1fr); }
+.fst-risk, .fst-bolsa { display: grid; justify-items: center; gap: 1px; padding: 6px 4px; border-radius: 12px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .08); opacity: .55; }
+.fst-risk.on, .fst-bolsa.on { opacity: 1; border-color: rgba(255, 224, 138, .5); }
+.fst-risk b { font: 800 15px var(--font); } .fst-risk small, .fst-bolsa small { font: 700 12px var(--font); color: #ffe08a; }
+.fst-bolsas { display: grid; gap: 6px; grid-template-columns: repeat(3, 1fr); }
+.fst-bolsa b { font-size: 12px; color: var(--bc); }
+.fst-uses { flex: none; align-self: center; font: 800 15px var(--font); font-style: normal; color: var(--tc); }
+.fst-hist { display: grid; gap: 6px; }
+.fst-run { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .08); }
+.fst-run.won { border-color: rgba(255, 224, 138, .45); background: linear-gradient(135deg, rgba(255, 211, 79, .1), rgba(255, 255, 255, .02)); }
+.fst-run span { display: grid; gap: 1px; } .fst-run small { font-size: 11px; color: var(--muted); } .fst-run b { font: 800 15px var(--font); }
+.fst-run-play { text-align: right; } .fst-run-play b { color: #ffe08a; }
+.fst-run-tal { grid-column: 1 / -1; display: flex !important; gap: 4px; }
+.fst-run-tal i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; color: var(--tc); background: color-mix(in srgb, var(--tc) 14%, transparent); }
+.fst-run-tal i svg { width: 14px; height: 14px; }
+@media (min-width: 700px) { .fst-run { grid-template-columns: 1fr auto auto; } .fst-run-tal { grid-column: auto; } }

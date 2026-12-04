@@ -74,6 +74,7 @@ export function bindShop() {
     const run = getRun();
     if (!run || ui.sellSlot == null) return;
     const got = sellTalisman(run, ui.sellSlot);
+    if (!got) { playSfx('denied'); shopToast('Los talismanes eternos no se venden'); return; }
     ui.sellSlot = null;
     playSfx('jReward', { i: 2 });
     shopToast(`Vendido por ${got} ${got === 1 ? 'moneda' : 'monedas'}`);

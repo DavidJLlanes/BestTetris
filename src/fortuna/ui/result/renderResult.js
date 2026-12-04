@@ -23,7 +23,7 @@ export function renderResult(r) {
     $('fr-next').textContent = 'Seguir sin fin';
   } else if (r.won) {
     $('fr-title').textContent = g ? `¡${g.name} vencido!` : '¡Ronda superada!';
-    $('fr-rows').innerHTML = [...r.reward.rows.map(([k, v]) => [k, `${COIN_SVG}+${v}`]), ['Tienes', `${COIN_SVG}${r.run.coins}`]].map(([k, v], i) => row(k, v, i)).join('');
+    $('fr-rows').innerHTML = [...r.reward.rows.map(([k, v]) => [k, `${COIN_SVG}${v < 0 ? `−${-v}` : `+${v}`}`]), ['Tienes', `${COIN_SVG}${r.run.coins}`]].map(([k, v], i) => row(k, v, i)).join('');
     $('fr-note').textContent = r.result.bestPlay ? `Mejor jugada: ${r.result.bestName} · ${formatNumber(r.result.bestPlay)}` : '';
     $('fr-next').textContent = 'Ir a la tienda';
   } else {

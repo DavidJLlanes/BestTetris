@@ -7,12 +7,15 @@ import { openSala } from '../../flow/openSala.js';
 import { confirmTap } from '../confirmTap.js';
 import { challengesOpen } from '../../unlock/challengesOpen.js';
 import { renderChallenges } from './renderChallenges.js';
+import { renderStats } from '../stats/renderStats.js';
 
 const LIVE = new Set(['intro', 'shop', 'play']);
 
-/** Botón de desafíos del inicio y la lista para empezar uno. */
+/** Botones de desafíos y récords del inicio, y la lista para empezar un desafío. */
 export function bindChallenges() {
   onOpen('ov-fchall', renderChallenges);
+  onOpen('ov-fstats', renderStats);
+  $('f-stats').addEventListener('click', () => { playSfx('ui'); pushOverlay('ov-fstats'); });
   $('f-chall').addEventListener('click', () => {
     if (!challengesOpen(getMeta())) { playSfx('denied'); return; }
     playSfx('ui');

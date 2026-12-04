@@ -16,10 +16,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="dist/app-SYBREEIK.css">
-  <link rel="modulepreload" href="dist/c-L2WL6U6S.js">
-  <link rel="modulepreload" href="dist/c-NW7QWS52.js">
-  <script type="module" src="dist/boot-ECIKY6WZ.js"></script>
+  <link rel="stylesheet" href="dist/app-SP6NASNI.css">
+  <link rel="modulepreload" href="dist/c-U6U2PTNG.js">
+  <link rel="modulepreload" href="dist/c-WOF4YZ2Y.js">
+  <script type="module" src="dist/boot-QIP6FKQE.js"></script>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -591,7 +591,7 @@
         <h3 class="f-sub">Riesgo</h3>
         <div class="f-risks" id="f-risks" role="radiogroup" aria-label="Riesgo"></div>
         <p class="f-note" id="f-risk-rule"></p>
-        <button class="f-chall-open" id="f-chall"></button>
+        <div class="f-hub-links"><button class="f-chall-open" id="f-chall"></button><button class="f-chall-open f-stats-open" id="f-stats"></button></div>
         <div class="menu">
           <button class="btn primary" id="f-start">Nueva partida</button>
           <div class="f-row3">
@@ -705,6 +705,26 @@
         </header>
         <div class="fp-list" id="fp-list"></div>
         <p class="f-note">Las jugadas extra se suman a la de líneas y multiplican el total: un cuádruple de color con giro final multiplica por las dos. Cada bloque limpiado suma 5 puntos.</p>
+        <div class="menu"><button class="btn ghost" data-back>Volver</button></div>
+      </div>
+    </div>
+
+    <div class="overlay fx" id="ov-fstats" hidden>
+      <div class="card fcard">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="fst-kicker"></small><h2>Récords</h2></div>
+          <span class="f-head-side"></span>
+        </header>
+        <div class="fst-tiles" id="fst-tiles"></div>
+        <div class="fst-grid">
+          <section class="fst-sec"><h3 class="f-sub">Victorias por riesgo</h3><div class="fst-risks" id="fst-risks"></div></section>
+          <section class="fst-sec"><h3 class="f-sub">Victorias por bolsa</h3><div class="fst-bolsas" id="fst-bolsas"></div></section>
+        </div>
+        <h3 class="f-sub">Tus talismanes favoritos</h3>
+        <div class="fc-grid" id="fst-fav"></div>
+        <h3 class="f-sub">Últimas partidas</h3>
+        <div class="fst-hist" id="fst-hist"></div>
         <div class="menu"><button class="btn ghost" data-back>Volver</button></div>
       </div>
     </div>

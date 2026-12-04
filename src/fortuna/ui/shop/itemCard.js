@@ -28,7 +28,7 @@ const priceBtn = (it, i, coins) => `<button class="btn small fbuy" data-buy="${i
 /** Tarjeta de un artículo del escaparate con su botón de compra. */
 export function itemCard(it, i, run) {
   const btn = priceBtn(it, i, run.coins);
-  if (it.k === 'talisman') return talismanCard(it.id, { ed: it.ed, extra: btn, attrs: it.sold ? 'data-sold' : '' });
+  if (it.k === 'talisman') return talismanCard(it.id, { ed: it.ed, stk: it.stk, extra: btn, attrs: it.sold ? 'data-sold' : '' });
   if (it.k === 'reliquia') return relicCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
   if (it.k === 'runa') return runaCard(it.id, { extra: btn, attrs: it.sold ? 'data-sold' : '' });
   if (it.k === 'sobre') {

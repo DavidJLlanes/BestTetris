@@ -175,3 +175,29 @@ test('la sala 8 trae un gran guardián, y La Corona anula simples y dobles', asy
   for (let s = 1; s < 20; s++) { const run = newRun({ seed: s }); assert.ok(GUARDIANS[guardianFor(run, 8)].grand); assert.ok(!GUARDIANS[guardianFor(run, 7)].grand); }
   assert.equal(scoreCascade(play({ lines: 2, kind: 'doble', cells: cells(20) }), state({ noSimple: ['simple', 'doble'] })).total, 0);
 });
+
+test('pegatinas: el eterno no se vende, el efímero se gasta y el alquiler cobra', async () => {
+  const { sellTalisman } = await import('../../src/fortuna/shop/sellTalisman.js');
+  const run = newRun({ seed: 8, risk: 8 });
+  run.talismans = [{ id: 'rubi', v: 0, stk: 'eterno' }, { id: 'zafiro', v: 0, stk: 'efimero', left: 1 }, { id: 'lupa', v: 0, stk: 'alquiler' }];
+  assert.equal(sellTalisman(run, 0), 0);
+  run.coins = 10;
+  const r = roundReward(run, { left: 0 });
+  assert.ok(r.rows.some(([k, v]) => k === 'Alquiler de talismanes' && v === -3));
+  finishRound(run, { won: true, left: 0, coins: 0, breaks: [], plays: 1, lines: 1, bestPlay: 1, bestName: 'x' });
+  assert.deepEqual(run.talismans.map((t) => t.id), ['rubi', 'lupa']);
+  run.phase = 'shop'; run.shop = null;
+  const items = openStock(run, ALL).items.filter((it) => it.k === 'talisman');
+  for (const it of items) if (it.stk === 'alquiler') assert.equal(it.price, 1);
+});
+
+test('récords: el historial guarda la partida una vez y cuenta los favoritos', async () => {
+  const { recordHistory } = await import('../../src/fortuna/flow/recordHistory.js');
+  const meta = {}, run = newRun({ seed: 2 });
+  run.talismans = [{ id: 'rubi', v: 0 }];
+  recordHistory(meta, run, { final: true });
+  run.sala = 9;
+  recordHistory(meta, run, { won: false });
+  assert.equal(meta.history.length, 1);
+  assert.deepEqual([meta.history[0].sala, meta.history[0].won, meta.usedCount.rubi], [9, true, 1]);
+});
