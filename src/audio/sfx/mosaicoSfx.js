@@ -35,6 +35,10 @@ export const MOSAICO_SFX = {
     noise(bus, { t: t + 0.5, dur: 0.9, vol: 0.05, type: 'highpass', freq: 6000 });
   },
   mStar: (bus, t, { i = 0 }) => { const f = mtof(at(5 + i * 2)); tone(bus, { freq: f, type: 'triangle', t, dur: 0.5, vol: 0.08, r: 0.4 }); tone(bus, { freq: f * 2, type: 'sine', t, dur: 0.3, vol: 0.04, r: 0.25 }); },
+  mGem: (bus, t) => { [88, 93, 100].forEach((m, k) => tone(bus, { freq: mtof(m), type: 'sine', t: t + k * 0.05, dur: 0.3, vol: 0.05, r: 0.25 })); },
+  mIce: (bus, t) => { noise(bus, { t, dur: 0.18, vol: 0.1, type: 'highpass', freq: 3500 }); tone(bus, { freq: 2400, glideTo: 1600, type: 'sine', t, dur: 0.12, vol: 0.03 }); },
+  mUnlock: (bus, t) => { tone(bus, { freq: 1320, type: 'square', t, dur: 0.05, vol: 0.025, cutoff: 4000 }); tone(bus, { freq: 1760, type: 'triangle', t: t + 0.06, dur: 0.25, vol: 0.05, r: 0.2 }); noise(bus, { t, dur: 0.06, vol: 0.06, type: 'bandpass', freq: 2500 }); },
+  mBoom: (bus, t) => { noise(bus, { t, dur: 0.9, vol: 0.25, type: 'lowpass', freq: 600 }); tone(bus, { freq: 80, glideTo: 30, type: 'sine', t, dur: 0.8, vol: 0.3 }); },
   mOver: (bus, t) => {
     [69, 66, 62, 57].forEach((m, k) => tone(bus, { freq: mtof(m), type: 'triangle', t: t + k * 0.14, dur: 0.45, vol: 0.06, r: 0.35 }));
     tone(bus, { freq: 98, glideTo: 49, type: 'sine', t: t + 0.5, dur: 0.9, vol: 0.12 });

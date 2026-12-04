@@ -1,6 +1,6 @@
 import { fx } from './state.js';
 
-const TEXT = { win: '¡Nivel superado!', pieces: 'Sin piezas', stuck: 'Sin sitio' };
+const TEXT = { win: '¡Nivel superado!', pieces: 'Sin piezas', stuck: 'Sin sitio', bomb: '¡Bum!' };
 
 /** Rótulo del final y, si se gana, una lluvia de chispas desde todo el tablero. */
 export function spawnEnd(game, layout) {

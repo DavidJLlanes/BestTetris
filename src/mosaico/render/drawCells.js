@@ -1,6 +1,7 @@
 import { drawGem } from './drawGem.js';
 import { fx } from '../fx/state.js';
 import { FX_TIME } from '../fx/updateFx.js';
+import { tileSprite } from './tileSprite.js';
 
 /** Bloques del tablero: los recién puestos rebotan y los limpiados se encogen girando. */
 export function drawCells(ctx, dpr, game, layout, dim = 0) {
@@ -20,6 +21,7 @@ export function drawCells(ctx, dpr, game, layout, dim = 0) {
     ctx.save();
     ctx.translate(x + cell / 2, y + cell / 2); ctx.rotate(k * 0.9);
     drawGem(ctx, dpr, v.color, -cell / 2, -cell / 2, cell, 1 + k * 0.25 - k * k * 1.25, 1 - k);
+    if (v.tile && v.tile.k === 'gem') { const g = 1 + k * 1.2; ctx.globalAlpha = 1 - k; ctx.drawImage(tileSprite('gem', 0, Math.max(4, Math.round(cell * dpr))), -cell * g / 2, -cell * g / 2 - k * cell, cell * g, cell * g); ctx.globalAlpha = 1; }
     if (k < 0.35) { ctx.globalAlpha = (0.35 - k) * 2.4; ctx.fillStyle = '#fff'; ctx.fillRect(-cell / 2, -cell / 2, cell, cell); ctx.globalAlpha = 1; }
     ctx.restore();
   }

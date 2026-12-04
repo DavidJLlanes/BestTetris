@@ -15,7 +15,7 @@ export function targetFor(game, layout, piece, px, py) {
   const ranked = NEAR.map(([dx, dy]) => [bx + dx, by + dy]).sort((a, b) => Math.hypot(a[0] - fx, a[1] - fy) - Math.hypot(b[0] - fx, b[1] - fy));
   for (const [x, y] of ranked) {
     if (Math.hypot(x - fx, y - fy) > 1.05) break;
-    if (canPlace(game.grid, game.size, piece, x, y)) return { x, y, valid: true, lines: wouldClear(game.grid, game.size, piece, x, y) };
+    if (canPlace(game.grid, game.size, piece, x, y)) return { x, y, valid: true, lines: wouldClear(game, piece, x, y) };
   }
   const cx = Math.max(0, Math.min(game.size - piece.w, bx)), cy = Math.max(0, Math.min(game.size - piece.h, by));
   return { x: cx, y: cy, valid: false, lines: { rows: [], cols: [] } };

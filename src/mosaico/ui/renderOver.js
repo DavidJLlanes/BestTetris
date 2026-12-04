@@ -4,7 +4,7 @@ import { BARRIOS, LEVEL_COUNT } from '../config/barrios.js';
 import { starsHtml } from './map/levelNodeHtml.js';
 
 const row = (label, value, i) => `<li style="--i:${i}"><span>${label}</span><b>${value}</b></li>`;
-const END = { win: '¡Nivel superado!', pieces: 'Sin piezas', stuck: 'Sin sitio' };
+const END = { win: '¡Nivel superado!', pieces: 'Sin piezas', stuck: 'Sin sitio', bomb: 'Ha estallado una bomba' };
 
 /** Resultado de una partida: libre (récord) o de nivel (estrellas y siguiente nivel). */
 export function renderOver(g, info) {

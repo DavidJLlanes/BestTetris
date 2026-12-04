@@ -5,6 +5,7 @@ import { fitsAnywhere } from '../core/board/fitsAnywhere.js';
 import { fx } from '../fx/state.js';
 import { FX_TIME } from '../fx/updateFx.js';
 import { easeOutCubic } from '../../util/easing.js';
+import { COLORS } from '../../config/colors.js';
 
 /** Bandeja: las piezas que quedan; la que no cabe en ningún sitio se apaga; la elegida con teclado o mando lleva aro. */
 export function drawTray(ctx, dpr, game, layout, drag, cursor) {
@@ -17,7 +18,10 @@ export function drawTray(ctx, dpr, game, layout, drag, cursor) {
     if (!piece || (drag && drag.slot === slot) || (fx.back && fx.back.slot === slot)) return;
     const o = slotOrigin(layout, slot, piece);
     const fits = fitsAnywhere(game.grid, game.size, piece);
+    const wanted = fits && game.goals.some((g) => g.kind === 'color' && g.color === piece.color);
+    if (wanted) { ctx.save(); ctx.shadowColor = COLORS[piece.color][0]; ctx.shadowBlur = o.s * 0.9; }
     drawPieceAt(ctx, dpr, piece, o.x, o.y, o.s, fits ? 1 : 0.28, fits ? piece.color : 'X');
+    if (wanted) ctx.restore();
   });
   const b = fx.back;
   if (b && game.tray[b.slot]) {

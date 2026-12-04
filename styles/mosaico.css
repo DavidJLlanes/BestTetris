@@ -190,6 +190,19 @@ body:not(.is-phone).layout-side .mz-hub { grid-template-columns: minmax(280px, .
 .is-phone .mz-barrio { min-height: 112px; }
 .mz-barrio { background: linear-gradient(180deg, #0b0822, color-mix(in srgb, var(--ba) 18%, #0b0822) 70%, color-mix(in srgb, var(--bb) 30%, #0b0822)); }
 .layout-stacked .ml-body { grid-template-columns: 1fr; }
-.layout-stacked:not(.is-phone) .ml-board svg { max-height: 46vh; }
+.layout-stacked:not(.is-phone) .ml-board svg { max-height: 36vh; }
+.is-phone .ml-board { padding: 8px; }
+.is-phone .ml-board svg { max-height: 27vh; }
+.is-phone .ml-goals li { padding: 9px 12px; font-size: 15px; }
+.is-phone .ml-facts b { font-size: 18px; }
+.is-phone .ml-facts span { padding: 6px; }
 .layout-stacked:not(.is-phone) #ov-mlevel .mzlevel { min-height: 100%; justify-content: center; }
 .mz-level .mz-hud.goal-score .mz-score { display: none; }
+
+/* Obstáculos y misiones de color */
+.ml-swatch { display: inline-block; width: .8em; height: .8em; margin-right: .4em; border-radius: 3px; vertical-align: -.05em; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.ml-intro { margin: 0; display: grid; gap: 3px; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45; color: #e6e2ff; background: linear-gradient(135deg, rgba(255, 211, 79, .16), rgba(255, 95, 220, .08)); border: 1px solid rgba(255, 211, 79, .4); }
+.ml-intro b { color: #ffe08a; font-size: 14px; }
+.ml-board text { font-family: inherit; }
+#ml-best .mz-stars { display: flex; gap: 2px; }
+#ml-best .mz-stars i { width: 16px; height: 16px; }

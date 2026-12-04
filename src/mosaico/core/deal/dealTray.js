@@ -14,7 +14,7 @@ export function dealTray(game) {
   const need = Math.min(count, game.mercy ?? 2);
   let best = null, bestFit = -1;
   for (let t = 0; t < TRIES; t++) {
-    const tray = Array.from({ length: TRAY_SLOTS }, (_, i) => (i < count ? randomPiece(game.set, game.rng) : null));
+    const tray = Array.from({ length: TRAY_SLOTS }, (_, i) => (i < count ? randomPiece(game.set, game.rng, game.gemRate) : null));
     const fit = tray.filter((p) => p && fitsAnywhere(game.grid, game.size, p)).length;
     if (fit > bestFit) { best = tray; bestFit = fit; }
     if (fit >= need) break;

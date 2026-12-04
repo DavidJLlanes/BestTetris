@@ -86,3 +86,29 @@ test('la pantalla de juego cabe entera en los cuatro tamaños de referencia', ()
     L.slots.forEach((r) => assert.ok(r.x >= 0 && r.x + r.w <= w + 0.5 && r.y + r.h <= h + 0.5, `${w}x${h} bandeja`));
   }
 });
+
+test('obstáculos: hielo doble, piedra, gema, candado, bomba y misión de color', () => {
+  const g = createGame({ seed: 9, size: 8, tiles: { 0: { k: 'ice', n: 2 }, 1: { k: 'stone' }, 2: { k: 'gem' } }, preset: { 0: 'I', 2: 'O' }, goals: [{ kind: 'color', color: 'O', need: 1 }] });
+  assert.equal(g.grid[1], 'D');
+  for (let x = 3; x < 7; x++) g.grid[x] = 'J';
+  g.tray[0] = makePiece('uno');
+  const r = playPiece(g, 0, 7, 0);
+  assert.equal(r.n, 1);
+  assert.equal(g.grid[0], 'I'); assert.equal(g.tiles[0].n, 1); // el hielo pierde una capa
+  assert.equal(g.grid[1], 'D');                                // la piedra se queda
+  assert.equal(g.gems, 1);
+  assert.equal(g.colorLines.O, 1); assert.equal(g.won, true);   // «uno» es amarilla
+
+  const h = createGame({ seed: 10, size: 8, preset: { 3: 'T' }, tiles: { 3: { k: 'lock' } } });
+  for (let x = 0; x < 7; x++) if (x !== 3) h.grid[x] = 'J';
+  for (let x = 0; x < 7; x++) h.grid[8 + x] = 'S';
+  h.tray[0] = makePiece('dos', 1); // vertical: llena (7,0) y (7,1)
+  const s = playPiece(h, 0, 7, 0);
+  assert.deepEqual(s.lines.rows, [1]);                          // la fila 0 tiene candado: no se limpia
+  assert.equal(h.tiles[3], null); assert.equal(h.locksBroken, 1); // limpiar la fila de al lado lo abre
+
+  const b = createGame({ seed: 11, size: 8, preset: { 63: 'Z' }, tiles: { 63: { k: 'bomb', n: 1 } } });
+  b.tray[0] = makePiece('uno');
+  playPiece(b, 0, 0, 0);
+  assert.equal(b.over, true); assert.equal(b.end, 'bomb');
+});

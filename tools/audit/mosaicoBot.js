@@ -20,7 +20,7 @@ export function botMove(game) {
     if (!p) return;
     for (let y = 0; y <= game.size - p.h; y++) for (let x = 0; x <= game.size - p.w; x++) {
       if (!canPlace(game.grid, game.size, p, x, y)) continue;
-      const l = wouldClear(game.grid, game.size, p, x, y);
+      const l = wouldClear(game, p, x, y);
       const v = (l.rows.length + l.cols.length) * 100 + snug(game.grid, game.size, p, x, y) * 3 + p.cells.length;
       if (!best || v > best.v) best = { slot, x, y, v };
     }

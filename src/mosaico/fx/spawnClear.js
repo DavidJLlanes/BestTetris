@@ -10,10 +10,10 @@ export function spawnClear(r, layout, lowFx) {
   const { size, cell, board } = layout;
   const cx = r.x + r.piece.w / 2, cy = r.y + r.piece.h / 2;
   const color = r.piece.color;
-  r.cleared.forEach(({ i, color: c }) => {
+  r.cleared.forEach(({ i, color: c, tile }) => {
     const x = i % size, y = Math.floor(i / size);
     const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
-    fx.vanish.push({ i, color: c, delay: d * WAVE, t: 0 });
+    fx.vanish.push({ i, color: c, tile, delay: d * WAVE, t: 0 });
     const n = lowFx ? 1 : 3;
     for (let k = 0; k < n; k++) {
       const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260;
