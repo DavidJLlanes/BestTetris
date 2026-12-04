@@ -43,6 +43,12 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   check((await p.textContent('#btn-home .home-ask')) === '¿Rendirte?', 'la casa avisa de que es rendirse', s);
   await p.click('#btn-home'); await p.waitForTimeout(700);
   s = await st(); check(s.phase === 'over', 'el segundo toque sí la da por perdida', s);
+  await p.evaluate(async () => { const { beginRun } = await import('/src/fortuna/flow/beginRun.js'); const r = beginRun('clasica', 1); r.ronda = 2; (await import('/src/fortuna/run/fortunaStore.js')).saveFortuna(); (await import('/src/fortuna/flow/startRound.js')).startRound(); });
+  await p.waitForTimeout(3300); await win(); await p.waitForTimeout(1800);
+  await p.click('#fr-next'); await p.waitForTimeout(700);
+  s = await st(); check(s.top === 'ov-fevent', 'tras el guardián sale la encrucijada', s);
+  await p.click('#fe-skip'); await p.waitForTimeout(700); await p.click('#fh-next'); await p.waitForTimeout(700);
+  for (const want of ['ov-fortuna', 'ov-menu']) { await p.keyboard.press('Escape'); await p.waitForTimeout(700); s = await st(); check(s.top === want, `atrás tras la encrucijada lleva a ${want} (nunca a la tienda cerrada)`, s); }
   await p.evaluate(async () => { const { beginRun } = await import('/src/fortuna/flow/beginRun.js'); const r = beginRun('clasica', 1, 'monje'); r.sala = 8; r.ronda = 2; (await import('/src/fortuna/run/fortunaStore.js')).saveFortuna(); (await import('/src/fortuna/flow/startRound.js')).startRound(); });
   await p.waitForTimeout(3300); await win(); await p.waitForTimeout(1800);
   check((await p.textContent('#fr-next')) === 'Volver a Fortuna', 'un desafío completado no ofrece seguir sin fin', await st());

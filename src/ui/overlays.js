@@ -76,11 +76,12 @@ export function replaceOverlay(id) {
   stack.push(id);
   reveal(id);
 }
-/** Deja `id` debajo de la pantalla de arriba sin enseñarla: volver atrás llevará a ella. */
-export function stackBelow(id) {
-  if (!stack.length || stack.includes(id)) return;
+/** Deja `id` justo debajo de la pantalla `above` sin enseñarla: volver atrás desde ella llevará a `id`. */
+export function stackBelow(id, above) {
+  const at = stack.indexOf(above);
+  if (at < 0 || stack.includes(id)) return;
   lastFocus.delete(id); // al volver, el foco va a lo principal (Continuar), no a lo último pulsado
-  stack.splice(stack.length - 1, 0, id);
+  stack.splice(at, 0, id);
 }
 export function backOverlay() {
   if (stack.length <= 1) return false;

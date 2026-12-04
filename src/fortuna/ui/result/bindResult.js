@@ -26,7 +26,7 @@ export function bindResult() {
     if (!r || !run || !r.won || (r.final && run.challenge)) { openFortuna(); return; } // perdida o desafío completado: al inicio
     if (r.final) { goEndless(run); saveFortuna(); }
     openShop();
-    if (!run.tutorial) stackBelow('ov-fortuna'); // volver atrás desde la tienda o la sala lleva al inicio de Fortuna (con «Continuar»)
+    if (!run.tutorial) stackBelow('ov-fortuna', 'ov-fshop'); // volver atrás desde la tienda o la sala lleva al inicio de Fortuna (con «Continuar»)
   });
   $('fr-menu').addEventListener('click', goMenu);
   $('fr-share-go').addEventListener('click', async () => {

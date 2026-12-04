@@ -41,7 +41,11 @@ function close(run) {
 
 /** Botones de la encrucijada. */
 export function bindEvent() {
-  onOpen('ov-fevent', () => { renderEvent(); if (!ui.eventOut) playSfx('fEvent'); });
+  onOpen('ov-fevent', () => {
+    const run = getRun();
+    if (!ui.eventOut && !(run && run.event)) { queueMicrotask(backOverlay); return; } // ya decidida: no se enseña vacía
+    renderEvent(); if (!ui.eventOut) playSfx('fEvent');
+  });
   $('fe-opts').addEventListener('click', (e) => { const b = e.target.closest('[data-opt]'); if (b) pick(+b.dataset.opt); });
   $('fe-skip').addEventListener('click', () => (ui.eventOut ? (playSfx('ui'), close(getRun())) : pick(-1)));
 }

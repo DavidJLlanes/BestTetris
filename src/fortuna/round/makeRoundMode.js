@@ -8,6 +8,7 @@ import { currentGuardian } from '../run/currentGuardian.js';
 import { setupRound } from './setupRound.js';
 import { drawCard } from './drawCard.js';
 import { holdCard } from './holdCard.js';
+import { heldAtEnd } from './heldAtEnd.js';
 import { lockCard } from './lockCard.js';
 import { scoreRound } from './scoreRound.js';
 import { clearCards } from './clearCards.js';
@@ -47,6 +48,7 @@ export function makeRoundMode(run) {
     setup: (g) => setupRound(g, rr, { target, limit, guardian }),
     nextPiece: drawCard,
     onHold: holdCard,
+    heldAtEnd,
     onLock: lockCard,
     scorePlay: scoreRound,
     resolveClear: clearCards,

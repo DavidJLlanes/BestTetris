@@ -5,8 +5,8 @@
  * versiones tras un git pull y las visitas repetidas casi no piden nada.
  * SHELL lo escribe `npm run build`. Sube CACHE_VERSION al publicar para empezar con una caché limpia.
  */
-const CACHE_VERSION = 'besttris-v108';
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-TS6Y4CAC.css", "./dist/boot-TPNXODY6.js", "./dist/c-DEKZHKNY.js", "./dist/c-4Q2GBXR2.js", "./dist/solverWorker.js"];
+const CACHE_VERSION = 'besttris-v109';
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-TS6Y4CAC.css", "./dist/boot-6HYEAYYP.js", "./dist/c-ZBTVN42F.js", "./dist/c-OGFZRRIY.js", "./dist/solverWorker.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

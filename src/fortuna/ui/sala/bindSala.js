@@ -7,6 +7,7 @@ import { confirmTap } from '../confirmTap.js';
 import { emit } from '../../../app/bus.js';
 import { renderSala } from './renderSala.js';
 import { openFortuna } from '../../flow/openFortuna.js';
+import { abandonRun } from '../../flow/abandonRun.js';
 import { useRunaHere } from '../shop/bindShop.js';
 import { skipRound } from '../../run/skipRound.js';
 import { openPack } from '../../flow/openPack.js';
@@ -36,8 +37,7 @@ export function bindSala() {
   $('fs-plays').addEventListener('click', () => pushOverlay('ov-fplays'));
   $('fs-quit').addEventListener('click', (e) => {
     if (!confirmTap(e.currentTarget, '¿Abandonar?')) return;
-    const run = getRun();
-    if (run) { run.phase = 'over'; saveFortuna(); emit('fortuna', { kind: 'quit', run, meta: getMeta() }); }
+    abandonRun(getRun()); // cuenta como derrota (queda en Récords)
     goMenu(); openFortuna();
   });
 }

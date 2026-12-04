@@ -8,7 +8,8 @@ import { recordSnapshot } from '../undo/recordSnapshot.js';
 
 /** Hace aparecer una pieza (la indicada o la siguiente de la cola). */
 export function spawn(g, type = null) {
-  const t = type || takeNext(g);
+  let t = type || takeNext(g);
+  if (!t && g.hooks.heldAtEnd) { t = g.hooks.heldAtEnd(g); if (t) type = t; } // Fortuna: la pieza reservada se juega antes de acabar
   if (!t) { finish(g, isComplete(g)); return; } // sin piezas: puzle resuelto o fallido
   const p = createPiece(t);
   g.cur = p;

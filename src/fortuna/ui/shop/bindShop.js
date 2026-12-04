@@ -16,6 +16,7 @@ import { ui } from '../../flow/state.js';
 import { endTutorial } from '../../tutorial/endTutorial.js';
 import { openPack } from '../../flow/openPack.js';
 import { openEvent } from '../../flow/openEvent.js';
+import { leaveClosedShop } from '../../flow/leaveClosedShop.js';
 import { useRunaShop } from '../../flow/useRunaShop.js';
 import { fuseTalismans } from '../../shop/fuseTalismans.js';
 import { talismanById } from '../../talismans/index.js';
@@ -42,12 +43,18 @@ function changed(run, kind) {
 
 /** Compras, cambio de escaparate, venta y salida a la siguiente ronda. */
 export function bindShop() {
-  onOpen('ov-fshop', () => { ui.sellSlot = null; renderShop(); });
+  onOpen('ov-fshop', () => {
+    ui.sellSlot = null;
+    const run = getRun();
+    if (!run || run.phase !== 'shop' || !run.shop) { queueMicrotask(leaveClosedShop); return; } // una tienda ya cerrada no se enseña
+    renderShop();
+  });
   onOpen('ov-fdeck', () => {}); // el panel de la bolsa se pinta solo (deck/bindDeck)
   $('ov-fshop').addEventListener('click', (e) => {
     const run = getRun();
+    if (!run || !run.shop) return;
     const b = e.target.closest('[data-buy]');
-    if (b && run) {
+    if (b) {
       const it = run.shop.items[+b.dataset.buy];
       if (it.k === 'service') {
         if (run.coins < it.price) { playSfx('denied'); shopToast(REASONS.coins); return; }
