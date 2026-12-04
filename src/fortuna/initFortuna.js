@@ -18,6 +18,7 @@ import { watchTour } from './tutorial/watchTour.js';
 import { bindPreviewView } from './ui/play/previewView.js';
 import { bindRoundTools } from './ui/play/roundTools.js';
 import { bindPack } from './ui/pack/bindPack.js';
+import { bindEvent } from './ui/event/bindEvent.js';
 
 /** Conecta Fortuna: pantallas, cascada, barra de talismanes y el cierre de cada ronda. */
 export function initFortuna() {
@@ -32,6 +33,7 @@ export function initFortuna() {
   bindPreviewView();
   bindRoundTools();
   bindPack();
+  bindEvent();
   bindTalismanBar();
   bindFortunaSide();
   onOpen('ov-fplays', renderPlays);

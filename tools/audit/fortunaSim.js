@@ -7,6 +7,8 @@ import { createGame, spawn, tick, hardDrop } from '../../src/core/game/index.js'
 import { newRun } from '../../src/fortuna/run/newRun.js';
 import { makeRoundMode } from '../../src/fortuna/round/makeRoundMode.js';
 import { finishRound } from '../../src/fortuna/run/finishRound.js';
+import { chooseEvent } from '../../src/fortuna/encrucijadas/chooseEvent.js';
+import { encrucijadaById } from '../../src/fortuna/config/encrucijadas.js';
 import { nextRound } from '../../src/fortuna/run/nextRound.js';
 import { openStock, reroll } from '../../src/fortuna/shop/rollShop.js';
 import { buyItem } from '../../src/fortuna/shop/buyItem.js';
@@ -47,6 +49,12 @@ function shop(run, unlocked) {
   }
 }
 
+/** El bot toma en cada encrucijada el primer camino que pueda (o el segundo, o ninguno). */
+function pickEvent(run) {
+  const e = encrucijadaById(run.event.id), i = e.opts.findIndex((o) => !o.can || o.can(run));
+  chooseEvent(run, i);
+}
+
 export function playRun(seed, risk = 1, bolsaId = 'clasica', challenge = null) {
   const run = newRun({ seed, risk, bolsaId, challenge, unlocked: ALL });
   const log = [];
@@ -57,6 +65,7 @@ export function playRun(seed, risk = 1, bolsaId = 'clasica', challenge = null) {
     log.push(`${run.sala}.${run.ronda + 1} ${g.score}/${roundTarget(run)}${g.won ? '' : ' X'}`);
     const r = finishRound(run, result);
     if (!r.won || r.final) return { sala: run.sala, ronda: run.ronda, won: r.final, log, run };
+    if (run.event) pickEvent(run);
     shop(run, ALL);
     nextRound(run);
   }

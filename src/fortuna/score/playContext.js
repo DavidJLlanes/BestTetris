@@ -14,6 +14,7 @@ export function playContext(play, state) {
     modsInDeck: state.modsInDeck || 0,
     editions: state.talismans.filter((t) => t.ed).length,
     relics: state.relics || 0,
+    crossings: state.crossings || 0,
     level: state.levels[play.kind] || 1,
   };
 }

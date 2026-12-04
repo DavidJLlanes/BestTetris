@@ -1,4 +1,5 @@
 import { roundReward } from './roundReward.js';
+import { rollEvent } from '../encrucijadas/rollEvent.js';
 import { tickStickers } from '../pegatinas/tickStickers.js';
 import { talismanById } from '../talismans/index.js';
 import { SALAS, MIN_DECK } from '../config/balance.js';
@@ -34,5 +35,6 @@ export function finishRound(run, result) {
   const final = run.ronda === 2 && run.sala === SALAS && !run.endless;
   run.phase = final ? 'won' : 'shop';
   run.shop = null;
+  if (run.ronda === 2 && !final && !run.tutorial) rollEvent(run); // tras el guardián, una encrucijada
   return { won: true, final, reward, broken };
 }

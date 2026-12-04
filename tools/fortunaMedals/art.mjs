@@ -5,6 +5,7 @@ import { ART5 } from './art5.mjs';
 import { ART6 } from './art6.mjs';
 import { ART7 } from './art7.mjs';
 import { ART8 } from './art8.mjs';
+import { ART9 } from './art9.mjs';
 
 /** Piedra rúnica con su runa encendida. */
 const runeStone = (x, y, s, glyph = 'M-5 -9V9M-5 -9L5 -3L-5 2L6 9') => `<g transform="translate(${x} ${y}) scale(${s})">
@@ -36,4 +37,5 @@ export const ART = {
   ...ART6,
   ...ART7,
   ...ART8,
+  ...ART9,
 };

@@ -21,9 +21,9 @@ const cells = (n) => Array.from({ length: n }, (_, x) => ({ x, y: 21, t: 'I', u:
 const play = (o = {}) => ({ lines: 1, kind: 'simple', cells: cells(10), color: false, clean: false, spin: false, streak: 0, piece: 'I', hard: true, fromHold: false, heightBefore: 3, heightAfter: 2, modCards: [], mods: [], modded: 0, nth: 0, ...o });
 const state = (o = {}) => ({ levels, talismans: [], coins: 0, left: 10, deckSize: 28, rng: () => 0.9, ...o });
 
-test('hay 76 talismanes con id único e icono que existe', () => {
-  assert.equal(TALISMANS.length, 76);
-  assert.equal(new Set(TALISMANS.map((t) => t.id)).size, 76);
+test('hay 79 talismanes con id único e icono que existe', () => {
+  assert.equal(TALISMANS.length, 79);
+  assert.equal(new Set(TALISMANS.map((t) => t.id)).size, 79);
   for (const t of TALISMANS) assert.ok(TALISMAN_ICONS[t.icon], `${t.id}: icono ${t.icon}`);
   for (const r of RELIQUIAS) assert.ok(TALISMAN_ICONS[r.icon], `${r.id}: icono ${r.icon}`);
   for (const [id, g] of Object.entries(GUARDIANS)) assert.ok(TALISMAN_ICONS[g.icon], `${id}: icono ${g.icon}`);
