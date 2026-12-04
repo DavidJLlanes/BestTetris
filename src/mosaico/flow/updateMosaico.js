@@ -29,6 +29,7 @@ export function updateMosaico(dt) {
   if (app.lastInput === 'touch') mz.cursor.on = false;
   updateFx(playing ? dt : dt * 0.5);
   if (playing && tut.on) tut.t += dt;
+  if (playing && !g.over) g.time += Math.min(dt, 0.25); // tiempo jugado (para el perfil); una pestaña dormida no cuenta
   const { ctx, dpr, layout } = stage(mz);
   if (!layout) return;
   if (mz.cursor.on && !mz.aim) cursorTarget(g, mz.cursor);

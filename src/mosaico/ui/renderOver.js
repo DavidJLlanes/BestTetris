@@ -24,7 +24,7 @@ export function renderOver(g, info) {
   $('mo-rows').innerHTML = [
     L && !L.daily && row('Piezas que sobran', g.won ? g.piecesLeft : '—', 0),
     info.day && info.day.first && row('Racha de días', info.day.streak, 0),
-    info.day && g.won && !info.day.first && row('Premio de hoy', 'Ya cobrado', 0),
+    info.day && g.won && !info.day.first && row('Premio de hoy', info.day.late ? 'Fuera de plazo' : 'Ya cobrado', 0),
     row('Líneas limpiadas', g.lines, 1),
     row('Mejor combo', g.bestCombo ? `×${g.bestCombo}` : '—', 2),
     !L && row('Tableros limpios', g.perfects || '—', 3),

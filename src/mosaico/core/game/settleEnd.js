@@ -9,8 +9,8 @@ import { noMoves } from './noMoves.js';
  */
 export function settleEnd(game, boom = false) {
   game.stuck = '';
+  if (goalsDone(game)) { game.won = true; game.over = true; game.end = 'win'; return; } // ganar pesa más que la bomba de la misma jugada
   if (boom) { game.over = true; game.end = 'bomb'; return; }
-  if (goalsDone(game)) { game.won = true; game.over = true; game.end = 'win'; return; }
   if (game.budget && game.piecesLeft <= 0) {
     if (game.rescueMore) game.stuck = 'pieces';
     else { game.over = true; game.end = 'pieces'; }

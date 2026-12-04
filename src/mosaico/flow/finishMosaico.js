@@ -47,6 +47,7 @@ export function finishMosaico() {
   earnCoins(info.coins);
   info.fresh = grantBoosts();
   info.album = cards > 0 ? giveCards(cards) : null;
+  saveMosaico(); // los contadores de partidas, aunque no haya premio
   app.screen = 'mover';
   mz.endAt = Date.now();
   renderOver(g, info);
