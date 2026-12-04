@@ -18,6 +18,7 @@ export function bindResult() {
     if (!r) return;
     const n = r.won && !r.final ? r.reward.rows.length + 1 : 0;
     for (let i = 0; i < n; i++) setTimeout(() => playSfx('jReward', { i }), 300 + i * 220);
+    if ((r.mastered || []).length) setTimeout(() => playSfx('fStar'), 500 + n * 220); // estrella de maestría
   });
   $('fr-next').addEventListener('click', () => {
     const r = ui.result, run = getRun();

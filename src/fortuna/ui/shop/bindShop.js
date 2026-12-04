@@ -65,7 +65,7 @@ export function bindShop() {
     if (fu && run) {
       const r = fuseTalismans(run, fu.dataset.fuse);
       if (!r.ok) { playSfx('denied'); shopToast(REASONS[r.reason] || 'No se puede'); return; }
-      playSfx('jUnlock');
+      playSfx('fFuse');
       shopToast(`¡Fusión! Ahora llevas ${talismanById(r.id).name}`);
       ui.sellSlot = null;
       if (!inSandbox()) { const m = getMeta(); m.fused = [...new Set([...(m.fused || []), r.id])]; } // fusiones descubiertas

@@ -86,7 +86,7 @@ Las de Kevin MacLeod: «Título» Kevin MacLeod (incompetech.com), Licensed unde
 
 ## fortuna/
 
-Música del modo Fortuna. Las tres primeras suenan en las rondas, «Lobby Time» en la sala y la tienda (con un filtro que la apaga), «Club Diver» en la ronda del guardián (con más graves y un 4 % más rápida) y «Voxel Revolution» al completar la partida (recortada a 40 segundos).
+Música del modo Fortuna. Las tres primeras suenan en las rondas, «Lobby Time» en la sala y la tienda (con un filtro que la apaga), «Club Diver» en la ronda del guardián (con más graves y un 4 % más rápida) y «Voxel Revolution» o «Laser Groove» al completar la partida (recortadas a 40 segundos). Desde la fase 13: «Deep and Dirty» y «Rising Tide (faster)» en las rondas de la sala 6 en adelante, «Blue Scorpion» y «Reformat» ante los grandes guardianes, y «Galactic Rap» en las encrucijadas. Todas recortadas a unos 3 minutos con fundido final y normalizadas (-14 LUFS; -16 la de las encrucijadas).
 
 | Archivo | Título | Artista | Licencia | Origen |
 |---|---|---|---|---|
@@ -102,3 +102,9 @@ Música del modo Fortuna. Las tres primeras suenan en las rondas, «Lobby Time»
 | 10-the-lift.mp3 | The Lift | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500066) |
 | 11-son-of-a-rocket.mp3 | Son of a Rocket | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300045) |
 | 12-shiny-tech.mp3 | Shiny Tech | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100078) |
+| 13-deep-and-dirty.mp3 | Deep and Dirty | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900021) |
+| 14-rising-tide-faster.mp3 | Rising Tide (faster) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900011) |
+| 15-blue-scorpion.mp3 | Blue Scorpion | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100304) |
+| 16-reformat.mp3 | Reformat | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500020) |
+| 17-galactic-rap.mp3 | Galactic Rap | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300009) |
+| 18-laser-groove.mp3 | Laser Groove | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700017) |

@@ -20,7 +20,7 @@ export function bindTalismanBar() {
       + (k ? `<span class="fcontract" id="f-contract" title="Contrato: ${esc(k.text(c.target))}"><b>${esc(k.short(c.target))}</b><small>+${k.reward}</small></span>` : '');
   });
   on('menu', () => document.body.classList.remove('is-fortuna'));
-  on('fortunaContract', () => { const el = $('f-contract'); if (el) el.classList.add('done'); playSfx('jReward', { i: 4 }); });
+  on('fortunaContract', () => { const el = $('f-contract'); if (el) el.classList.add('done'); playSfx('fContract'); });
 }
 
 /** El talismán del hueco `slot` salta y enseña su efecto (p. ej. «+4 mult»). */

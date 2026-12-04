@@ -1,8 +1,10 @@
 import { app } from '../../app/state.js';
 import { ui } from '../../fortuna/flow/state.js';
+import { GUARDIANS } from '../../fortuna/config/guardians.js';
 
-const SCREENS = new Set(['ov-fortuna', 'ov-fsala', 'ov-fresult', 'ov-fshop', 'ov-fdeck', 'ov-fplays', 'ov-fcollection', 'ov-fhowto', 'ov-fchall', 'ov-fstats']);
-const VICTORY_SECS = 38; // lo que dura la canción de victoria; luego vuelve la de la tienda
+const SCREENS = new Set(['ov-fortuna', 'ov-fsala', 'ov-fresult', 'ov-fshop', 'ov-fdeck', 'ov-fplays', 'ov-fcollection', 'ov-fhowto', 'ov-fchall', 'ov-fstats', 'ov-fpack']);
+const VICTORY_SECS = 38;
+const HIGH_SALA = 6; // desde aquí las rondas suenan con las canciones de salas altas // lo que dura la canción de victoria; luego vuelve la de la tienda
 
 /**
  * Música de Fortuna fuera de la partida: sala, tienda y resultado comparten la canción relajada
@@ -11,6 +13,7 @@ const VICTORY_SECS = 38; // lo que dura la canción de victoria; luego vuelve la
  */
 export function fortunaScene(topId) {
   const over = app.screen === 'over' && app.game && app.game.hooks.fortuna;
+  if (topId === 'ov-fevent') return { scene: { list: 'fortuna', role: 'encrucijada' }, mood: 'normal' };
   if (!over && !SCREENS.has(topId)) return null;
   const r = ui.result;
   // al perder, la canción de la ronda se frena un momento (tapeStop) antes de entrar la de la tienda
@@ -24,5 +27,10 @@ export function fortunaScene(topId) {
     : { scene: { list: 'fortuna', role: 'tienda' }, mood: 'tienda' };
 }
 
-/** Lista y ambiente de una ronda de Fortuna: la del guardián suena más dura. */
-export const fortunaRound = (game) => (game.hooks.guardian ? { role: 'jefe', mood: 'jefe' } : { role: 'ronda', mood: 'normal' });
+/** Lista y ambiente de una ronda de Fortuna: el guardián suena más duro, el gran guardián aún más y las salas altas aprietan. */
+export function fortunaRound(game) {
+  const c = game.custom || {}, g = c.guardian && GUARDIANS[c.guardian];
+  if (g && g.grand) return { role: 'gran', mood: 'jefe' };
+  if (game.hooks.guardian) return { role: 'jefe', mood: 'jefe' };
+  return c.run && c.run.sala >= HIGH_SALA ? { role: 'alta', mood: 'normal' } : { role: 'ronda', mood: 'normal' };
+}

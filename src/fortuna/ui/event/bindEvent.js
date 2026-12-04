@@ -4,6 +4,7 @@ import { playSfx } from '../../../audio/index.js';
 import { emit } from '../../../app/bus.js';
 import { getRun, getMeta, saveFortuna, inSandbox } from '../../run/fortunaStore.js';
 import { chooseEvent } from '../../encrucijadas/chooseEvent.js';
+import { encrucijadaById } from '../../config/encrucijadas.js';
 import { renderEvent } from './renderEvent.js';
 import { openPack } from '../../flow/openPack.js';
 import { ui } from '../../flow/state.js';
@@ -23,7 +24,8 @@ function pick(i) {
   const meta = getMeta(), practice = inSandbox();
   if (!practice) note(meta, r);
   saveFortuna();
-  playSfx(i >= 0 ? 'jBuy' : 'ui');
+  const e = i >= 0 && encrucijadaById(r.event), gamble = e && e.opts[i].gamble;
+  playSfx(gamble ? 'fGamble' : i >= 0 ? 'jBuy' : 'ui', { won: !!run.gambleWon });
   emit('fortuna', { kind: 'event', run, meta, event: r.event, opt: r.opt, gambleWon: !!run.gambleWon, practice });
   delete run.gambleWon;
   if (i < 0) { close(run); return; }
@@ -39,7 +41,7 @@ function close(run) {
 
 /** Botones de la encrucijada. */
 export function bindEvent() {
-  onOpen('ov-fevent', renderEvent);
+  onOpen('ov-fevent', () => { renderEvent(); if (!ui.eventOut) playSfx('fEvent'); });
   $('fe-opts').addEventListener('click', (e) => { const b = e.target.closest('[data-opt]'); if (b) pick(+b.dataset.opt); });
   $('fe-skip').addEventListener('click', () => (ui.eventOut ? (playSfx('ui'), close(getRun())) : pick(-1)));
 }

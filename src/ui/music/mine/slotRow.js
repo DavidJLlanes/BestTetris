@@ -3,7 +3,7 @@ import { formatTime } from '../../../util/formatTime.js';
 import { mb } from '../../../audio/custom/index.js';
 import { currentSong } from '../../../audio/songs/index.js';
 
-const ROLE = { home: 'menú principal', settings: 'ajustes y perfil', results: 'trofeos y resultados', ronda: 'rondas', tienda: 'sala y tienda', jefe: 'guardián', victoria: 'victoria' };
+const ROLE = { home: 'menú principal', settings: 'ajustes y perfil', results: 'trofeos y resultados', ronda: 'rondas', tienda: 'sala y tienda', jefe: 'guardián', victoria: 'victoria', alta: 'salas altas', gran: 'gran guardián', encrucijada: 'encrucijadas' };
 
 function detail(t) {
   if (t.custom) return [formatTime(t.end - t.start), mb(t.size || 0), t.bpm ? `${Math.round(t.bpm)} BPM` : null].filter(Boolean).join(' · ');
