@@ -651,7 +651,7 @@
                 <div class="mz-btext"><small id="mz-bkicker"></small><b id="mz-bname"></b><span id="mz-bline"></span></div>
                 <button class="mz-bnav" id="mz-bnext" aria-label="Barrio siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
-              <div class="mz-bprog"><span class="mz-bstars" id="mz-bstars"></span><i class="mz-bbar" id="mz-bbar"><em></em></i></div>
+              <div class="mz-bprog"><span class="mz-bstars" id="mz-bstars"></span><i class="mz-bbar" id="mz-bbar"><em></em></i><button class="mz-light" id="mz-light" aria-label="Iluminar el barrio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Iluminar <b id="mz-light-n"></b></button></div>
             </section>
             <div class="mz-hub-links">
               <button class="mz-free" id="mz-free-go"><span class="mz-free-art" aria-hidden="true" id="mz-free-art"></span><span class="mz-free-text"><small>Partida libre</small><b>Sin límite</b><span id="mz-free-best"></span></span></button>
@@ -687,6 +687,23 @@
       </div>
     </div>
 
+    <div class="overlay fx" id="ov-mcity" hidden>
+      <div class="card fcard mzcity">
+        <header class="f-head">
+          <button class="f-back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="f-title"><small id="mc-kicker"></small><h2 id="mc-title"></h2></div>
+          <span class="f-head-side" id="mc-coins"></span>
+        </header>
+        <div class="mc-body">
+          <div class="mc-sky" id="mc-sky"></div>
+          <div class="mc-side">
+            <p class="mc-bonus" id="mc-bonus"></p>
+            <ul class="mc-venues" id="mc-venues"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="overlay fx" id="ov-mshop" hidden>
       <div class="card fcard mzshop">
         <header class="f-head">
@@ -717,6 +734,7 @@
           <li><b>Giros:</b> toca una pieza de la bandeja (sin arrastrarla) para girarla. Cada nivel da unos pocos giros; en la partida libre se ganan limpiando líneas.</li>
           <li><b>Potenciadores:</b> martillo, cambio, giros extra, comodín, cohete, deshacer, más piezas y bomba. Se abren al avanzar por la ciudad, la primera vez te regalan dos y luego se compran con monedas en la tienda (o en plena partida, si te llegan).</li>
           <li><b>Monedas:</b> se ganan al superar niveles (más la primera vez y por cada estrella nueva) y en la partida libre. Nunca se compran con dinero.</li>
+          <li><b>Ciudad Neón:</b> con monedas enciendes los cinco locales de cada barrio (cada uno regala un potenciador). Un barrio con todo encendido te da un 10 % más de monedas para siempre. Del barrio 7 en adelante cada barrio trae una pieza nueva, que al llegar a él pasa también a la partida libre.</li>
           <li><b>Sin sitio:</b> si ninguna pieza de la bandeja cabe (ni girándola), se acaba, salvo que tengas un potenciador que te saque del apuro. Una pieza apagada es una que ya no cabe.</li>
           <li class="mz-only-keys"><b>Teclado y mando:</b> flechas o cruceta mueven la pieza, Q/E o LB/RB la cambian, R o Y la giran, Espacio o A la colocan, F o X abren los potenciadores.</li>
         </ol>

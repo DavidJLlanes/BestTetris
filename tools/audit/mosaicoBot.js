@@ -1,5 +1,7 @@
 import { canPlace } from '../../src/mosaico/core/board/canPlace.js';
 import { wouldClear } from '../../src/mosaico/core/board/wouldClear.js';
+import { rotatePiece } from '../../src/mosaico/core/shapes/rotatePiece.js';
+import { rotateSlot } from '../../src/mosaico/core/game/rotateSlot.js';
 
 /** Contacto de la pieza con bordes y bloques (cuanto más encajada, mejor). */
 function snug(grid, size, piece, x, y) {
@@ -13,10 +15,10 @@ function snug(grid, size, piece, x, y) {
   return n;
 }
 
-/** Jugador automático codicioso: la jugada que más limpia y, si empata, la más encajada. */
-export function botMove(game) {
+/** La mejor jugada con las piezas tal como están en la bandeja. */
+function bestOf(game, tray) {
   let best = null;
-  game.tray.forEach((p, slot) => {
+  tray.forEach((p, slot) => {
     if (!p) return;
     for (let y = 0; y <= game.size - p.h; y++) for (let x = 0; x <= game.size - p.w; x++) {
       if (!canPlace(game.grid, game.size, p, x, y)) continue;
@@ -26,4 +28,19 @@ export function botMove(game) {
     }
   });
   return best;
+}
+
+/**
+ * Jugador automático codicioso: la jugada que más limpia y, si empata, la más encajada. Si nada
+ * cabe y quedan giros, gira la pieza que encaje mejor (gastando giros en la partida) y la devuelve.
+ */
+export function botMove(game) {
+  const best = bestOf(game, game.tray);
+  if (best || !(game.spins > 0)) return best;
+  for (let turns = 1; turns <= Math.min(3, game.spins); turns++) {
+    const tray = game.tray.map((p) => { let q = p; for (let k = 0; q && k < turns; k++) q = rotatePiece(q); return q; });
+    const m = bestOf(game, tray);
+    if (m) { for (let k = 0; k < turns; k++) rotateSlot(game, m.slot); return m; }
+  }
+  return null;
 }

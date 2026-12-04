@@ -7,6 +7,9 @@ import { starsFor } from '../core/level/starsFor.js';
 import { saveLevel } from '../progress/saveLevel.js';
 import { renderOver } from '../ui/renderOver.js';
 import { playStars } from '../ui/over/playStars.js';
+import { coinMult } from '../progress/coinMult.js';
+import { SHAPES_BY_BARRIO } from '../config/shapes.js';
+import { FREE_BASE } from '../progress/freeSet.js';
 import { levelCoins } from '../progress/levelCoins.js';
 import { freeCoins } from '../progress/freeCoins.js';
 import { grantBoosts } from '../progress/grantBoosts.js';
@@ -23,13 +26,15 @@ export function finishMosaico() {
   if (mz.kind === 'level') {
     const stars = starsFor(g), prevBest = (data.levelBest || {})[mz.levelN] || 0;
     const before = saveLevel(mz.levelN, stars, g.score);
-    info = { level: mz.level, stars, before, prevBest, coins: levelCoins(mz.level, stars, before) };
+    const shapes = mz.level.boss && stars && !before && mz.level.barrio + 1 >= FREE_BASE ? SHAPES_BY_BARRIO[mz.level.barrio + 1] || [] : [];
+    info = { level: mz.level, stars, before, prevBest, shapes, coins: levelCoins(mz.level, stars, before) };
   } else {
     const prev = data.best.free || 0;
     data.best.free = Math.max(prev, g.score);
     saveMosaico();
     info = { prevBest: prev, coins: freeCoins(g.score) };
   }
+  info.coins = Math.round(info.coins * coinMult()); // los barrios que brillan enteros dan más
   earnCoins(info.coins);
   info.fresh = grantBoosts();
   app.screen = 'mover';

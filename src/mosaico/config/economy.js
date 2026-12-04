@@ -14,4 +14,4 @@ export const COINS = {
 };
 
 /** Giros: en la partida libre se empieza con unos y se ganan limpiando líneas. */
-export const SPINS = { free: 3, freeEvery: 6, freeMax: 5 };
+export const SPINS = { free: 2, freeEvery: 10, freeMax: 3 };

@@ -4,6 +4,7 @@ import { initAudio } from '../../audio/index.js';
 import { hideOverlays } from '../../ui/overlays.js';
 import { createGame } from '../core/game/createGame.js';
 import { buildLevel } from '../levels/buildLevel.js';
+import { freeSet } from '../progress/freeSet.js';
 import { resetFx } from '../fx/resetFx.js';
 import { resetHud } from '../ui/hud/resetHud.js';
 import { resetBar } from '../ui/boost/resetBar.js';
@@ -16,7 +17,7 @@ export function startMosaico(kind = 'free', n = mz.levelN) {
   mz.kind = kind;
   mz.levelN = n;
   mz.level = kind === 'level' ? buildLevel(n) : null;
-  mz.game = createGame(mz.level || {});
+  mz.game = createGame(mz.level || { set: freeSet() });
   setRescue(mz.game, kind);
   mz.drag = null; mz.overAt = 0; mz.aim = null; mz.bar.on = false;
   mz.cursor.slot = 0; mz.cursor.x = 2; mz.cursor.y = 2;

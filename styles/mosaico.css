@@ -259,3 +259,32 @@ body:not(.is-phone).layout-side .msh-list { grid-template-columns: 1fr 1fr; }
 .mo-coins b { display: inline-flex; align-items: center; gap: 5px; color: #ffd76a; }
 .mo-fresh span { display: inline-flex; align-items: center; gap: 8px; color: #9fffc8; }
 .mo-fresh svg { width: 18px; height: 18px; }
+
+/* Ciudad Neón (fase 5): iluminar locales */
+.mz-light { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ba) 55%, transparent); background: color-mix(in srgb, var(--ba) 14%, transparent); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.mz-light[hidden] { display: none; }
+.mz-light svg { width: 15px; height: 15px; color: var(--ba); }
+.mz-light b { color: var(--ba); }
+.mz-light.full { box-shadow: 0 0 14px color-mix(in srgb, var(--ba) 50%, transparent); }
+.mzcity { --ba: #46e6ff; --bb: #5cff9d; }
+.mzcity .f-title h2 { background: linear-gradient(90deg, var(--ba), var(--bb)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mc-body { display: grid; gap: 14px; }
+body:not(.is-phone).layout-side .mc-body { grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: stretch; }
+.mc-sky { position: relative; min-height: 170px; border-radius: 18px; overflow: hidden; background: #0d0a2a; border: 1px solid color-mix(in srgb, var(--ba) 40%, transparent); box-shadow: 0 0 40px color-mix(in srgb, var(--ba) 14%, transparent); }
+.mc-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mc-side { display: grid; gap: 10px; align-content: start; }
+.mc-bonus { margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.45; color: var(--muted); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+.mc-bonus b { color: var(--ba); }
+.mc-venues { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mc-venue { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); }
+.mc-venue.lit { border-color: color-mix(in srgb, var(--ba) 55%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--ba) 14%, transparent), transparent), var(--glass); }
+.mc-venue.lit .msh-ic { color: var(--ba); box-shadow: 0 0 14px color-mix(in srgb, var(--ba) 45%, transparent); }
+.mc-venue.just { animation: msh-bought .6s ease-out; }
+.mc-on { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ba); }
+.layout-stacked .mzcity { display: flex; flex-direction: column; }
+.layout-stacked .mc-body { flex: 1; min-height: 0; grid-template-rows: minmax(150px, 1fr) auto; }
+.is-phone .mc-venue { padding: 6px 10px; }
+.mz-shape { width: 22px; height: auto; max-height: 22px; }
+.is-phone #ov-mover .fr-rows { gap: 5px; }
+.is-phone #ov-mover .fr-rows li { padding: 6px 12px; font-size: 13px; }
+.is-phone #ov-mover .mo-score { padding-block: 8px; }

@@ -19,9 +19,15 @@ export const SHAPES = {
   escuadra: { rows: ['#..', '#..', '###'], color: 'J', weight: 3 },
   losa: { rows: ['##', '##', '##'], color: 'T', weight: 4 },
   bloque: { rows: ['###', '###', '###'], color: 'O', weight: 2 },
+  gancho: { rows: ['#.#', '###'], color: 'J', weight: 3 },
+  cruz: { rows: ['.#.', '###', '.#.'], color: 'T', weight: 2 },
+  diagonal: { rows: ['#.', '.#'], color: 'S', weight: 3 },
+  escalon: { rows: ['#..', '##.', '.##'], color: 'Z', weight: 2 },
+  palo: { rows: ['###', '.#.', '.#.'], color: 'I', weight: 2 },
+  bota: { rows: ['#.', '#.', '#.', '##'], color: 'L', weight: 3 },
 };
 
-/** Formas de la partida libre (en la fase de la ciudad se irán desbloqueando). */
+/** Todas las formas (la partida libre usa las de progress/freeSet: se abren venciendo jefes). */
 export const FREE_SET = Object.keys(SHAPES);
 
 /** Formas que se suman en cada barrio de la ciudad (las de antes siguen saliendo). */
@@ -32,6 +38,12 @@ export const SHAPES_BY_BARRIO = [
   ['escuadra'],
   ['losa'],
   ['bloque'],
+  ['gancho'],
+  ['diagonal'],
+  ['bota'],
+  ['cruz'],
+  ['escalon'],
+  ['palo'],
 ];
 
 /** Formas que pueden salir en un barrio (0 a 11). */

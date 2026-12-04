@@ -4,6 +4,7 @@ import { BARRIOS, LEVEL_COUNT } from '../config/barrios.js';
 import { starsHtml } from './map/levelNodeHtml.js';
 import { BOOST_ICONS, COIN_ICON } from './boost/boostIcons.js';
 import { BOOSTER_GIFT } from '../config/boosters.js';
+import { shapeIcon, shapeName } from './shapeIcon.js';
 
 const row = (label, value, i) => `<li style="--i:${i}"><span>${label}</span><b>${value}</b></li>`;
 const END = { win: '¡Nivel superado!', pieces: 'Sin piezas', stuck: 'Sin sitio', bomb: 'Ha estallado una bomba' };
@@ -26,6 +27,7 @@ export function renderOver(g, info) {
     !L && row('Tableros limpios', g.perfects || '—', 3),
     row('Piezas colocadas', g.placed, 4),
     info.coins > 0 && `<li class="mo-coins" style="--i:5"><span>Monedas</span><b>+${info.coins}${COIN_ICON}</b></li>`,
+    ...(info.shapes || []).map((id, k) => `<li class="mo-fresh" style="--i:${5 + k}"><span>${shapeIcon(id)}Nueva pieza en la partida libre</span><b>${shapeName(id)}</b></li>`),
     ...(info.fresh || []).map((b, k) => `<li class="mo-fresh" style="--i:${6 + k}"><span>${BOOST_ICONS[b.id]}Nuevo potenciador: ${b.name}</span><b>×${BOOSTER_GIFT}</b></li>`),
   ].filter(Boolean).join('');
   const next = L && g.won && L.n < LEVEL_COUNT;
