@@ -1,4 +1,5 @@
 import { playSfx } from '../../audio/index.js';
+import { emit } from '../../app/bus.js';
 import { vibrate } from '../../input/haptics.js';
 import { boosterById } from '../config/boosters.js';
 import { applyBoost } from '../core/boost/applyBoost.js';
@@ -27,6 +28,7 @@ export function fireBoost(id, arg) {
   spawnBoost(r, b, arg, mz.layout, document.documentElement.classList.contains('q-low'));
   playSfx(b.aim ? 'mBoom' : 'mBoost', { id });
   vibrate(b.aim ? 30 : 12);
+  emit('mosaicoPlay', { r: { id }, mz: g }); // logros
   afterChange();
   return true;
 }

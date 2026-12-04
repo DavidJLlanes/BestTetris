@@ -1,4 +1,5 @@
 import { playSfx } from '../../audio/index.js';
+import { emit } from '../../app/bus.js';
 import { vibrate } from '../../input/haptics.js';
 import { playPiece } from '../core/game/playPiece.js';
 import { spawnPlace } from '../fx/spawnPlace.js';
@@ -24,6 +25,7 @@ export function commitPlay(slot, x, y) {
     playSfx(r.perfect ? 'mPerfect' : 'mClear', { n: r.n, combo: r.combo });
     vibrate(r.n >= 2 ? 30 : 16);
   } else vibrate(8);
+  emit('mosaicoPlay', { r, mz: mz.game }); // logros
   afterChange();
   return true;
 }

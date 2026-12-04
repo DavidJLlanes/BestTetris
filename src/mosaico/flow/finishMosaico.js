@@ -52,5 +52,5 @@ export function finishMosaico() {
   showOverlay('ov-mover');
   if (info.level && info.stars && !info.day) playStars(info.stars);
   if (info.coins) playSfx('mCoin');
-  emit('mosaicoEnd', { game: g, kind: mz.kind, ...info });
+  emit('mosaico', { kind: mz.kind, mz: g, won: g.won, boss: !!(mz.level && mz.level.boss), barrio: mz.level ? mz.level.barrio : -1, boosts: g.boosts || 0, save: getMosaico() }); // logros
 }

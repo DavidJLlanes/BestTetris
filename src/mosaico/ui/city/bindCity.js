@@ -1,6 +1,8 @@
 import { $ } from '../../../util/dom.js';
 import { playSfx } from '../../../audio/index.js';
 import { vibrate } from '../../../input/haptics.js';
+import { emit } from '../../../app/bus.js';
+import { getMosaico } from '../../store/mosaicoStore.js';
 import { pushOverlay } from '../../../ui/overlays.js';
 import { registerTabs } from '../../../ui/nav/navHandlers.js';
 import { nopeCard } from '../../../ui/modeCards/nopeCard.js';
@@ -26,6 +28,7 @@ export function bindCity() {
     const k = +btn.dataset.venue;
     if (!lightVenue(mapState.barrio, k)) { nopeCard(btn); return; }
     playSfx('mUnlock'); playSfx('mCoin'); vibrate([10, 30, 10]);
+    emit('mosaico', { kind: 'light', save: getMosaico() }); // logros
     renderCity(); renderHub();
     const li = $('mc-venues').children[k];
     if (li) li.classList.add('just');
