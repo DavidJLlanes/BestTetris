@@ -1,13 +1,14 @@
 import { RECIPES } from '../talismans/fusions.js';
 import { FUSION_PRICE } from '../config/balance.js';
 import { EDICION_IDS } from '../config/ediciones.js';
+import { fusedSticker } from './fusedSticker.js';
 
 /** La mejor edición de las dos (la que va más tarde en la lista es más rara). */
 const bestEd = (x, y) => [x, y].filter(Boolean).sort((p, q) => EDICION_IDS.indexOf(q) - EDICION_IDS.indexOf(p))[0] || null;
 
 /**
  * Funde los dos talismanes de una receta en uno, en el hueco del primero. Se queda la mejor
- * edición y, si uno era eterno, la fusión también. Devuelve { ok, reason }.
+ * edición y la pegatina que manda (ver fusedSticker). Devuelve { ok, reason }.
  */
 export function fuseTalismans(run, recipeId) {
   const r = RECIPES.find((x) => x.id === recipeId);
@@ -19,7 +20,7 @@ export function fuseTalismans(run, recipeId) {
   const fused = { id: r.id, v: 0 };
   const ed = bestEd(A.ed, B.ed);
   if (ed) fused.ed = ed;
-  if (A.stk === 'eterno' || B.stk === 'eterno') fused.stk = 'eterno';
+  Object.assign(fused, fusedSticker(A, B));
   run.talismans[Math.min(ia, ib)] = fused;
   run.talismans.splice(Math.max(ia, ib), 1);
   run.coins -= FUSION_PRICE;

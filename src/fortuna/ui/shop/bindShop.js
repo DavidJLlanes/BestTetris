@@ -58,7 +58,7 @@ export function bindShop() {
       if (!r.ok) { playSfx('denied'); shopToast(REASONS[r.reason] || 'No se puede'); return; }
       playSfx('jBuy');
       changed(run, 'buy');
-      if (it.k === 'sobre') openPack(it.kind);
+      if (it.k === 'sobre') openPack(it.kind, 'shop', { fresh: true });
       return;
     }
     const fu = e.target.closest('[data-fuse]');

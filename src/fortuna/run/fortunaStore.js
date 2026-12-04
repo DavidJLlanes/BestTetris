@@ -1,4 +1,6 @@
 import { load, save, onReplace } from '../../storage/store.js';
+import { cleanRun } from './clean/cleanRun.js';
+import { cleanMeta } from './clean/cleanMeta.js';
 
 /**
  * Lo que Fortuna guarda en el navegador (clave 'fortuna'): la partida en curso (run) y lo que
@@ -10,8 +12,8 @@ let sandbox = null; // partida de práctica (tutorial): no se guarda ni toca la 
 
 export function getFortuna() {
   if (!data) {
-    const d = load('fortuna', null) || {};
-    data = { run: d.run || null, meta: { ...EMPTY_META(), ...(d.meta || {}) } };
+    const d = load('fortuna', null) || {}; // puede venir de una copia importada o de la cuenta: se limpia
+    data = { run: cleanRun(d.run), meta: cleanMeta({ ...EMPTY_META(), ...(d.meta || {}) }) };
   }
   return data;
 }

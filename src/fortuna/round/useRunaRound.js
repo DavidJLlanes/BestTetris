@@ -7,6 +7,6 @@ export function useRunaRound(g, slot) {
   if (!r.use(g)) return false;
   c.run.runas.splice(slot, 1);
   c.runasUsed++;
-  g.emit('fortunaRuna', { id, slot });
+  g.emit('fortunaRuna', { id, slot, practice: !!c.run.tutorial });
   return true;
 }

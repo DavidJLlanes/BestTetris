@@ -1,7 +1,7 @@
 import { $ } from '../../../util/dom.js';
 import { getRun } from '../../run/fortunaStore.js';
 import { rerollPrice } from '../../shop/rollShop.js';
-import { sellPrice } from '../../shop/talismanPrice.js';
+import { sellValue } from '../../shop/sellValue.js';
 import { talismanById } from '../../talismans/index.js';
 import { roundTarget } from '../../run/roundTarget.js';
 import { formatNumber } from '../../../util/formatNumber.js';
@@ -35,7 +35,7 @@ export function renderShop() {
   renderMine($('fh-mine'), run, { slotsEl: $('fh-slots'), selectable: true, sel: ui.sellSlot });
   const t = ui.sellSlot != null && talismanById(run.talismans[ui.sellSlot].id);
   $('fh-sell').disabled = !t;
-  $('fh-sell').innerHTML = t ? `Vender ${COIN_SVG}${sellPrice(run, t, run.talismans[ui.sellSlot].ed)}` : 'Vender';
+  $('fh-sell').innerHTML = t ? `Vender ${COIN_SVG}${sellValue(run, run.talismans[ui.sellSlot])}` : 'Vender';
   $('fh-fuse').innerHTML = fusionBar(run);
   $('fh-next').textContent = run.tutorial ? 'Terminar tutorial' : 'Siguiente ronda';
   $('fh-sell-note').textContent = run.talismans.length ? (t ? `${t.name} seleccionado.` : 'Toca un talismán para venderlo. Se aplican de izquierda a derecha.') : '';

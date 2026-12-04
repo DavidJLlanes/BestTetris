@@ -1,6 +1,7 @@
 import { $ } from '../../../util/dom.js';
 import { playSfx } from '../../../audio/index.js';
-import { getRun } from '../../run/fortunaStore.js';
+import { getRun, getMeta } from '../../run/fortunaStore.js';
+import { codeLocked } from '../../daily/codeLocked.js';
 import { beginRun } from '../../flow/beginRun.js';
 import { openSala } from '../../flow/openSala.js';
 import { confirmTap } from '../confirmTap.js';
@@ -26,6 +27,8 @@ export function bindDaily() {
     e.preventDefault();
     const code = parseRunCode($('f-seed-code').value), btn = e.submitter || $('f-seed').querySelector('button');
     if (!code || !BOLSAS[code.bi]) { playSfx('denied'); $('f-seed-note').textContent = 'Ese código no vale: tiene la forma K3F9QZ-12.'; return; }
+    const locked = codeLocked(code, getMeta());
+    if (locked) { playSfx('denied'); $('f-seed-note').textContent = locked; return; }
     if (busy(btn)) return;
     beginRun(BOLSAS[code.bi].id, code.risk, null, { seed: code.seed, seeded: true });
     playSfx('jUnlock');

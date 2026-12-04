@@ -23,6 +23,6 @@ export function recordMeta(meta, run, out, coinsEarned) {
     meta.winsByRisk[run.risk] = (meta.winsByRisk[run.risk] || 0) + 1;
     meta.winsByBolsa = meta.winsByBolsa || {};
     meta.winsByBolsa[run.bolsaId] = (meta.winsByBolsa[run.bolsaId] || 0) + 1;
-    meta.maxRisk = Math.min(RISKS.length, Math.max(meta.maxRisk || 1, run.risk + 1));
+    if (run.risk <= (meta.maxRisk || 1)) meta.maxRisk = Math.min(RISKS.length, Math.max(meta.maxRisk || 1, run.risk + 1)); // solo abre el siguiente si este ya lo tenías (la del día o un código pueden traer uno cerrado)
   }
 }
