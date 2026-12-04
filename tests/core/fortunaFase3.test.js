@@ -106,17 +106,18 @@ test('El Muro pide un 50 % más en su ronda', () => {
   run.bosses[1] = 'simple';
   const t = roundTarget(run, 1, 2);
   run.bosses[1] = 'muro';
-  assert.equal(roundTarget(run, 1, 2), t * 1.5);
+  const k = roundTarget(run, 1, 2) / t; // con el redondeo a cifras bonitas
+  assert.ok(k > 1.45 && k < 1.6, String(k));
 });
 
 test('riesgos 6 a 8: menos recompensa, menos descartes y guardianes más duros', async () => {
   const { riskRules } = await import('../../src/fortuna/config/risks.js');
   const r8 = riskRules(8);
-  assert.deepEqual([r8.rewardDelta, r8.discardsDelta, r8.bossMult], [-1, -1, 1.5]);
+  assert.deepEqual([r8.rewardDelta, r8.discardsDelta, r8.bossMult], [-1, -1, 1.4]);
   const a = newRun({ seed: 1, risk: 5 }), b = newRun({ seed: 1, risk: 8 });
   b.bosses = { ...a.bosses };
   const k = roundTarget(b, 1, 2) / roundTarget(a, 1, 2);
-  assert.ok(k > 1.4 && k < 1.6, String(k));
+  assert.ok(k > 1.3 && k < 1.5, String(k));
 });
 
 test('bolsas nuevas: sellada, rúnica y relicario', () => {

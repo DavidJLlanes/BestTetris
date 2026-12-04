@@ -57,9 +57,9 @@ test('el guardián Exigente anula las simples', () => assert.equal(scoreCascade(
 test('objetivos crecientes por ronda y sala, y más con riesgo 3', () => {
   const run = newRun({ seed: 1 });
   run.bosses[1] = 'simple';
-  assert.deepEqual([0, 1, 2].map((r) => roundTarget(run, 1, r)), [600, 900, 1200]);
+  assert.deepEqual([0, 1, 2].map((r) => roundTarget(run, 1, r)), [450, 680, 900]);
   assert.ok(roundTarget(run, 8, 2) > roundTarget(run, 7, 2));
-  assert.equal(roundTarget(newRun({ seed: 1, risk: 3 }), 1, 0), 750);
+  assert.equal(roundTarget(newRun({ seed: 1, risk: 3 }), 1, 0), 560);
 });
 
 test('las bolsas iniciales tienen sus piezas y mejoras', () => {

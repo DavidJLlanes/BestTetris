@@ -17,6 +17,8 @@ import { buyItem } from '../../src/fortuna/shop/buyItem.js';
 import { TALISMANS } from '../../src/fortuna/talismans/index.js';
 import { roundTarget } from '../../src/fortuna/run/roundTarget.js';
 import { aim } from './bot.js';
+import { contratoById } from '../../src/fortuna/config/contratos.js';
+import { roundSummary } from '../../src/fortuna/contratos/roundSummary.js';
 
 const DT = 1 / 60;
 const ALL = new Set(TALISMANS.map((t) => t.id));
@@ -33,8 +35,9 @@ export function playRound(run, seed) {
     tick(g, DT); frames++;
   }
   const c = g.custom;
+  const left = Math.max(0, c.limit - g.stats.pieces), k = c.contract && contratoById(c.contract);
   return {
-    g, result: { won: g.won, left: Math.max(0, c.limit - g.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName, talismans: c.run.talismans, levels: c.run.levels },
+    g, result: { contract: k && g.won && k.met(roundSummary(c, left)) ? k.id : null, won: g.won, left: Math.max(0, c.limit - g.stats.pieces), coins: c.coins, breaks: c.breaks, plays: c.plays, lines: c.lines, bestPlay: c.bestPlay, bestName: c.bestName, talismans: c.run.talismans, levels: c.run.levels },
   };
 }
 
