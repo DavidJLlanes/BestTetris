@@ -1,6 +1,7 @@
 import { $ } from '../../util/dom.js';
 import { computeLayout } from '../render/computeLayout.js';
 import { placeBar } from './boost/placeBar.js';
+import { placeCoach } from '../tutorial/placeCoach.js';
 
 const st = { canvas: null, ctx: null, key: '', dpr: 1 };
 
@@ -23,6 +24,7 @@ export function stage(mz) {
     s.left = `${hud.x}px`; s.top = `${hud.y}px`; s.width = `${hud.w}px`; s.height = `${hud.h}px`;
     root.classList.toggle('mz-wide', wide);
     placeBar(root, mz.layout);
+    placeCoach(mz.layout);
     root.style.setProperty('--mz-cell', `${mz.layout.cell}px`);
   }
   return { ctx: st.ctx, dpr: st.dpr, layout: mz.layout };

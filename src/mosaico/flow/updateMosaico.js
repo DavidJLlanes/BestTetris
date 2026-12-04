@@ -11,6 +11,7 @@ import { refreshTarget } from '../input/moveDrag.js';
 import { cursorTarget } from '../input/cursorTarget.js';
 import { getMosaico } from '../store/mosaicoStore.js';
 import { finishMosaico } from './finishMosaico.js';
+import { tut } from '../tutorial/tutorialState.js';
 
 const LIFT = 0.11; // segundos que tarda la pieza en crecer al cogerla
 const RESULT_DELAY = 1.25;
@@ -27,6 +28,7 @@ export function updateMosaico(dt) {
   if (mz.drag && mz.drag.lift < 1) { mz.drag.lift = Math.min(1, mz.drag.lift + dt / LIFT); refreshTarget(); }
   if (app.lastInput === 'touch') mz.cursor.on = false;
   updateFx(playing ? dt : dt * 0.5);
+  if (playing && tut.on) tut.t += dt;
   const { ctx, dpr, layout } = stage(mz);
   if (!layout) return;
   if (mz.cursor.on && !mz.aim) cursorTarget(g, mz.cursor);

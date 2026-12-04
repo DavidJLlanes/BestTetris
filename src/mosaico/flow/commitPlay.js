@@ -8,6 +8,7 @@ import { spawnTiles } from '../fx/spawnTiles.js';
 import { afterChange } from './afterChange.js';
 import { cueState } from './cues/cueState.js';
 import { playCues } from './cues/playCues.js';
+import { advanceTutorial } from '../tutorial/advanceTutorial.js';
 import { mz } from './state.js';
 
 /** Coloca de verdad una pieza: reglas, efectos, sonido y vibración. Devuelve si se pudo. */
@@ -31,5 +32,6 @@ export function commitPlay(slot, x, y) {
   playCues(mz.game, before);
   emit('mosaicoPlay', { r, mz: mz.game }); // logros
   afterChange();
+  advanceTutorial('place', r.n);
   return true;
 }

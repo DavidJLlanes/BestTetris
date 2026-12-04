@@ -10,6 +10,10 @@ import { resetFx } from '../fx/resetFx.js';
 import { resetHud } from '../ui/hud/resetHud.js';
 import { resetBar } from '../ui/boost/resetBar.js';
 import { setRescue } from './setRescue.js';
+import { needsTutorial } from '../tutorial/needsTutorial.js';
+import { setupTutorial } from '../tutorial/setupTutorial.js';
+import { renderCoach } from '../tutorial/renderCoach.js';
+import { tut } from '../tutorial/tutorialState.js';
 import { mz } from './state.js';
 
 /** Empieza una partida de Mosaico: la libre, el nivel n de la ciudad o el reto del día. */
@@ -20,6 +24,8 @@ export function startMosaico(kind = 'free', n = mz.levelN) {
   mz.level = kind === 'level' ? buildLevel(n) : kind === 'daily' ? dailyLevel() : null;
   mz.game = createGame(mz.level || { set: freeSet() });
   setRescue(mz.game, kind);
+  tut.on = false;
+  if (needsTutorial(kind, n)) setupTutorial(mz.game);
   mz.drag = null; mz.overAt = 0; mz.aim = null; mz.bar.on = false;
   mz.cursor.slot = 0; mz.cursor.x = 2; mz.cursor.y = 2;
   resetFx();
@@ -35,5 +41,6 @@ export function startMosaico(kind = 'free', n = mz.levelN) {
   resetHud(mz);
   resetBar();
   app.screen = 'mosaico';
+  renderCoach();
   if (mz.level && mz.level.boss) playSfx('mBossIn');
 }

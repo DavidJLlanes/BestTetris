@@ -10,6 +10,7 @@ import { drawDragged } from './drawDragged.js';
 import { drawParticles } from './drawParticles.js';
 import { drawTexts } from './drawTexts.js';
 import { drawAim } from './drawAim.js';
+import { drawHint } from './drawHint.js';
 
 /** Un fotograma de Mosaico: tablero (con su temblor), avance de la jugada, bandeja, pieza en la mano y efectos. */
 export function drawStage(ctx, dpr, mz, t) {
@@ -30,6 +31,7 @@ export function drawStage(ctx, dpr, mz, t) {
   drawShelf(ctx, layout);
   drawTray(ctx, dpr, game, layout, drag, cursor);
   drawAim(ctx, game, layout, mz.aim, t);
+  drawHint(ctx, dpr, game, layout, drag);
   drawDragged(ctx, dpr, layout, drag);
   drawParticles(ctx);
   drawTexts(ctx);

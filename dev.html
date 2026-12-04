@@ -631,6 +631,7 @@
       </div>
       <canvas class="mz-stage" id="mz-stage" aria-label="Tablero de Mosaico"></canvas>
       <div class="mz-boost" id="mz-boost" aria-label="Potenciadores"></div>
+      <div class="mz-coach" id="mz-coach" role="status" hidden><small id="mz-coach-step"></small><p id="mz-coach-text"></p><button class="mz-coach-skip" id="mz-coach-skip">Saltar</button></div>
       <div class="mz-stuck" id="mz-stuck" role="alert" hidden><p id="mz-stuck-t"></p><button class="btn" id="mz-giveup">Terminar</button></div>
       <p class="mz-keys" id="mz-keys"></p>
     </section>
@@ -755,6 +756,7 @@
           <li><b>Sin sitio:</b> si ninguna pieza de la bandeja cabe (ni girándola), se acaba, salvo que tengas un potenciador que te saque del apuro. Una pieza apagada es una que ya no cabe.</li>
           <li class="mz-only-keys"><b>Teclado y mando:</b> flechas o cruceta mueven la pieza, Q/E o LB/RB la cambian, R o Y la giran, Espacio o A la colocan, F o X abren los potenciadores.</li>
         </ol>
+        <button class="btn primary mz-retut" id="mz-retut">Repetir el tutorial</button>
       </div>
     </div>
 

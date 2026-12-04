@@ -7,6 +7,7 @@ import { bindBar } from '../ui/boost/bindBar.js';
 import { bindShop } from '../ui/shop/bindShop.js';
 import { bindCity } from '../ui/city/bindCity.js';
 import { bindAlbum } from '../ui/album/bindAlbum.js';
+import { bindCoach } from '../tutorial/bindCoach.js';
 
 /** Conecta Mosaico: inicio, pantallas de pausa y resultado, dedo, ratón, teclado. */
 export function initMosaico() {
@@ -19,4 +20,5 @@ export function initMosaico() {
   bindShop();
   bindCity();
   bindAlbum();
+  bindCoach();
 }
