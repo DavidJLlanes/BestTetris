@@ -5,7 +5,7 @@ import { leaveVersus } from '../../versus/startVersus.js';
 import { initAudio, menuChord } from '../../audio/index.js';
 import { vibrate } from '../../input/haptics.js';
 
-const LIVE = new Set(['play', 'countdown', 'versus', 'vcount']); // partida en marcha: pide confirmación
+const LIVE = new Set(['play', 'countdown', 'versus', 'vcount', 'mosaico']); // partida en marcha: pide confirmación
 const ARM_MS = 2600;
 let armTimer = 0;
 

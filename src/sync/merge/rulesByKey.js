@@ -10,6 +10,7 @@ import { keepLocal } from './rules/keepLocal.js';
 import { either } from './rules/either.js';
 import { mergeJourney } from './rules/mergeJourney.js';
 import { mergeFortuna } from './rules/mergeFortuna.js';
+import { mergeMosaico } from './rules/mergeMosaico.js';
 
 /** Cómo se fusiona cada clave del guardado. Una clave nueva en SAVE_KEYS necesita su regla aquí (lo vigila una prueba). */
 export const RULES = {
@@ -26,4 +27,5 @@ export const RULES = {
   editorDraft: newest,
   journey: mergeJourney,
   fortuna: mergeFortuna,
+  mosaico: mergeMosaico,
 };

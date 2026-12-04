@@ -13,6 +13,7 @@ export function playAgain() {
   if (forfeitGame({ show: true })) return; // Fortuna: reiniciar a medias es perder la ronda
   const m = app.modeDef || getMode(app.modeId);
   if (m && m.relaunch) m.relaunch();
+  else if (m && m.opens) m.opens();
   else if (m && m.opensMap) openJourney();
   else if (m && m.opensHub) openFortuna();
   else startGame(m || app.modeId);

@@ -7,6 +7,7 @@ export const MODE_ART = {
   tutorial: ['..aa..', '..a...', '......', 'b....b', 'bbb.bb'],
   journey: ['s....s', '..s...', '....s.', '.s....', '...s.s'],
   fortuna: ['..s...', '.aaa..', '..a.s.', 'wwwwww', 'bbbb.b'],
+  mosaico: ['.aa...', '.a..bb', 'wwwwww', 'b.bb.b', 'bb.bbb'],
   daily: ['..aa..', '.aaaa.', '..aa..', 'b.bb.b', 'bbbbbb'],
   puzzles: ['......', '.a..a.', 'aa.aaa', 'bb.bbb', 'bbbbb.'],
   marathon: ['...a..', '..aaa.', '......', 'b.bbbb', 'wwwwww'],

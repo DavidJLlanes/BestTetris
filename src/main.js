@@ -73,6 +73,7 @@ import { watchSongs } from './ui/music/watchSongs.js';
 import { initDecor } from './decor/index.js';
 import { initJourney } from './journey/initJourney.js';
 import { initFortuna } from './fortuna/initFortuna.js';
+import { initMosaico } from './mosaico/flow/initMosaico.js';
 import { watchHudLabels } from './ui/hudLabels.js';
 import { showDiagnostics } from './ui/diagnostics.js';
 import { bindSidePanels } from './ui/sidePanels.js';
@@ -140,6 +141,7 @@ initDecor();
 bindLiveSky();
 initJourney();       // Viaje: mapa del espacio, fichas, tienda, Atlas y sus partidas
 initFortuna();       // Fortuna: rondas con talismanes, tienda, bolsa y guardianes
+initMosaico();       // Mosaico: colocar piezas por niveles, con su propia pantalla
 watchHudLabels();
 showDiagnostics();
 bindSidePanels();

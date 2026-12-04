@@ -37,7 +37,7 @@ function ordered() {
 }
 
 /** Primeras tarjetas de las familias con número impar de modos: van a lo ancho para no dejar hueco. */
-const WIDE = new Set(FAMILIES.filter((f) => f.modes.length % 2).map((f) => f.modes[0]));
+const WIDE = new Set(FAMILIES.flatMap((f) => f.wide || (f.modes.length % 2 ? [f.modes[0]] : [])));
 
 /** Pantalla principal: botón Jugar, pestañas de familias y tarjetas de modo generadas del registro. */
 export function bindModeMenu() {
@@ -55,8 +55,8 @@ export function bindModeMenu() {
     if (b && b.classList.contains('locked')) { nopeCard(b); return; }
     if (b) {
       menuChord();
-      const m = getMode(b.dataset.mode), screen = m.opensMap || m.opensHub;
-      launchCard(b, () => (m.opensMap ? openJourney() : m.opensHub ? openFortuna() : startGame(b.dataset.mode)), { to: screen ? 'screen' : 'board' });
+      const m = getMode(b.dataset.mode), screen = m.opensMap || m.opensHub || m.opens;
+      launchCard(b, () => (m.opens ? m.opens() : m.opensMap ? openJourney() : m.opensHub ? openFortuna() : startGame(b.dataset.mode)), { to: screen ? 'screen' : 'board' });
     }
     const pz = e.target.closest('[data-open-puzzles]');
     if (pz) launchCard(pz, () => { playSfx('ui'); pushOverlay('ov-puzzles'); }, { to: 'screen' });

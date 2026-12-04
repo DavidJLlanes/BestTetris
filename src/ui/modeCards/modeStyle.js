@@ -7,6 +7,7 @@ export const MODE_STYLE = {
   marathon: ['#9a7bff', '#ff5fdc', 'glint'],
   journey: ['#46e6ff', '#ff5fdc', 'float'],
   fortuna: ['#ffd34f', '#ff5fdc', 'spin'],
+  mosaico: ['#5cff9d', '#46e6ff', 'pulse'],
   sprint: ['#3dffb0', '#00c2ff', 'tick'],
   ultra: ['#ffd23d', '#ff7b00', 'flick'],
   dig: ['#ffb070', '#ff7b3d', 'tick'],

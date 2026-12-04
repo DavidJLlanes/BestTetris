@@ -11,6 +11,7 @@ import { PINBALL_SFX } from './pinballSfx.js';
 import { FROG_SFX } from './frogSfx.js';
 import { FORTUNA_SFX } from './fortunaSfx.js';
 import { FORTUNA_SFX2 } from './fortunaSfx2.js';
+import { MOSAICO_SFX } from './mosaicoSfx.js';
 
 /**
  * Efectos de sonido. Cada uno recibe (bus, t, opciones) donde opciones puede llevar
@@ -88,4 +89,5 @@ export const SFX = {
   ...FROG_SFX,
   ...FORTUNA_SFX,
   ...FORTUNA_SFX2,
+  ...MOSAICO_SFX,
 };

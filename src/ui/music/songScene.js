@@ -30,6 +30,8 @@ function playScene(scr) {
 export function songScene() {
   const scr = app.screen;
   if (scr === 'play' || scr === 'countdown' || scr === 'pause') return playScene(scr);
+  if (scr === 'mosaico' || scr === 'mpause') return { scene: { list: chosenList({ id: 'mosaico' }).list, play: true }, duck: scr === 'mpause' };
+  if (scr === 'mover') return { scene: { list: 'menu', role: 'results' }, duck: false };
   if (scr === 'versus' || scr === 'vcount' || scr === 'vpause') {
     return { scene: { list: chosenList({ id: 'versus' }).list, play: true }, duck: scr === 'vpause' };
   }

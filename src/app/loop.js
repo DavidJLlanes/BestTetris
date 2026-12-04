@@ -17,6 +17,8 @@ import { timeScale } from '../effects/slowMotion.js';
 import { updateMusicTension } from './musicTension.js';
 import { versusActive, updateVersus } from '../versus/versusLoop.js';
 import { updateDecor } from '../decor/index.js';
+import { mosaicoActive } from '../mosaico/flow/mosaicoActive.js';
+import { updateMosaico } from '../mosaico/flow/updateMosaico.js';
 
 /** Bucle principal: un paso por fotograma de pantalla (60, 120 o 144 Hz, lo que dé el monitor). */
 let last = 0;
@@ -38,6 +40,13 @@ function frame(now) {
   if (versusActive()) { // dos jugadores: su propio bucle, el tablero normal no se dibuja
     if (app.screen === 'vpause' || app.screen === 'vover') pollGamepad(dt);
     updateVersus(dt);
+    updateDecor(dt, null);
+    perf.record(dt, performance.now() - t0);
+    return;
+  }
+  if (mosaicoActive()) { // Mosaico: su propia pantalla; en pausa y resultado, el mando navega los menús
+    if (app.screen !== 'mosaico') pollGamepad(dt);
+    updateMosaico(dt);
     updateDecor(dt, null);
     perf.record(dt, performance.now() - t0);
     return;

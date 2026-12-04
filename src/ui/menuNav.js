@@ -4,7 +4,7 @@ import { topOverlay, backOverlay, overlayDepth } from './overlays.js';
 import { resume } from '../app/pause.js';
 import { navItems } from './nav/navItems.js';
 import { spatialNext } from './nav/spatialNext.js';
-import { navHandler, tabHandler } from './nav/navHandlers.js';
+import { navHandler, tabHandler, backHandler } from './nav/navHandlers.js';
 import { padFocus } from './nav/padFocus.js';
 import { scrollPanel } from './nav/scrollPanel.js';
 
@@ -62,10 +62,16 @@ export function menuConfirm() {
 
 export function menuBack() {
   if (overlayDepth() > 1) { playSfx('ui'); backOverlay(); return; }
+  const top = topOverlay(), own = top && backHandler(top.id);
+  if (own && own()) return;
   if (app.screen === 'pause') resume();
 }
 
-export function menuStart() { if (app.screen === 'pause' && overlayDepth() <= 1) resume(); }
+export function menuStart() {
+  if (app.screen === 'pause' && overlayDepth() <= 1) resume();
+  const top = topOverlay(), own = top && overlayDepth() <= 1 && backHandler(top.id);
+  if (own) own();
+}
 
 /** LB/RB (o Q/E): cambia de pestaña en la pantalla de arriba, si tiene. */
 export function menuTab(d) {

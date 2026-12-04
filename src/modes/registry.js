@@ -29,8 +29,9 @@ import meteor from './list/meteor.js';
 import pinball from './list/pinball.js';
 import frog from './list/frog.js';
 import fortuna from './list/fortuna.js';
+import mosaico from './list/mosaico.js';
 
-export const MODES = [tutorial, marathon, sprint, ultra, dig, tide, master, shadow, purist, daily, zen, seasons, sway, chaos, powers, journey, drift, breaker, invasion, gems, snake, maze, climb, meteor, pinball, frog, fortuna]
+export const MODES = [tutorial, marathon, sprint, ultra, dig, tide, master, shadow, purist, daily, zen, seasons, sway, chaos, powers, journey, drift, breaker, invasion, gems, snake, maze, climb, meteor, pinball, frog, fortuna, mosaico]
   .sort((a, b) => a.order - b.order);
 
 export const getMode = (id) => MODES.find((m) => m.id === id);

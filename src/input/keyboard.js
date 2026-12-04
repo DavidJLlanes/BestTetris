@@ -20,7 +20,7 @@ export function bindKeyboard() {
     e.preventDefault();
     if (e.repeat) return;
     setInput('keys');
-    if (act === 'pause' && overlayDepth() > 1) { menuBack(); return; }
+    if (act === 'pause' && (overlayDepth() > 1 || app.screen === 'mpause')) { menuBack(); return; }
     press(act);
   });
   addEventListener('keyup', (e) => { const act = KEYMAP[e.code]; if (act) release(act); });
