@@ -7,7 +7,7 @@ import { mz } from '../../flow/state.js';
  * por abrir (con candado), para que se vea qué viene.
  */
 export function barItems() {
-  const usable = BOOSTERS.filter((b) => !b.level || mz.kind === 'level');
+  const usable = BOOSTERS.filter((b) => !b.level || mz.kind !== 'free');
   const open = usable.filter(boostOpen), next = usable.find((b) => !boostOpen(b));
   return [{ id: 'rotate', name: 'Girar' }, ...open, ...(next ? [{ ...next, locked: true }] : [])];
 }

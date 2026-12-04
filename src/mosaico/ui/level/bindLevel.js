@@ -5,5 +5,5 @@ import { levelState } from './levelState.js';
 
 /** Botón Jugar de la ficha de nivel. */
 export function bindLevel() {
-  $('ml-go').addEventListener('click', () => { menuChord(); startMosaico('level', levelState.n); });
+  $('ml-go').addEventListener('click', () => { menuChord(); startMosaico(levelState.kind, levelState.n); });
 }

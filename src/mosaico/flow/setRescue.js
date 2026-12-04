@@ -10,5 +10,5 @@ const SAVERS = ['hammer', 'rocket', 'blast', 'shuffle', 'wild', 'undo'];
 export function setRescue(game, kind) {
   game.undoable = boostReady(boosterById('undo'));
   game.rescue = SAVERS.some((id) => boostReady(boosterById(id)));
-  game.rescueMore = kind === 'level' && boostReady(boosterById('more'));
+  game.rescueMore = kind !== 'free' && boostReady(boosterById('more'));
 }

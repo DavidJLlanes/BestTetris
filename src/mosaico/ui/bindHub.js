@@ -12,6 +12,7 @@ import { LEVELS_PER_BARRIO } from '../config/barrios.js';
 import { nopeCard } from '../../ui/modeCards/nopeCard.js';
 import { openLevel } from './level/openLevel.js';
 import { grantBoosts } from '../progress/grantBoosts.js';
+import { openDaily } from './daily/openDaily.js';
 
 /** Inicio de Mosaico: mapa por barrios (flechas, LB/RB o Q/E), niveles, partida libre y reglas. */
 export function bindHub() {
@@ -28,5 +29,6 @@ export function bindHub() {
     openLevel(n);
   });
   $('mz-free-go').addEventListener('click', () => { menuChord(); startMosaico('free'); });
+  $('mz-daily-go').addEventListener('click', () => { playSfx('ui'); openDaily(); });
   $('mz-howto').addEventListener('click', () => { playSfx('ui'); pushOverlay('ov-mhowto'); });
 }

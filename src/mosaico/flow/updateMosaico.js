@@ -31,7 +31,7 @@ export function updateMosaico(dt) {
   if (!layout) return;
   if (mz.cursor.on && !mz.aim) cursorTarget(g, mz.cursor);
   drawStage(ctx, dpr, mz, t);
-  renderHud(g, mz.kind === 'level' ? ((getMosaico().levelBest || {})[mz.levelN] || 0) : (getMosaico().best.free || 0));
+  renderHud(g, mz.kind === 'level' ? ((getMosaico().levelBest || {})[mz.levelN] || 0) : mz.kind === 'daily' ? 0 : (getMosaico().best.free || 0));
   renderBar();
   keyHint();
   if (playing && g.over && mz.overAt && t > mz.overAt + RESULT_DELAY) finishMosaico();

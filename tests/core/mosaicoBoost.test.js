@@ -75,3 +75,12 @@ test('los 300 niveles están calibrados', async () => {
     L.goals.forEach((o) => assert.ok(o.need >= 1));
   }
 });
+
+test('álbum del mes: 20 cromos distintos y fijos por mes', async () => {
+  const { albumCards } = await import('../../src/mosaico/album/albumCards.js');
+  const { progressCards } = await import('../../src/mosaico/album/progressCards.js');
+  const a = albumCards('2026-12'), b = albumCards('2026-12'), c = albumCards('2027-01');
+  assert.equal(a.length, 20); assert.equal(new Set(a.map((x) => x.name)).size, 20);
+  assert.deepEqual(a, b); assert.notDeepEqual(a.map((x) => x.name), c.map((x) => x.name));
+  assert.equal(progressCards(9, 11, false), 1); assert.equal(progressCards(11, 12, true), 1); assert.equal(progressCards(10, 30, false), 2);
+});

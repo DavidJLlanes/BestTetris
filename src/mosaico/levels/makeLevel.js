@@ -14,12 +14,12 @@ import { scaleGoals } from './scaleGoals.js';
  * caben, menos bloques de salida, menos piedra y bombas más lentas) y un tamaño de objetivo `scale`
  * (para que el nivel dure lo que debe). Siempre igual para los mismos n, ease y scale.
  */
-export function makeLevel(n, ease = 0, scale = 1) {
+export function makeLevel(n, ease = 0, scale = 1, salt = 0) {
   const b = Math.floor((n - 1) / LEVELS_PER_BARRIO), i = (n - 1) % LEVELS_PER_BARRIO;
   const boss = i === LEVELS_PER_BARRIO - 1;
   const plan = levelPlan(b, i, boss);
   const d = Math.max(0, levelDifficulty(n) - (plan.intro ? 0.06 : 0) - (plan.easy ? 0.04 : 0));
-  const rng = seededRandom(n * 7919 + 13);
+  const rng = seededRandom((n * 7919 + 13 + salt) >>> 0); // salt: otro tablero con las mismas reglas (reto del día)
   const size = (b >= 8 && i % 6 === 5) ? 10 : (b >= 4 && i % 5 === 2) ? 9 : 8;
   const task = levelTask(plan, d, size, b, rng);
   const goals = scaleGoals(task.goals, scale);
