@@ -8,7 +8,7 @@ const BY_MODE = {
   master: 'intensa', chaos: 'intensa',
   versus: 'arcade',
   fortuna: 'fortuna',
-  mosaico: 'flujo',
+  mosaico: 'mosaico',
 };
 
 export const defaultListFor = (mode) => (mode && mode.arcade ? 'arcade' : BY_MODE[mode && mode.id] || 'flujo');

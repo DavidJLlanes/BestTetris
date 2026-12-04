@@ -13,6 +13,7 @@ import { FORTUNA_SFX } from './fortunaSfx.js';
 import { FORTUNA_SFX2 } from './fortunaSfx2.js';
 import { MOSAICO_SFX } from './mosaicoSfx.js';
 import { MOSAICO_SFX2 } from './mosaicoSfx2.js';
+import { MOSAICO_SFX3 } from './mosaicoSfx3.js';
 
 /**
  * Efectos de sonido. Cada uno recibe (bus, t, opciones) donde opciones puede llevar
@@ -92,4 +93,5 @@ export const SFX = {
   ...FORTUNA_SFX2,
   ...MOSAICO_SFX,
   ...MOSAICO_SFX2,
+  ...MOSAICO_SFX3,
 };

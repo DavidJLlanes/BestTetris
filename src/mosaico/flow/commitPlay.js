@@ -6,10 +6,13 @@ import { spawnPlace } from '../fx/spawnPlace.js';
 import { spawnClear } from '../fx/spawnClear.js';
 import { spawnTiles } from '../fx/spawnTiles.js';
 import { afterChange } from './afterChange.js';
+import { cueState } from './cues/cueState.js';
+import { playCues } from './cues/playCues.js';
 import { mz } from './state.js';
 
 /** Coloca de verdad una pieza: reglas, efectos, sonido y vibración. Devuelve si se pudo. */
 export function commitPlay(slot, x, y) {
+  const before = cueState(mz.game);
   const r = playPiece(mz.game, slot, x, y);
   if (!r) return false;
   spawnPlace(r);
@@ -25,6 +28,7 @@ export function commitPlay(slot, x, y) {
     playSfx(r.perfect ? 'mPerfect' : 'mClear', { n: r.n, combo: r.combo });
     vibrate(r.n >= 2 ? 30 : 16);
   } else vibrate(8);
+  playCues(mz.game, before);
   emit('mosaicoPlay', { r, mz: mz.game }); // logros
   afterChange();
   return true;

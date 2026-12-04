@@ -1,6 +1,6 @@
 import { app } from '../../app/state.js';
 import { $ } from '../../util/dom.js';
-import { initAudio } from '../../audio/index.js';
+import { initAudio, playSfx } from '../../audio/index.js';
 import { hideOverlays } from '../../ui/overlays.js';
 import { createGame } from '../core/game/createGame.js';
 import { buildLevel } from '../levels/buildLevel.js';
@@ -35,4 +35,5 @@ export function startMosaico(kind = 'free', n = mz.levelN) {
   resetHud(mz);
   resetBar();
   app.screen = 'mosaico';
+  if (mz.level && mz.level.boss) playSfx('mBossIn');
 }

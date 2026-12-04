@@ -6,10 +6,11 @@ import { MUSIC_LISTS, listById } from '../../src/config/music/lists.js';
 
 const root = new URL('../..', import.meta.url).pathname;
 
-test('hay 52 canciones repartidas en sus listas', () => {
-  assert.equal(TRACKS.length, 58);
+test('hay 72 canciones repartidas en sus listas', () => {
+  assert.equal(TRACKS.length, 72);
   const count = (id) => TRACKS.filter((t) => t.list === id).length;
-  assert.deepEqual(MUSIC_LISTS.map((l) => count(l.id)), [4, 6, 6, 6, 6, 8, 4, 18]);
+  assert.deepEqual(MUSIC_LISTS.map((l) => count(l.id)), [4, 6, 6, 6, 6, 8, 4, 18, 14]);
+  for (const role of ['nivel', 'alto', 'jefe', 'libre', 'ciudad', 'victoria']) assert.ok(TRACKS.some((t) => t.list === 'mosaico' && t.role === role), role);
 });
 
 test('cada canción tiene su MP3 (2-5 MB), créditos y una licencia que permite usarla en el juego', () => {

@@ -48,9 +48,11 @@ export function finishMosaico() {
   info.fresh = grantBoosts();
   info.album = cards > 0 ? giveCards(cards) : null;
   app.screen = 'mover';
+  mz.endAt = Date.now();
   renderOver(g, info);
   showOverlay('ov-mover');
   if (info.level && info.stars && !info.day) playStars(info.stars);
   if (info.coins) playSfx('mCoin');
+  if (info.album) setTimeout(() => playSfx('mCard'), 700 + (info.stars || 0) * 330);
   emit('mosaico', { kind: mz.kind, mz: g, won: g.won, boss: !!(mz.level && mz.level.boss), barrio: mz.level ? mz.level.barrio : -1, boosts: g.boosts || 0, save: getMosaico() }); // logros
 }

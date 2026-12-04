@@ -27,7 +27,7 @@ export function bindCity() {
     if (!btn) return;
     const k = +btn.dataset.venue;
     if (!lightVenue(mapState.barrio, k)) { nopeCard(btn); return; }
-    playSfx('mUnlock'); playSfx('mCoin'); vibrate([10, 30, 10]);
+    playSfx('mLight'); playSfx('mCoin'); vibrate([10, 30, 10]);
     emit('mosaico', { kind: 'light', save: getMosaico() }); // logros
     renderCity(); renderHub();
     const li = $('mc-venues').children[k];

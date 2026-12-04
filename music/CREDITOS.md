@@ -1,6 +1,6 @@
 # Créditos de la música de BestTris
 
-46 canciones de música electrónica (techno, trance y house) con licencias que permiten usarlas en un juego, también con fines comerciales. Ninguna es NC (no comercial) ni ND (sin obras derivadas).
+72 canciones de música electrónica (techno, trance y house) con licencias que permiten usarlas en un juego, también con fines comerciales. Ninguna es NC (no comercial) ni ND (sin obras derivadas).
 
 - **CC BY 4.0 / CC BY 3.0**: se pueden usar y modificar citando al autor. Por eso cada canción muestra título, artista y licencia en el reproductor de Ajustes y en Ajustes > Música > Créditos.
 - **CC0**: dominio público.
@@ -108,3 +108,24 @@ Música del modo Fortuna. Las tres primeras suenan en las rondas, «Lobby Time»
 | 16-reformat.mp3 | Reformat | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500020) |
 | 17-galactic-rap.mp3 | Galactic Rap | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300009) |
 | 18-laser-groove.mp3 | Laser Groove | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700017) |
+
+## mosaico/
+
+Música del modo Mosaico. Cuatro canciones en los niveles de los barrios 1 a 6 y en el reto del día, tres más intensas en los barrios 7 a 12, dos ante el jefe de cada barrio (con más graves y un 4 % más rápidas), dos en la partida libre, dos tranquilas en la ciudad, la tienda y el álbum (−16 LUFS) y «Super Friendly» al ganar un nivel (recortada a 40 segundos). Todas recortadas a unos 3 minutos con fundido final y normalizadas (−14 LUFS salvo las de la ciudad).
+
+| Archivo | Título | Artista | Licencia | Origen |
+|---|---|---|---|---|
+| 01-special-spotlight.mp3 | Special Spotlight | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600067) |
+| 02-show-your-moves.mp3 | Show Your Moves | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100751) |
+| 03-delightful-d.mp3 | Delightful D | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600057) |
+| 04-getting-it-done.mp3 | Getting it Done | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800004) |
+| 05-raving-energy-faster.mp3 | Raving Energy (faster) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900012) |
+| 06-long-time-coming.mp3 | Long Time Coming | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100173) |
+| 07-cut-and-run.mp3 | Cut and Run | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100851) |
+| 08-go-cart.mp3 | Go Cart | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300006) |
+| 09-the-way-out.mp3 | The Way Out | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100045) |
+| 10-cloud-dancer.mp3 | Cloud Dancer | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300007) |
+| 11-beauty-flow.mp3 | Beauty Flow | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900008) |
+| 12-digital-lemonade.mp3 | Digital Lemonade | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700010) |
+| 13-eternity.mp3 | Eternity | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600031) |
+| 14-super-friendly.mp3 | Super Friendly | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100825) |

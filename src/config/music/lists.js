@@ -11,6 +11,7 @@ export const MUSIC_LISTS = [
   { id: 'arcade', name: 'Arcade y 2 jugadores', short: 'arcade', folder: 'arcade-versus', play: true },
   { id: 'especiales', name: 'Especiales', short: 'especiales', folder: 'especiales', play: true },
   { id: 'fortuna', name: 'Fortuna', short: 'fortuna', folder: 'fortuna', play: true },
+  { id: 'mosaico', name: 'Mosaico', short: 'mosaico', folder: 'mosaico', play: true },
 ];
 
 export const listById = (id) => MUSIC_LISTS.find((l) => l.id === id);

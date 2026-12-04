@@ -9,6 +9,7 @@ export const mz = {
   cursor: { slot: 0, x: 2, y: 2, on: false },
   layout: null,
   overAt: 0,
+  endAt: 0,          // Date.now() al enseñar el resultado (la canción de victoria dura un rato)
   aim: null,         // potenciador con diana esperando casilla: { id, x, y }
   bar: { on: false, i: 0 }, // barra de potenciadores con foco (teclado y mando)         // instante en que acabó la partida (para el fundido antes del resultado)
 };
