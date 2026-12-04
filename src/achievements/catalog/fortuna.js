@@ -4,9 +4,11 @@
  * trae { cascade }). Muchos abren talismanes y bolsas nuevas (ver src/fortuna/talismans y config/bolsas).
  */
 import { RECIPES } from '../../fortuna/talismans/fusions.js';
+import { masteryLevel } from '../../fortuna/mastery/masteryLevel.js';
 
 const FUSED = new Set(RECIPES.map((r) => r.id));
 const D = ({ data }) => data;
+const stars = (c) => Object.values((D(c).meta || {}).mastery || {}).map((n) => masteryLevel(n)); // estrellas de cada talismán
 const run = (c) => D(c).run;
 const won = (c) => D(c).kind === 'round' && D(c).won;
 const play = (c) => D(c).cascade;
@@ -62,6 +64,11 @@ export default [
   { id: 'f-eternal', name: 'Para siempre', desc: 'Lleva 2 talismanes eternos a la vez', tier: 'silver', icon: '∞', on: ON, test: (c) => !!run(c) && run(c).talismans.filter((t) => t.stk === 'eterno').length >= 2 },
   { id: 'f-runs50', name: 'Veterano', desc: 'Juega 50 partidas de Fortuna', tier: 'gold', icon: '✺', on: ON, test: (c) => ((D(c).meta || {}).runs || 0) >= 50 },
   { id: 'f-rent', name: 'Inquilino', desc: 'Completa Fortuna llevando un talismán de alquiler', tier: 'gold', icon: '⌂', on: ON, test: (c) => !!D(c).final && run(c).talismans.some((t) => t.stk === 'alquiler') },
+  { id: 'f-master1', name: 'Aprendiz', desc: 'Gana la primera estrella de maestría con un talismán (5 rondas ganadas con él)', tier: 'bronze', icon: '★', on: ON, test: (c) => stars(c).some((n) => n >= 1) },
+  { id: 'f-master10', name: 'Oficial', desc: 'Ten 10 talismanes con al menos una estrella de maestría', tier: 'silver', icon: '★', on: ON, test: (c) => stars(c).filter((n) => n >= 1).length >= 10 },
+  { id: 'f-master3', name: 'Maestro artesano', desc: 'Lleva un talismán a las 3 estrellas de maestría (40 rondas ganadas con él)', tier: 'gold', icon: '★', on: ON, test: (c) => stars(c).some((n) => n >= 3) },
+  { id: 'f-stars30', name: 'Cielo estrellado', desc: 'Reúne 30 estrellas de maestría entre todos tus talismanes', tier: 'gold', icon: '✶', on: ON, test: (c) => stars(c).reduce((a, n) => a + n, 0) >= 30 },
+  { id: 'f-master5x3', name: 'Gremio de maestros', desc: 'Lleva 5 talismanes a las 3 estrellas de maestría', tier: 'prism', icon: '✶', on: ON, test: (c) => stars(c).filter((n) => n >= 3).length >= 5 },
   { id: 'f-fuse', name: 'Aleación', desc: 'Funde dos talismanes en uno en la tienda de Fortuna', tier: 'bronze', icon: '⚭', on: ON, test: kind('fuse') },
   { id: 'f-fuse2', name: 'Doble forja', desc: 'Haz dos fusiones en la misma partida de Fortuna', tier: 'silver', icon: '⚭', on: ON, test: (c) => kind('fuse')(c) && (run(c).fusions || 0) >= 2 },
   { id: 'f-fuse5', name: 'Alquimista', desc: 'Descubre 5 fusiones distintas', tier: 'gold', icon: '⚗', on: ON, test: (c) => ((D(c).meta || {}).fused || []).length >= 5 },

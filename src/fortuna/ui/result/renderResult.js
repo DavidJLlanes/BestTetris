@@ -5,6 +5,7 @@ import { COIN_SVG } from '../coinsHtml.js';
 import { esc } from '../esc.js';
 import { runCode } from '../../daily/seedCode.js';
 import { BOLSAS } from '../../config/bolsas.js';
+import { talismanById } from '../../talismans/index.js';
 
 const row = (k, v, i) => `<li style="--d:${0.25 + i * 0.22}s"><span>${esc(k)}</span><b>${v}</b></li>`;
 
@@ -18,6 +19,9 @@ export function renderResult(r) {
   $('fr-kicker').textContent = `Sala ${r.sala} · ${roundName}`;
   $('fr-score').innerHTML = `<b>${formatNumber(r.score)}</b><small>de ${formatNumber(r.target)}</small>`;
   const s = r.run.stats;
+  const up = r.mastered || [];
+  $('fr-mastery').hidden = !up.length;
+  $('fr-mastery').textContent = up.length ? `★ Maestría: ${up.map((m) => `${(talismanById(m.id) || {}).name} sube a ${'★'.repeat(m.stars)}`).join(' · ')}. Te costará${up.length > 1 ? 'n' : ''} menos en la tienda.` : '';
   const end = r.final || !r.won, bi = BOLSAS.findIndex((b) => b.id === r.run.bolsaId);
   $('fr-share').hidden = !end || !!r.run.tutorial || !!r.run.challenge || bi < 0; // los desafíos y el tutorial no tienen código de reto
   if (!$('fr-share').hidden) $('fr-code').textContent = runCode(r.run, bi);

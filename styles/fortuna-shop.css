@@ -138,7 +138,11 @@ button.fd-card:active { transform: scale(.94); }
 .fe-opt:disabled .fe-badge { filter: grayscale(1); }
 /* Fusiones: aviso en el escaparate y botones para fundir en «Tus talismanes» */
 .ft-fnote { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; color: #ffd34f; }
-.ft-fnote::before { content: '⚭ '; }
+.ft-fnote.fuse::before { content: '⚭ '; }
+.ft-fnote.mastery { color: #ffe08a; font-weight: 600; } .ft-fnote.mastery::before { content: '★ '; }
+.ft-stars { margin-left: 6px; font-style: normal; font-size: 12px; letter-spacing: 1px; color: #ffd34f; text-shadow: 0 0 8px rgba(255, 211, 79, .6); }
+.fr-mastery { margin: 0; padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 700; color: #ffe08a; background: rgba(255, 211, 79, .08); border: 1px solid rgba(255, 211, 79, .35); animation: fp-in .6s var(--ease-spring) .9s both; }
+.fr-mastery[hidden] { display: none; }
 .f-fuses { display: grid; gap: 8px; }
 .f-fuses:empty { display: none; }
 .f-fuse { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; text-align: left; color: var(--ink); font: inherit; cursor: pointer;

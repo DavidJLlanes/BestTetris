@@ -3,6 +3,7 @@ import { setRun, getMeta, saveFortuna } from '../run/fortunaStore.js';
 import { unlockedTalismans } from '../unlock/unlockedTalismans.js';
 import { emit } from '../../app/bus.js';
 import { markDaily } from '../daily/markDaily.js';
+import { masterySnapshot } from '../mastery/addMastery.js';
 
 /**
  * Partida nueva con la bolsa y el riesgo elegidos, o un desafío (la anterior, si la había, se
@@ -14,6 +15,7 @@ export function beginRun(bolsaId, risk, challenge = null, { seed, daily = null, 
   const run = newRun({ bolsaId, risk, challenge, unlocked: unlockedTalismans(), ...(seed !== undefined ? { seed } : {}) });
   if (daily) { run.daily = daily; markDaily(meta, daily); }
   if (seeded) run.seeded = true;
+  run.masteryLv = masterySnapshot(meta); // rebajas por maestría en esta partida
   setRun(run);
   saveFortuna();
   emit('fortuna', { kind: 'start', run, meta });

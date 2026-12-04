@@ -7,7 +7,7 @@ import { EDICIONES } from '../config/ediciones.js';
 export function talismanPrice(run, t) {
   const [lo, hi] = RARITY_PRICE[t.rarity];
   const spread = [...t.id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % (hi - lo + 1);
-  return Math.max(1, lo + spread + riskRules(run.risk).priceDelta - (hasRelic(run, 'cliente') ? 1 : 0));
+  return Math.max(1, lo + spread + riskRules(run.risk).priceDelta - (hasRelic(run, 'cliente') ? 1 : 0) - ((run.masteryLv || {})[t.id] || 0)); // 1 menos por estrella de maestría
 }
 
 /** Lo que te dan al vender un talismán: la mitad de su precio con su edición (al menos 1). */
