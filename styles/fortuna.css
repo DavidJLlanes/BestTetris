@@ -247,3 +247,6 @@ body:not(.is-touch) .ft.ed-brillante::after, body:not(.is-touch) .ft.ed-holo::af
 .fround-contract { display: block; font-size: 11px; line-height: 1.35; color: #ffe7a3; }
 .fround-contract b { margin-right: 4px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #ffd34f; }
 .fround-contract svg { width: 11px; height: 11px; vertical-align: -1px; }
+/* Fase 15: botones pequeños con zona de toque suficiente (mínimo 36 px en táctil) */
+#f-daily-go, #fch-grid .btn, #fh-reroll { min-height: 32px; min-width: 60px; }
+.is-touch #f-daily-go, .is-touch #fch-grid .btn, .is-touch #fh-reroll { min-height: 38px; }
