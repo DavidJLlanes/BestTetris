@@ -1,0 +1,206 @@
+{
+  "sheets": [
+    {
+      "file": "sheet-01.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "first-line",
+        "first-prism",
+        "prism-x4",
+        "prism-x10",
+        "lines-100",
+        "lines-1000",
+        "game-150",
+        "tspin",
+        "tspin-double",
+        "tspin-triple",
+        "mini",
+        "tspin-10",
+        "b2b",
+        "b2b-5",
+        "combo-4",
+        "combo-8"
+      ]
+    },
+    {
+      "file": "sheet-02.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "combo-12",
+        "pc",
+        "score-10k",
+        "score-50k",
+        "score-100k",
+        "score-250k",
+        "level-5",
+        "level-10",
+        "level-15",
+        "tutorial",
+        "sprint",
+        "sprint-120",
+        "ultra-20k",
+        "ultra-50k",
+        "dig",
+        "dig-60"
+      ]
+    },
+    {
+      "file": "sheet-03.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "tide-50",
+        "tide-180",
+        "master-50",
+        "shadow-40",
+        "purist",
+        "daily",
+        "zen-200",
+        "seasons-year",
+        "seasons-2",
+        "sway-30",
+        "sway-storm",
+        "chaos-bombs",
+        "chaos-50",
+        "powers-3",
+        "powers-60",
+        "journey"
+      ]
+    },
+    {
+      "file": "sheet-04.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "journey-600",
+        "drift-five",
+        "puzzle-1",
+        "puzzle-quick",
+        "puzzle-basics",
+        "puzzle-tspin",
+        "puzzle-trainer",
+        "puzzle-custom",
+        "puzzle-custom-10",
+        "games-1",
+        "games-10",
+        "games-100",
+        "pieces-1000",
+        "pieces-10000",
+        "time-1h",
+        "all-modes"
+      ]
+    },
+    {
+      "file": "sheet-05.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "lvl-5",
+        "lvl-10",
+        "lvl-18",
+        "streak-3",
+        "streak-7",
+        "season-10",
+        "secret-dawn",
+        "secret-marathon-day",
+        "j-first",
+        "j-boss-1",
+        "j-boss-2",
+        "j-boss-3",
+        "j-boss-4",
+        "j-boss-5",
+        "j-boss-6",
+        "j-path-12"
+      ]
+    },
+    {
+      "file": "sheet-06.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "j-path-24",
+        "j-path-48",
+        "j-3",
+        "j-stars-30",
+        "j-stars-80",
+        "j-stars-130",
+        "j-tramo-3",
+        "j-hidden-1",
+        "j-event",
+        "j-event-3",
+        "j-events-4",
+        "j-astros",
+        "j-dust",
+        "j-ice",
+        "j-shooting",
+        "j-holes"
+      ]
+    },
+    {
+      "file": "sheet-07.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "j-comets",
+        "j-catch-3",
+        "j-boss-clean",
+        "j-boss-fast",
+        "j-streak-10",
+        "j-calm",
+        "j-power",
+        "j-dust-1000",
+        "j-buy",
+        "j-share",
+        "breaker-bricks",
+        "breaker-20k",
+        "breaker-paddles",
+        "invasion-wave3",
+        "invasion-100",
+        "invasion-wave8"
+      ]
+    },
+    {
+      "file": "sheet-08.webp",
+      "columns": 4,
+      "rows": 4,
+      "ids": [
+        "gems-pops",
+        "gems-chain3",
+        "gems-30k",
+        "snake-astros",
+        "snake-long",
+        "snake-50k",
+        "maze-gate1",
+        "maze-ghosts",
+        "maze-gate5",
+        "climb-star1",
+        "climb-jumps",
+        "climb-star6",
+        "meteor-30",
+        "meteor-25k",
+        "meteor-150",
+        "pinball-hits"
+      ]
+    },
+    {
+      "file": "sheet-09.webp",
+      "columns": 4,
+      "rows": 3,
+      "ids": [
+        "pinball-x5",
+        "pinball-80k",
+        "frog-cross1",
+        "frog-hops",
+        "frog-cross6",
+        "edge",
+        "indecisive",
+        "no-hold-100",
+        "night-owl",
+        "instant-loss",
+        "i-hold"
+      ]
+    }
+  ]
+}

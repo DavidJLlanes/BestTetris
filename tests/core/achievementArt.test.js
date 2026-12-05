@@ -19,3 +19,19 @@ test('every achievement has its own WebP illustration', () => {
     seen.set(hash, file);
   }
 });
+
+test('redesigned trophy atlas exports are distinct transparent 256px WebP images', () => {
+  const source = new URL('../../assets/achievement-atlases/manifest.json', import.meta.url);
+  const { sheets } = JSON.parse(readFileSync(source, 'utf8'));
+  const ids = sheets.flatMap(({ ids }) => ids);
+  assert.equal(ids.length, 139);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) {
+    assert.ok(ACHIEVEMENTS.some((a) => a.id === id), `${id}: not in the achievement catalog`);
+    const bytes = readFileSync(new URL(`../../assets/achievements/${id}.webp`, import.meta.url));
+    assert.equal(bytes.toString('ascii', 12, 16), 'VP8X', `${id}: missing extended WebP header`);
+    assert.ok(bytes[20] & 0x10, `${id}: missing transparency`);
+    const width = 1 + bytes.readUIntLE(24, 3), height = 1 + bytes.readUIntLE(27, 3);
+    assert.deepEqual([width, height], [256, 256], `${id}: wrong illustration size`);
+  }
+});
