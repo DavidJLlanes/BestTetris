@@ -10,6 +10,7 @@ import { askForfeit } from '../app/forfeit/askForfeit.js';
 import { toggleMute } from '../app/toggleMute.js';
 import { bindFullscreenButton } from './install/fullscreenButton.js';
 import { bindUpdateButton } from './updateButton.js';
+import { startGame } from '../app/startGame.js';
 
 /** Botones fijos de la interfaz (los de modo los crea modeMenu). */
 export function bindButtons() {
@@ -26,4 +27,5 @@ export function bindButtons() {
   bindFullscreenButton();
   bindUpdateButton();
   $('badge').addEventListener('click', () => { if (app.screen === 'menu') { playSfx('ui'); pushOverlay('ov-profile'); } });
+  $('help-tutorial').addEventListener('click', () => startGame('tutorial'));
 }

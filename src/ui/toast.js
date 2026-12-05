@@ -5,6 +5,7 @@ import { playSfx } from '../audio/index.js';
 import { vibrate } from '../input/haptics.js';
 import { rumble } from '../input/gamepad/rumble.js';
 import { toastIcon } from './toastIcon.js';
+import { trophyArtUrl } from './trophyArtUrl.js';
 
 const SHOW_MS = 3200;
 const queue = [];
@@ -19,7 +20,7 @@ function next() {
   const kicker = a.kicker || `Logro desbloqueado · ${RARITY[a.tier].name}`;
   if (!a.id) { show(a, color, kicker); return; } // aviso sin medalla: su icono es texto
   const img = new Image();
-  img.src = `assets/achievements/${a.id}.webp`;
+  img.src = trophyArtUrl(a.id);
   // la medalla se descodifica antes de mostrarse: así nunca aparece el hueco vacío un instante
   Promise.race([img.decode ? img.decode().catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 350))]).then(() => show(a, color, kicker));
 }

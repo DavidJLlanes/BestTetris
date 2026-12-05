@@ -8,12 +8,23 @@ import { FAMILY_ICONS } from './familyIcons.js';
 
 let current = null;
 
+/** La recomendación desaparece al terminar o cerrarla; la partida y su progreso no se modifican. */
+export function refreshTutorialPromo() {
+  const card = $('mode-list').querySelector('[data-mode=tutorial]');
+  if (!card) return;
+  const show = current === card.dataset.family && !load('tutorialDone', false) && !load('tutorialBannerDismissed', false);
+  card.closest('.tutorial-promo').hidden = !show;
+  card.hidden = !show;
+  card.classList.toggle('suggested', show);
+}
+
 /** Enseña solo las tarjetas de una familia; la rejilla entra con un leve deslizamiento. */
 export function setFamily(id, { dir = 0, focus = false } = {}) {
   const fam = FAMILIES.find((f) => f.id === id) || FAMILIES[0];
   const list = $('mode-list');
   current = fam.id;
   list.querySelectorAll('.mode').forEach((c) => { c.hidden = c.dataset.family !== fam.id; });
+  refreshTutorialPromo();
   list.dataset.family = fam.id;
   list.style.setProperty('--fam', fam.color);
   $('families').querySelectorAll('[data-family]').forEach((t) => {

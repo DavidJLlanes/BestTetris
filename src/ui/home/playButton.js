@@ -25,7 +25,7 @@ let selected = 'journey';
  */
 export function refreshPlayButton() {
   const btn = $('btn-play');
-  const fresh = !load('tutorialDone', false);
+  const fresh = !load('tutorialDone', false) && !load('tutorialBannerDismissed', false);
   const p = getJourney(), front = frontier(p), tramo = TRAMOS[front.tramo] || TRAMOS[0];
   btn.dataset.target = selected === 'journey' && fresh ? 'tutorial' : selected;
   const run = selected === 'fortuna' ? getRun() : null;

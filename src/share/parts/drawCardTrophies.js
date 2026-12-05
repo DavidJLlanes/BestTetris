@@ -1,12 +1,13 @@
 import { CARD_W, FONT } from '../cardSize.js';
 import { TIERS } from '../../achievements/tiers.js';
+import { trophyArtUrl } from '../../ui/trophyArtUrl.js';
 
 /** Medallero: un círculo por nivel de trofeo con cuántos se han conseguido. */
 export async function drawCardTrophies(ctx, counts, y) {
   const tiers = Object.entries(TIERS);
   const icons = await Promise.all(['first-line', 'prism-x4', 'prism-x10', 'lines-10000'].map((id) => {
     const image = new Image();
-    image.src = `assets/achievements/${id}.webp`;
+    image.src = trophyArtUrl(id);
     return image.decode().then(() => image).catch(() => null);
   }));
   const step = (CARD_W - 120) / tiers.length;

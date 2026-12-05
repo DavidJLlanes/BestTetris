@@ -5,8 +5,8 @@
  * versiones tras un git pull y las visitas repetidas casi no piden nada.
  * SHELL lo escribe `npm run build`. Sube CACHE_VERSION al publicar para empezar con una caché limpia.
  */
-const CACHE_VERSION = 'besttris-v114';
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-3SB2USF4.css", "./dist/boot-FZJTEH4Q.js", "./dist/c-GKVGX2CH.js", "./dist/c-OGFZRRIY.js", "./dist/solverWorker.js"];
+const CACHE_VERSION = 'besttris-v115';
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-QSKUK3UE.css", "./dist/boot-VJ73UOBG.js", "./dist/c-PQFTIBOX.js", "./dist/c-OGFZRRIY.js", "./dist/solverWorker.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.includes('/api/')) return; // cuentas y progreso: siempre directo al servidor, nunca en caché
   if (url.pathname.includes('/music/')) return; // canciones: las sirve el navegador por partes (Range) con su propia caché
   if (IMMUTABLE.test(url.pathname)) {
-    e.respondWith(caches.open(CACHE_VERSION).then((cache) => cache.match(req).then((hit) => hit || fetch(req)
+    e.respondWith(caches.open(CACHE_VERSION).then((cache) => cache.match(req).then((hit) => hit || fetch(req, { cache: 'reload' })
       .then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; }))));
     return;
   }

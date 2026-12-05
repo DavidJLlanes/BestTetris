@@ -5,13 +5,17 @@ import { RARITY } from '../progress/rarity.js';
 import { getUnlocked } from '../storage/achievements.js';
 import { onOpen } from './overlays.js';
 import { trophyProgress } from './trophyProgress.js';
+import { trophyArtUrl } from './trophyArtUrl.js';
+
+const ART_INDEX = new Map(ACHIEVEMENTS.map((a, i) => [a.id, i]));
 
 function card(a, date) {
   const tier = TIERS[a.tier];
   const hidden = a.secret && !date;
   const progress = !date && !hidden && trophyProgress(a);
+  const index = ART_INDEX.get(a.id);
   return `<button type="button" class="trophy ${date ? 'got' : 'locked'}" data-trophy="${a.id}" data-tier="${a.tier}" style="--tier:${tier.color}" aria-label="Ver trofeo: ${hidden ? 'Logro secreto' : a.name}">
-    <span class="trophy-icon">${hidden ? '?' : `<img src="assets/achievements/${a.id}.webp" alt="" loading="lazy">`}</span>
+    <span class="trophy-icon${hidden ? '' : ' art'}"${hidden ? '' : ` style="--x:-${(index % 16) * 36}px;--y:-${Math.floor(index / 16) * 36}px"`}>${hidden ? '?' : ''}</span>
     <span class="trophy-text"><b>${hidden ? 'Logro secreto' : a.name}</b><small>${hidden ? 'Sigue jugando para descubrirlo' : a.desc}</small>${progress ? `<small class="trophy-progress">${progress.have}/${progress.need}${progress.unit || ''}</small>` : ''}</span>
     <span class="trophy-tier">${RARITY[a.tier].name}</span>
   </button>`;
@@ -51,7 +55,7 @@ export function bindTrophiesPanel() {
     const got = getUnlocked()[a.id];
     detail.dataset.tier = a.tier;
     detail.style.setProperty('--tier', TIERS[a.tier].color);
-    $('trophy-detail-img').src = `assets/achievements/${a.id}.webp`;
+    $('trophy-detail-img').src = trophyArtUrl(a.id);
     $('trophy-detail-img').alt = `Ilustración de ${a.name}`;
     $('trophy-detail-rarity').textContent = `${TIERS[a.tier].name} · ${RARITY[a.tier].name}`;
     $('trophy-detail-name').textContent = a.name;

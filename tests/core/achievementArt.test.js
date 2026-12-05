@@ -35,3 +35,10 @@ test('redesigned trophy atlas exports are distinct transparent 256px WebP images
     assert.deepEqual([width, height], [256, 256], `${id}: wrong illustration size`);
   }
 });
+
+test('the trophy showcase atlas holds the complete 16-column collection with alpha', () => {
+  const bytes = readFileSync(new URL('../../assets/achievements/trophy-atlas-v115.webp', import.meta.url));
+  assert.equal(bytes.toString('ascii', 12, 16), 'VP8X');
+  assert.ok(bytes[20] & 0x10, 'the showcase atlas must be transparent');
+  assert.deepEqual([1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)], [16 * 112, Math.ceil(ACHIEVEMENTS.length / 16) * 112]);
+});

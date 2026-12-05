@@ -8,14 +8,14 @@ import { playSfx, menuChord } from '../audio/index.js';
 import { getProfile } from '../storage/profile.js';
 import { ALL_PUZZLES } from '../puzzles/registry.js';
 import { startGame } from '../app/startGame.js';
-import { load } from '../storage/store.js';
+import { save } from '../storage/store.js';
 import { FAMILIES } from '../config/families.js';
 import { modeCardHtml } from './modeCards/modeCardHtml.js';
 import { bindCardTilt } from './modeCards/bindCardTilt.js';
 import { launchCard } from './modeCards/launchCard.js';
 import { refreshLocks } from './modeCards/refreshLocks.js';
 import { nopeCard } from './modeCards/nopeCard.js';
-import { bindFamilyTabs } from './home/familyTabs.js';
+import { bindFamilyTabs, refreshTutorialPromo } from './home/familyTabs.js';
 import { swipeFamilies } from './home/swipeFamilies.js';
 import { bindPlayButton, refreshPlayButton } from './home/playButton.js';
 import { refreshPlayerChip } from './home/playerChip.js';
@@ -42,7 +42,10 @@ const WIDE = new Set(FAMILIES.flatMap((f) => f.wide || (f.modes.length % 2 ? [f.
 /** Pantalla principal: botón Jugar, pestañas de familias y tarjetas de modo generadas del registro. */
 export function bindModeMenu() {
   const list = $('mode-list');
-  list.innerHTML = ordered().map((m, i) => modeCardHtml({ ...m, featured: m.id === FEATURED, ribbon: m.id === FEATURED ? 'Recomendado' : '', wide: WIDE.has(m.id) }, i)).join('');
+  list.innerHTML = ordered().map((m, i) => {
+    const html = modeCardHtml({ ...m, featured: m.id === FEATURED, ribbon: m.id === FEATURED ? 'Recomendado' : '', wide: WIDE.has(m.id) }, i);
+    return m.id === 'tutorial' ? `<div class="tutorial-promo">${html}<button type="button" class="tutorial-dismiss" data-tutorial-dismiss aria-label="Cerrar recomendación del tutorial" title="Cerrar recomendación">×</button></div>` : html;
+  }).join('');
   bindFamilyTabs();
   bindCardTilt(list);
   swipeFamilies(list);
@@ -51,6 +54,13 @@ export function bindModeMenu() {
   bindMenuMascot();
   list.addEventListener('click', (e) => {
     if (list.dataset.swiped) return;
+    if (e.target.closest('[data-tutorial-dismiss]')) {
+      playSfx('ui');
+      save('tutorialBannerDismissed', true, { silent: true });
+      refreshTutorialPromo();
+      refreshPlayButton();
+      return;
+    }
     const b = e.target.closest('button[data-mode]'); // body también lleva data-mode
     if (b && b.classList.contains('locked')) { nopeCard(b); return; }
     if (b) {
@@ -70,7 +80,7 @@ export function bindModeMenu() {
     const solved = getProfile().puzzles;
     const n = ALL_PUZZLES.filter((p) => solved[p.id] !== undefined).length;
     $('puzzle-count').innerHTML = n ? `${BADGE}${n}/${ALL_PUZZLES.length}` : '';
-    list.querySelector('[data-mode=tutorial]').classList.toggle('suggested', !load('tutorialDone', false));
+    refreshTutorialPromo();
     list.querySelectorAll('[data-best]').forEach((el) => {
       const best = el.dataset.best === FEATURED ? `${totalStars(getJourney())}/${maxStars()}` : bestLabel(el.dataset.best);
       el.innerHTML = best === '—' ? '' : `${BADGE}${best}`;

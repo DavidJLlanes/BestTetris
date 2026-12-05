@@ -15,7 +15,7 @@ const TIPS = [
 
 /** Lo que dice Pris según cómo vas: primero lo útil (tutorial, racha, Viaje) y si no, un consejo. */
 export function mascotLine(i = 0) {
-  if (!load('tutorialDone', false)) return '¡Hola! Soy Pris. Empieza por el tutorial: es un minuto.';
+  if (!load('tutorialDone', false) && !load('tutorialBannerDismissed', false)) return '¡Hola! Soy Pris. Empieza por el tutorial: es un minuto.';
   const s = streak(loadDays());
   if (i % 3 === 0 && s.current >= 2 && !s.playedToday) return `¡Llevas ${s.current} días seguidos! Juega hoy para no perder la racha.`;
   if (i % 3 === 0 && s.current >= 2) return `¡${s.current} días seguidos! Estás que brillas.`;
