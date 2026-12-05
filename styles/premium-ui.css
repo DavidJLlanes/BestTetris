@@ -1,0 +1,69 @@
+/* Lenguaje común de las pantallas de BestTris. Solo menús y fichas: el tablero, HUD y efectos de partida no se tocan. */
+.overlay:not(#ov-menu) { --premium-a: #46e6ff; --premium-b: #a98bff; }
+.overlay.fx:not([id^="ov-m"]) { --premium-a: #ffd34f; --premium-b: #ff6adf; }
+.overlay[id^="ov-m"] { --premium-a: #5cffb1; --premium-b: #46e6ff; }
+.overlay.jx { --premium-a: #8dffc6; --premium-b: #7a9dff; }
+
+/* Una superficie legible en escritorio y en el móvil, con el mismo borde de luz que la portada. */
+.overlay:not(#ov-menu):not(#ov-pause):not(#ov-vpause) > .card {
+  border: 1px solid color-mix(in srgb, var(--premium-a) 22%, rgba(255,255,255,.1));
+  border-radius: 22px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--premium-a) 6%, #100c2b), #0c0922 70%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 22px 65px rgba(2,1,16,.36);
+  padding: clamp(14px, 2.4vw, 26px);
+}
+.layout-stacked .overlay:not(#ov-menu):not(#ov-pause):not(#ov-vpause) > .card {
+  min-height: 0;
+  border-radius: 18px;
+  padding: 14px;
+}
+
+/* Títulos, grupos y pestañas anuncian la prioridad sin añadir más elementos a la pantalla. */
+.overlay:not(#ov-menu) .card > h2:first-child {
+  font-weight: 900;
+  letter-spacing: .025em;
+  text-wrap: balance;
+}
+.overlay:not(#ov-menu) .card > h2:first-child::after {
+  content: ""; display: block; width: 42px; height: 3px; margin: 9px auto 0;
+  border-radius: 9px; background: linear-gradient(90deg, var(--premium-a), var(--premium-b));
+}
+.overlay:not(#ov-menu) .card h3.sub, .overlay:not(#ov-menu) .card .records h4 {
+  color: color-mix(in srgb, var(--premium-a) 65%, #fff);
+}
+.overlay:not(#ov-menu) .card .tabs { background: rgba(5,4,19,.58); border-color: color-mix(in srgb, var(--premium-a) 20%, var(--line)); }
+.overlay:not(#ov-menu) .card .tabs button.on { background: linear-gradient(130deg, color-mix(in srgb, var(--premium-a) 25%, #241b4f), color-mix(in srgb, var(--premium-b) 23%, #241b4f)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+
+/* Acciones principales de las pantallas, con una lectura inequívoca también al reducir el brillo. */
+.overlay:not(#ov-menu) .card .menu > .btn.primary,
+.overlay:not(#ov-menu) .card .menu-row > .btn.primary {
+  color: #14102d; font-weight: 900; border-color: rgba(255,255,255,.72);
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--premium-a) 15%, #e9e6ff));
+  box-shadow: inset 0 -2px 0 rgba(20,12,60,.13), 0 10px 24px -13px var(--premium-a);
+}
+.overlay:not(#ov-menu) .card .menu > .btn.primary:hover,
+.overlay:not(#ov-menu) .card .menu-row > .btn.primary:hover { background: #fff; box-shadow: 0 12px 30px -10px var(--premium-a); }
+.overlay:not(#ov-menu) .card .btn.ghost { border-color: color-mix(in srgb, var(--premium-a) 18%, var(--line)); }
+.overlay:not(#ov-menu) .card .btn.ghost:hover { border-color: var(--premium-a); }
+
+/* Colecciones y ajustes: contorno y separación estables, sin alterar sus datos ni acciones. */
+#ov-settings .set-group, #ov-records .records, #ov-profile .profile,
+#ov-puzzles .puzzle-list, #ov-jatlas .ja-summary, #ov-jshop .js-items {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--premium-a) 17%, var(--line));
+  background: color-mix(in srgb, var(--premium-a) 4%, rgba(16,12,38,.68));
+}
+#ov-trophies .trophy-summary { border-radius: 18px; border: 1px solid rgba(255,211,79,.25); background: linear-gradient(120deg, rgba(255,211,79,.08), rgba(192,123,255,.07)); }
+
+/* Cabeceras de los tres mundos: las tarjetas siguen mostrando sus ilustraciones originales. */
+.overlay.fx .f-head, .overlay.jx.jsheet .jcard > .jc-kicker {
+  border-bottom: 1px solid color-mix(in srgb, var(--premium-a) 28%, transparent);
+  padding-bottom: 11px;
+}
+.overlay.fx .f-back:hover { border-color: var(--premium-a); background: color-mix(in srgb, var(--premium-a) 15%, #120d33); }
+.overlay.fx .f-title small { color: color-mix(in srgb, var(--premium-a) 62%, #fff); }
+
+@media (max-width: 390px) {
+  .layout-stacked .overlay:not(#ov-menu):not(#ov-pause):not(#ov-vpause) > .card { padding: 10px; }
+  .overlay:not(#ov-menu) .card > h2:first-child { font-size: 21px; }
+}
