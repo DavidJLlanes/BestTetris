@@ -8,15 +8,33 @@ import { onOpen } from './overlays.js';
 function card(a, date) {
   const tier = TIERS[a.tier];
   const hidden = a.secret && !date;
-  return `<div class="trophy ${date ? 'got' : 'locked'}" style="--tier:${tier.color}">
+  return `<button type="button" class="trophy ${date ? 'got' : 'locked'}" data-trophy="${a.id}" data-tier="${a.tier}" style="--tier:${tier.color}" aria-label="Ver trofeo: ${hidden ? 'Logro secreto' : a.name}">
     <span class="trophy-icon">${hidden ? '?' : `<img src="assets/achievements/${a.id}.webp" alt="" loading="lazy">`}</span>
     <span class="trophy-text"><b>${hidden ? 'Logro secreto' : a.name}</b><small>${hidden ? 'Sigue jugando para descubrirlo' : a.desc}</small></span>
-    <span class="trophy-tier" style="color:${RARITY[a.tier].color}">${date ? date : RARITY[a.tier].name}</span>
-  </div>`;
+    <span class="trophy-tier">${RARITY[a.tier].name}</span>
+  </button>`;
 }
 
 /** Vitrina de trofeos: anillo de progreso total, categorías con su barra y los que faltan como siluetas. */
 export function bindTrophiesPanel() {
+  const detail = $('trophy-detail');
+  $('trophy-detail-close').addEventListener('click', () => detail.close());
+  detail.addEventListener('click', (e) => { if (e.target === detail) detail.close(); });
+  $('trophy-list').addEventListener('click', (e) => {
+    const entry = e.target.closest('[data-trophy]');
+    if (!entry) return;
+    const a = ACHIEVEMENTS.find((item) => item.id === entry.dataset.trophy);
+    const got = getUnlocked()[a.id];
+    detail.dataset.tier = a.tier;
+    detail.style.setProperty('--tier', TIERS[a.tier].color);
+    $('trophy-detail-img').src = `assets/achievements/${a.id}.webp`;
+    $('trophy-detail-img').alt = `Ilustración de ${a.name}`;
+    $('trophy-detail-rarity').textContent = `${TIERS[a.tier].name} · ${RARITY[a.tier].name}`;
+    $('trophy-detail-name').textContent = a.name;
+    $('trophy-detail-condition').textContent = a.desc;
+    $('trophy-detail-status').textContent = got ? `Desbloqueado · ${got}` : 'Aún por desbloquear';
+    detail.showModal();
+  });
   onOpen('ov-trophies', () => {
     const got = getUnlocked();
     const count = ACHIEVEMENTS.filter((a) => got[a.id]).length;
