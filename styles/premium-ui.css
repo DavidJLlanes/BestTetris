@@ -55,6 +55,19 @@
 }
 #ov-trophies .trophy-summary { border-radius: 18px; border: 1px solid rgba(255,211,79,.25); background: linear-gradient(120deg, rgba(255,211,79,.08), rgba(192,123,255,.07)); }
 
+/* Progreso visible y filtros cómodos con el pulgar, sin añadir capas al tablero. */
+.home-next-goal { margin: 0; max-width: 100%; color: #d7cefb; font-size: 11px; line-height: 1.3; }
+.over-moment { margin: 4px auto 10px; max-width: 36rem; color: #e7dcff; font-size: 13px; line-height: 1.45; text-align: center; }
+.trophy-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 12px 0; text-align: left; }
+.trophy-filters label { min-width: 0; color: #d9d2f4; font-size: 11px; font-weight: 800; }
+.trophy-filters select { display: block; width: 100%; min-height: 42px; margin-top: 5px; padding: 6px 24px 6px 8px; border: 1px solid #8578af; border-radius: 10px; color: #fff; background: #211a43; font: 700 12px var(--font); }
+.trophy-filters select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#ov-trophies .trophy-progress { display: block; margin-top: 3px; color: var(--tier); font-weight: 800; }
+.trophy-empty, .empty-state { padding: 20px 14px; border: 1px solid rgba(255,255,255,.13); border-radius: 16px; background: rgba(255,255,255,.04); text-align: center; color: #dfd9f3; }
+.empty-state b { font-size: 16px; color: #fff; }
+.empty-state p { line-height: 1.5; }
+@media (max-width: 370px) { .trophy-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trophy-filters label:first-child { grid-column: span 2; } }
+
 /* Cabeceras de los tres mundos: las tarjetas siguen mostrando sus ilustraciones originales. */
 .overlay.fx .f-head, .overlay.jx.jsheet .jcard > .jc-kicker {
   border-bottom: 1px solid color-mix(in srgb, var(--premium-a) 28%, transparent);

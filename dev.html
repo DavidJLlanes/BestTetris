@@ -147,6 +147,7 @@
                   <i class="play-bar" aria-hidden="true"><em id="play-bar"></em></i>
                 </button>
               </div>
+              <p class="home-next-goal" id="home-next-goal" aria-live="polite"></p>
               <button class="hero-sky" id="hero-sky" aria-label="Abrir el Viaje"></button>
             </section>
             <section class="home-modes" aria-label="Modos de juego">
@@ -187,6 +188,7 @@
               <b class="over-score" id="over-score">0</b>
               <p class="newbest" id="over-best" hidden>¡Nuevo récord!</p>
             </div>
+            <p class="over-moment" id="over-moment"></p>
             <div class="result" id="over-result"></div>
             <div class="journey" id="over-journey" hidden></div>
             <div class="xp-gain" id="over-xp" hidden><div class="xp-head"><span id="over-xp-level"></span><b id="over-xp-text"></b></div><div class="xp-bar"><i id="over-xp-bar"></i></div></div>
@@ -449,6 +451,11 @@
           <div class="card">
             <h2>Trofeos</h2>
             <div class="trophy-summary" id="trophy-summary"></div>
+            <div class="trophy-filters" aria-label="Filtrar trofeos">
+              <label>Estado <select id="trophy-state"><option value="all">Todos</option><option value="near">Casi conseguidos</option><option value="got">Conseguidos</option><option value="missing">Pendientes</option></select></label>
+              <label>Modo <select id="trophy-category"><option value="all">Todos</option></select></label>
+              <label>Rareza <select id="trophy-rarity"><option value="all">Todas</option><option value="bronze">Común</option><option value="silver">Rara</option><option value="gold">Épica</option><option value="prism">Legendaria</option></select></label>
+            </div>
             <div class="trophy-list" id="trophy-list"></div>
             <button class="btn ghost" data-back>Volver</button>
           </div>

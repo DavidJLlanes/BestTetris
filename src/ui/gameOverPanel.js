@@ -21,6 +21,12 @@ export function renderGameOver(g, isBest) {
   rows.push(['Piezas', g.stats.pieces], ['Prismas (4 líneas)', g.stats.quads], ['Giros-T', g.stats.tspins], ['Mejor combo', Math.max(0, g.stats.maxCombo)]);
   $('over-result').innerHTML = rows.map(([k, v], i) => `<span style="--i:${i}">${k}</span><b style="--i:${i}">${v}</b>`).join(''); // entran una tras otra
   $('over-best').hidden = !isBest;
+  $('over-moment').textContent = isBest ? `Nueva marca en ${mode.name}: ${mode.record === 'time' ? formatTime(g.time, true) : `${formatNumber(g.score)} puntos`}. ¿Hasta dónde llegará la siguiente?`
+    : goal && g.won ? `Objetivo cumplido en ${mode.name}: ${g.lines} líneas y ${g.stats.pieces} piezas colocadas.`
+    : g.stats.quads > 0 ? `${g.stats.quads} ${g.stats.quads === 1 ? 'Prisma' : 'Prismas'} en esta partida. Busca otra limpieza de cuatro líneas.`
+    : g.stats.maxCombo >= 3 ? `Tu mejor cadena fue de ×${g.stats.maxCombo}. Intenta alargarla en la próxima.`
+    : goal ? `${g.lines} líneas completadas. El objetivo sigue ahí para el siguiente intento.`
+    : `${g.stats.pieces} piezas colocadas y ${g.lines} líneas limpias. Tu siguiente marca empieza aquí.`;
   reactOverMascot(isBest);
   renderXpGain(g);
   renderJourney(g);

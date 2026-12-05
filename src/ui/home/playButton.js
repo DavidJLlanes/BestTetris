@@ -12,9 +12,12 @@ import { setMenuKey, menuChord } from '../../audio/index.js';
 import { launchCard } from '../modeCards/launchCard.js';
 import { renderHeroSky } from './heroSky.js';
 import { paintMenuSky } from '../../menuScene/paintSky.js';
+import { nextTrophy } from '../welcome/nextTrophy.js';
+import { trophyProgress } from '../trophyProgress.js';
+import { getRun, getMeta } from '../../fortuna/run/fortunaStore.js';
+import { nextLevel } from '../../mosaico/progress/nextLevel.js';
 
 let selected = 'journey';
-const DESTINATIONS = { journey: 'Viaje', fortuna: 'Fortuna', mosaico: 'Mosaico' };
 
 /**
  * El botón grande de la pantalla principal. La primera vez lleva al tutorial; después, al Viaje,
@@ -25,10 +28,15 @@ export function refreshPlayButton() {
   const fresh = !load('tutorialDone', false);
   const p = getJourney(), front = frontier(p), tramo = TRAMOS[front.tramo] || TRAMOS[0];
   btn.dataset.target = selected === 'journey' && fresh ? 'tutorial' : selected;
+  const run = selected === 'fortuna' ? getRun() : null;
   $('play-sub').textContent = selected === 'journey'
-    ? fresh ? 'Tutorial · aprende en 1 minuto' : `Viaje · ${front.num}. ${front.sky.name} · ${tramo.name}`
-    : `${DESTINATIONS[selected]} · ${getMode(selected).description}`;
+    ? fresh ? 'Viaje · tutorial de 1 minuto' : `Viaje · ${front.num}. ${front.sky.name} · ${tramo.name}`
+    : selected === 'fortuna' ? run && ['intro', 'shop', 'play'].includes(run.phase)
+      ? `Fortuna · partida en curso, sala ${run.sala}` : `Fortuna · ${getMeta().bestSala ? `mejor sala ${getMeta().bestSala}` : 'elige bolsa y riesgo'}`
+    : `Mosaico · siguiente nivel ${nextLevel()}`;
   btn.setAttribute('aria-label', `Jugar: ${$('play-sub').textContent}`);
+  const goal = nextTrophy(), progress = goal && trophyProgress(goal);
+  $('home-next-goal').textContent = goal ? `Próxima meta · ${goal.name}${progress ? ` · ${progress.have}/${progress.need}${progress.unit || ''}` : ''}` : '¡Colección de trofeos completada!';
   const stars = totalStars(p);
   $('play-bar').style.transform = `scaleX(${fresh ? 0 : Math.max(0.02, stars / maxStars()).toFixed(3)})`;
   $('play-stars').textContent = fresh ? '' : `${stars}★`;

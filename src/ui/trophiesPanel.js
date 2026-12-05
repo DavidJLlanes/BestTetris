@@ -4,13 +4,15 @@ import { TIERS } from '../achievements/tiers.js';
 import { RARITY } from '../progress/rarity.js';
 import { getUnlocked } from '../storage/achievements.js';
 import { onOpen } from './overlays.js';
+import { trophyProgress } from './trophyProgress.js';
 
 function card(a, date) {
   const tier = TIERS[a.tier];
   const hidden = a.secret && !date;
+  const progress = !date && !hidden && trophyProgress(a);
   return `<button type="button" class="trophy ${date ? 'got' : 'locked'}" data-trophy="${a.id}" data-tier="${a.tier}" style="--tier:${tier.color}" aria-label="Ver trofeo: ${hidden ? 'Logro secreto' : a.name}">
     <span class="trophy-icon">${hidden ? '?' : `<img src="assets/achievements/${a.id}.webp" alt="" loading="lazy">`}</span>
-    <span class="trophy-text"><b>${hidden ? 'Logro secreto' : a.name}</b><small>${hidden ? 'Sigue jugando para descubrirlo' : a.desc}</small></span>
+    <span class="trophy-text"><b>${hidden ? 'Logro secreto' : a.name}</b><small>${hidden ? 'Sigue jugando para descubrirlo' : a.desc}</small>${progress ? `<small class="trophy-progress">${progress.have}/${progress.need}${progress.unit || ''}</small>` : ''}</span>
     <span class="trophy-tier">${RARITY[a.tier].name}</span>
   </button>`;
 }
@@ -18,6 +20,28 @@ function card(a, date) {
 /** Vitrina de trofeos: anillo de progreso total, categorías con su barra y los que faltan como siluetas. */
 export function bindTrophiesPanel() {
   const detail = $('trophy-detail');
+  const state = $('trophy-state'), category = $('trophy-category'), rarity = $('trophy-rarity');
+  category.insertAdjacentHTML('beforeend', CATEGORIES.map((c, i) => `<option value="${i}">${c.name}</option>`).join(''));
+  const renderList = () => {
+    const got = getUnlocked();
+    const groups = CATEGORIES.map((c, i) => ({ c, i, list: c.list.filter((a) => {
+      if (category.value !== 'all' && +category.value !== i) return false;
+      if (rarity.value !== 'all' && a.tier !== rarity.value) return false;
+      if (state.value === 'got') return !!got[a.id];
+      if (state.value === 'missing') return !got[a.id];
+      if (state.value === 'near') {
+        const p = !got[a.id] && !a.secret && trophyProgress(a);
+        return p && p.have > 0 && p.have < p.need;
+      }
+      return true;
+    }) })).filter(({ list }) => list.length);
+    $('trophy-list').innerHTML = groups.length ? groups.map(({ c, list }) => {
+      const n = list.filter((a) => got[a.id]).length;
+      return `<section class="trophy-cat"><h4>${c.name} <small>${n}/${list.length}</small><i class="cat-bar"><em style="transform:scaleX(${(n / list.length).toFixed(3)})"></em></i></h4>
+        <div class="trophy-grid">${list.map((a) => card(a, got[a.id])).join('')}</div></section>`;
+    }).join('') : '<p class="trophy-empty">No hay trofeos con estos filtros. Prueba otra combinación.</p>';
+  };
+  [state, category, rarity].forEach((el) => el.addEventListener('change', renderList));
   $('trophy-detail-close').addEventListener('click', () => detail.close());
   detail.addEventListener('click', (e) => { if (e.target === detail) detail.close(); });
   $('trophy-list').addEventListener('click', (e) => {
@@ -32,7 +56,8 @@ export function bindTrophiesPanel() {
     $('trophy-detail-rarity').textContent = `${TIERS[a.tier].name} · ${RARITY[a.tier].name}`;
     $('trophy-detail-name').textContent = a.name;
     $('trophy-detail-condition').textContent = a.desc;
-    $('trophy-detail-status').textContent = got ? `Desbloqueado · ${got}` : 'Aún por desbloquear';
+    const p = !got && !a.secret && trophyProgress(a);
+    $('trophy-detail-status').textContent = got ? `Desbloqueado · ${got}` : p ? `En camino · ${p.have}/${p.need}${p.unit || ''}` : 'Aún por desbloquear';
     detail.showModal();
   });
   onOpen('ov-trophies', () => {
@@ -44,10 +69,6 @@ export function bindTrophiesPanel() {
     $('trophy-summary').innerHTML = `
       <span class="trophy-ring" style="--p:${frac.toFixed(3)}"><b>${Math.round(frac * 100)}%</b></span>
       <span class="trophy-count"><b>${count}</b><small>de ${ACHIEVEMENTS.length} logros</small><em>${points} de ${total} puntos</em></span>`;
-    $('trophy-list').innerHTML = CATEGORIES.map((c) => {
-      const n = c.list.filter((a) => got[a.id]).length;
-      return `<section class="trophy-cat"><h4>${c.name} <small>${n}/${c.list.length}</small><i class="cat-bar"><em style="transform:scaleX(${(n / c.list.length).toFixed(3)})"></em></i></h4>
-        <div class="trophy-grid">${c.list.map((a) => card(a, got[a.id])).join('')}</div></section>`;
-    }).join('');
+    renderList();
   });
 }

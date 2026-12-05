@@ -3,7 +3,7 @@ import { MODES } from '../modes/registry.js';
 import { RECORD_KINDS } from '../modes/recordKinds.js';
 import { loadRecords, recordKey } from '../storage/records.js';
 import { loadHistory } from '../storage/history.js';
-import { onOpen } from './overlays.js';
+import { onOpen, backOverlay } from './overlays.js';
 import { loadReplay } from '../storage/replays.js';
 import { leaderboard } from '../social/leaderboard/leaderboard.js';
 import { playSfx } from '../audio/index.js';
@@ -32,12 +32,15 @@ function render() {
     week: 'Esta semana está en blanco. Ven a estrenarla.',
     all: 'Aquí vivirán tus récords. De momento esto está muy tranquilo… ¡dale caña!',
   }[period];
-  $('records').innerHTML = html || `<p class="empty">${empty}</p>`;
+  $('records').innerHTML = html || `<div class="empty-state"><b>Tu primera marca está por llegar</b><p>${empty}</p><button class="btn primary" data-back>Elegir modo</button></div>`;
 }
 
 /** Récords y clasificación local: hoy, esta semana y de siempre, por modo. */
 export function bindRecordsPanel() {
   onOpen('ov-records', render);
+  $('records').addEventListener('click', (e) => {
+    if (e.target.closest('[data-back]')) { playSfx('ui'); backOverlay(); }
+  });
   $('records-tabs').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-period]');
     if (!b || b.dataset.period === period) return;
