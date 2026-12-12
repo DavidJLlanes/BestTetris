@@ -27,7 +27,7 @@ export function bindTouchGestures(el) {
   let gesture = null, game = null, left = 0;
   const drop = () => { gesture = null; game = null; slot.free(); };
   // un trazo empezado en otra partida (o antes de una pausa) no mueve la pieza de ahora
-  const run = (actions) => { if (!canControl() || app.game !== game) return; for (const a of actions) APPLY[a](app.game); };
+  const run = (actions, from = game) => { if (!canControl() || app.game !== from) return; for (const a of actions) APPLY[a](app.game); };
   el.addEventListener('pointerdown', (e) => {
     if (app.screen !== 'play' || e.pointerType === 'mouse' || !slot.claim(e, app.game)) return;
     setInput('touch');
@@ -44,8 +44,8 @@ export function bindTouchGestures(el) {
   });
   el.addEventListener('pointerup', (e) => {
     if (!gesture || !slot.owns(e)) return;
-    const g = gesture; drop();
-    run(g.end(e.clientX - left, e.clientY, e.timeStamp));
+    const g = gesture, from = game; drop();
+    run(g.end(e.clientX - left, e.clientY, e.timeStamp), from);
   });
   const lost = (e) => { if (slot.owns(e)) drop(); };
   el.addEventListener('pointercancel', lost);
