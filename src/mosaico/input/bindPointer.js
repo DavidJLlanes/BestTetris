@@ -9,6 +9,7 @@ import { slotAt, startDrag } from './startDrag.js';
 import { moveDrag } from './moveDrag.js';
 import { endDrag } from './endDrag.js';
 import { cellAt } from './cellAt.js';
+import { createPointerSlot } from '../../input/gestures/pointerSlot.js';
 
 const local = (e, el) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 const TAP_MOVE = 10, TAP_TIME = 0.35; // un toque corto sin mover la pieza la gira
@@ -16,13 +17,20 @@ const TAP_MOVE = 10, TAP_TIME = 0.35; // un toque corto sin mover la pieza la gi
 /**
  * Dedo y ratón: se coge una pieza de la bandeja (tocando cerca vale), se arrastra y se suelta; un
  * toque corto la gira. Con un potenciador de diana, se toca (o arrastra) sobre el tablero y se
- * suelta para usarlo. En táctil la pieza flota por encima del dedo. Un solo dedo a la vez.
+ * suelta para usarlo. En táctil la pieza flota por encima del dedo. Un solo dedo a la vez; si el
+ * navegador pierde el final de un toque, el siguiente lo sustituye (input/gestures/pointerSlot.js).
  */
 export function bindPointer() {
   const el = $('mz-stage');
-  let id = null, mode = '', start = null;
+  const finger = createPointerSlot();
+  let mode = '', start = null;
   el.addEventListener('pointerdown', (e) => {
-    if (app.screen !== 'mosaico' || !mz.game || mz.game.over || id !== null || !mz.layout) return;
+    if (app.screen !== 'mosaico' || !mz.game || mz.game.over || !mz.layout) return;
+    if (finger.busy) { // otro dedo ya arrastra; si es un toque que quedó colgado, se descarta
+      if (!finger.claim(e, mz.game)) return;
+      const m = mode; mode = ''; finger.free();
+      if (m === 'drag') endDrag(true);
+    }
     const [x, y] = local(e, el);
     const touch = e.pointerType !== 'mouse';
     setInput(touch ? 'touch' : 'keys');
@@ -37,18 +45,18 @@ export function bindPointer() {
       mode = 'drag'; start = { x, y, t: performance.now() / 1000, slot };
       moveDrag(x, y);
     }
-    id = e.pointerId;
-    try { el.setPointerCapture(id); } catch { /* sin captura */ }
+    finger.claim(e, mz.game);
+    try { el.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
     e.preventDefault();
   });
   el.addEventListener('pointermove', (e) => {
-    if (e.pointerId !== id) return;
+    if (!finger.owns(e)) return;
     const [x, y] = local(e, el);
     if (mode === 'aim') { const c = cellAt(mz.layout, x, y); if (c && mz.aim) Object.assign(mz.aim, c); }
     else moveDrag(x, y);
   });
   const finish = (cancel, e) => {
-    const m = mode; id = null; mode = '';
+    const m = mode; finger.free(); mode = '';
     if (m === 'aim') {
       const c = !cancel && e && cellAt(mz.layout, ...local(e, el));
       if (c && mz.aim && app.screen === 'mosaico') fireBoost(mz.aim.id, c);
@@ -58,7 +66,10 @@ export function bindPointer() {
     if (tap && mz.drag) { mz.drag = null; spinSlot(start.slot); return; }
     endDrag(cancel || app.screen !== 'mosaico');
   };
-  el.addEventListener('pointerup', (e) => { if (e.pointerId === id) finish(false, e); });
-  el.addEventListener('pointercancel', (e) => { if (e.pointerId === id) finish(true); });
-  el.addEventListener('lostpointercapture', (e) => { if (e.pointerId === id) finish(true); });
+  el.addEventListener('pointerup', (e) => { if (finger.owns(e)) finish(false, e); });
+  el.addEventListener('pointercancel', (e) => { if (finger.owns(e)) finish(true); });
+  el.addEventListener('lostpointercapture', (e) => { if (finger.owns(e)) finish(true); });
+  const away = () => { if (finger.busy) finish(true); }; // al salir de la app el final del toque puede no llegar
+  addEventListener('blur', away);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) away(); });
 }

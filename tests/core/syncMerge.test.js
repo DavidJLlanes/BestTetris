@@ -68,3 +68,28 @@ test('un dispositivo sin nada recibe todo lo de la cuenta', () => {
   const b = { identity: { name: 'David', photo: null }, records: { zen: [rec(1)] } };
   assert.deepEqual(mergeData({}, b), { identity: b.identity, records: b.records });
 });
+
+test('las marcas sí/no y los huecos vacíos no borran lo hecho en el otro dispositivo', () => {
+  const a = { fortuna: { run: null, meta: { tutorialDone: false, runs: 3, used: [] } }, journey: { levels: {}, earned: 5, at: null } };
+  const b = { fortuna: { run: null, meta: { tutorialDone: true, runs: 1, used: ['x'] } }, journey: { levels: { lira: { stars: 2, best: 900, plays: 3, wins: 2, time: 80 } }, earned: 9, at: 'lira' } };
+  const m = mergeData(a, b);
+  assert.equal(m.fortuna.meta.tutorialDone, true);
+  assert.equal(m.fortuna.meta.runs, 3);
+  assert.deepEqual(m.journey.levels.lira, b.journey.levels.lira);
+  assert.equal(m.journey.earned, 9);
+});
+
+test('el reto diario de Fortuna se queda con el día más reciente y su racha', () => {
+  const a = { fortuna: { run: null, meta: { dailyLast: '2026-12-10', dailyStreak: 9, dailyBestStreak: 9 } } };
+  const b = { fortuna: { run: null, meta: { dailyLast: '2026-12-12', dailyStreak: 2, dailyBestStreak: 4 } } };
+  const m = mergeData(a, b).fortuna.meta;
+  assert.equal(m.dailyLast, '2026-12-12');
+  assert.equal(m.dailyStreak, 2);
+  assert.equal(m.dailyBestStreak, 9);
+});
+
+test('el mejor tiempo de una constelación del Viaje es el menor de los dos', () => {
+  const lvl = (time) => ({ levels: { lira: { stars: 1, best: 10, plays: 1, wins: 1, time } } });
+  assert.equal(mergeData({ journey: lvl(120) }, { journey: lvl(95) }).journey.levels.lira.time, 95);
+  assert.equal(mergeData({ journey: lvl(0) }, { journey: lvl(95) }).journey.levels.lira.time, 95);
+});

@@ -31,9 +31,11 @@ function show(a, color, kicker) {
   el.style.setProperty('--tier', color);
   el.innerHTML = `<span class="toast-icon">${toastIcon(a)}</span><span class="toast-text"><small>${kicker}</small><b>${a.name}</b><em>${a.desc}</em></span>`;
   $('toasts').appendChild(el);
-  playSfx('achievement', { tier: a.tier });
-  vibrate([10, 40, 10]);
-  rumble(0.4, 120);
+  if (!a.quiet) { // un aviso de regla no suena como un logro
+    playSfx('achievement', { tier: a.tier });
+    vibrate([10, 40, 10]);
+    rumble(0.4, 120);
+  }
   setTimeout(() => {
     el.classList.add('out');
     el.addEventListener('animationend', () => el.remove(), { once: true });
