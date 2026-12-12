@@ -4,6 +4,7 @@ import { view } from '../render/view.js';
 import { vibrate } from './haptics.js';
 import { setInput } from './setInput.js';
 import { createGesture } from './gestures/createGesture.js';
+import { createPointerSlot } from './gestures/pointerSlot.js';
 
 /** Qué hace cada acción del reconocedor sobre la partida. */
 const APPLY = {
@@ -18,27 +19,38 @@ const APPLY = {
 /**
  * Gestos sobre el tablero (ver gestures/createGesture.js): arrastrar mueve, arrastrar hacia
  * abajo baja, un golpe rápido arriba o abajo suelta de golpe y un toque gira. Un dedo cada vez.
+ * El dedo se captura en el tablero y, si el navegador pierde su final (pointerup o pointercancel),
+ * el siguiente toque lo sustituye (gestures/pointerSlot.js): el tablero nunca deja de responder.
  */
 export function bindTouchGestures(el) {
-  let gesture = null, id = null, left = 0;
-  const run = (actions) => { if (!canControl()) return; for (const a of actions) APPLY[a](app.game); };
+  const slot = createPointerSlot();
+  let gesture = null, game = null, left = 0;
+  const drop = () => { gesture = null; game = null; slot.free(); };
+  // un trazo empezado en otra partida (o antes de una pausa) no mueve la pieza de ahora
+  const run = (actions, from = game) => { if (!canControl() || app.game !== from) return; for (const a of actions) APPLY[a](app.game); };
   el.addEventListener('pointerdown', (e) => {
-    if (app.screen !== 'play' || e.pointerType === 'mouse' || gesture) return;
+    if (app.screen !== 'play' || e.pointerType === 'mouse' || !slot.claim(e, app.game)) return;
     setInput('touch');
     const r = el.getBoundingClientRect();
     left = r.left;
-    id = e.pointerId;
+    game = app.game;
     gesture = createGesture(e.clientX - left, e.clientY, e.timeStamp, view.cell, r.width);
+    try { el.setPointerCapture(e.pointerId); } catch { /* sin captura: el dedo sigue valiendo dentro del tablero */ }
   });
   el.addEventListener('pointermove', (e) => {
-    if (!gesture || e.pointerId !== id) return;
+    if (!gesture || !slot.owns(e)) return;
     const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
     for (const ev of list.length ? list : [e]) run(gesture.move(ev.clientX - left, ev.clientY, ev.timeStamp));
   });
   el.addEventListener('pointerup', (e) => {
-    if (!gesture || e.pointerId !== id) return;
-    const g = gesture; gesture = null;
-    run(g.end(e.clientX - left, e.clientY, e.timeStamp));
+    if (!gesture || !slot.owns(e)) return;
+    const g = gesture, from = game; drop();
+    run(g.end(e.clientX - left, e.clientY, e.timeStamp), from);
   });
-  el.addEventListener('pointercancel', (e) => { if (e.pointerId === id) gesture = null; });
+  const lost = (e) => { if (slot.owns(e)) drop(); };
+  el.addEventListener('pointercancel', lost);
+  el.addEventListener('lostpointercapture', lost); // tras pointerup ya no es suyo: no hace nada
+  // al salir de la app o perder el foco, el dedo de ahora deja de contar (su final puede no llegar)
+  addEventListener('blur', drop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) drop(); });
 }

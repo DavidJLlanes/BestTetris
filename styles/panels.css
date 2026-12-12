@@ -60,3 +60,7 @@ body:not(.is-touch).layout-side .side-card { display: block; align-self: end; }
 .side-card .pc-season { margin-top: 8px; }
 .side-card .result { font-size: 13px; }
 #profile-avatar { cursor: pointer; }
+/* Niveles sin giro: los botones de girar se ven apagados y tiemblan si se tocan (ver ruleReactions.js) */
+.no-rotate #touch [data-act=cw], .no-rotate #touch [data-act=ccw] { opacity: .35; }
+#touch .nope { animation: nope .32s var(--ease-out, ease-out); }
+@keyframes nope { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }

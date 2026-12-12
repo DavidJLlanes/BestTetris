@@ -18,7 +18,7 @@ export function levelTask(plan, d, size, b, rng) {
       const need = Math.max(2, Math.round(L * 0.45)), color = COLORS[Math.floor(rng() * COLORS.length)];
       return withBoss({ goals: [{ kind: 'color', color, need }], tiles: [], pieces: by(need * 2) });
     }
-    case 'combo': { const need = 3 + Math.round(d * 4); return { goals: [{ kind: 'combo', need }], tiles: [], pieces: Math.round((10 + need * 4) * (1.25 - d * 0.3) * sz) }; }
+    case 'combo': { const need = Math.min(6, 3 + Math.round(d * 4)); /* ×7 solo salía jugando casi perfecto */ return { goals: [{ kind: 'combo', need }], tiles: [], pieces: Math.round((10 + need * 4) * (1.25 - d * 0.3) * sz) }; }
     case 'multi': { const need = 1 + Math.round(d * 3); return { goals: [{ kind: 'multi', need }], tiles: [], pieces: Math.round((8 + need * 9) * (1.35 - d * 0.35) * sz) }; }
     case 'gems': {
       const need = 3 + Math.round(d * (plan.easy ? 4 : 7)), onBoard = b >= 2 ? Math.ceil(need * 0.6) : need;
