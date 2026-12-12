@@ -28,3 +28,14 @@ test('una fila que ya se limpiaba no se cuenta dos veces al tragarla', () => {
   assert.equal(g.custom.j.holes, 1);
   assert.equal(g.custom.j.astros, 0, 'los astros de la fila 1 ya los cuenta quien limpia la fila');
 });
+
+test('una lluvia de estrellas solo se abre cuando el camino ya ha presentado lo que trae', async () => {
+  const { lockReason, eventGate } = await import('../../src/journey/progress/unlocks.js');
+  const { MAIN, EVENTS } = await import('../../src/journey/catalog.js');
+  const won = (ids) => ({ levels: Object.fromEntries(ids.map((id) => [id, { stars: 1 }])) });
+  const tucan = EVENTS.find((l) => l.id === 'tucan');
+  assert.equal(eventGate(tucan).id, 'libra', 'los agujeros negros se presentan en Libra');
+  assert.ok(lockReason(tucan, won([MAIN[5].id])), 'tras el Dragón todavía no');
+  assert.equal(lockReason(tucan, won([MAIN[5].id, 'libra'])), null);
+  for (const ev of EVENTS) assert.ok(MAIN.indexOf(eventGate(ev)) >= 18, `${ev.id}: las fugaces llegan en Otoño`);
+});

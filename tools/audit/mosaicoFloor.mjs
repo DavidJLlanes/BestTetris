@@ -5,13 +5,16 @@
  * el primero de gemas, se ganaba con 17 piezas solo jugando casi perfecto.
  * Este paso juega cada nivel con un bot «humano» (el de objetivos, pero una de cada cuatro piezas la
  * pone en un sitio cualquiera) y sube las piezas del nivel hasta que ese jugador gane al menos con
- * la probabilidad floorRate(n). Nunca baja piezas. Avisa de los niveles que ni con piezas de sobra
+ * la probabilidad floorRate(n). Si se atasca por falta de sitio aunque le sobren piezas, sube antes la
+ * ayuda del nivel (levels/applyEase.js) hasta que pueda y, con toda la ayuda,
+ * acorta un poco el objetivo (escala). Nunca baja la ayuda, y las piezas solo para no pasar de 90 (un
+ * nivel no debe hacerse eterno). Avisa de los niveles que ni con piezas de sobra
  * se ganan a ese ritmo (se atascan por falta de sitio): ahí las piezas cubren al menos esa parte de
  * sus victorias.
- *   node tools/audit/mosaicoFloor.mjs [intentos=60] [--write] [--from=1] [--to=300]
+ *   node tools/audit/mosaicoFloor.mjs [intentos=60] [--write] [--from=1] [--to=300] [--only=n,n…]
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { buildLevel } from '../../src/mosaico/levels/buildLevel.js';
+import { makeLevel } from '../../src/mosaico/levels/makeLevel.js';
 import { LEVEL_TUNING } from '../../src/mosaico/config/levelTuning.js';
 import { createGame } from '../../src/mosaico/core/game/createGame.js';
 import { playPiece } from '../../src/mosaico/core/game/playPiece.js';
@@ -22,12 +25,13 @@ const args = process.argv.slice(2);
 const T = +(args.find((a) => /^\d+$/.test(a)) || 60);
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? +a.split('=')[1] : d; };
 const from = opt('from', 1), to = opt('to', 300), write = args.includes('--write');
+const onlyArg = args.find((x) => x.startsWith('--only=')), only = onlyArg ? new Set(onlyArg.slice(7).split(',').map(Number)) : null;
 const CAP = 400;
 
 /** Piezas que necesitó el jugador «humano» para ganar (Infinity si se atascó o estalló una bomba). */
 function trial(L, t) {
   const g = createGame({ ...L, seed: L.seed + t * 7777, pieces: CAP });
-  let s = (t * 977 + L.n) >>> 0;
+  let s = (t * 977 + L.n * 31) >>> 0;
   const rng = () => ((s = (s * 16807 + 1) % 2147483647) / 2147483647);
   while (!g.over) { const m = humanMove(g, rng); if (!m) break; playPiece(g, m.slot, m.x, m.y); }
   return g.won ? CAP - g.piecesLeft : Infinity;
@@ -35,21 +39,31 @@ function trial(L, t) {
 
 const tuning = LEVEL_TUNING.map((r) => r.slice());
 let changed = 0;
+const MAX_EASE = 5, MIN_SCALE = 0.2, MAX_PIECES = 90;
 for (let n = from; n <= to; n++) {
-  const L = buildLevel(n), want = floorRate(n);
-  const need = Array.from({ length: T }, (_, t) => trial(L, t)).sort((a, b) => a - b);
-  const wins = need.filter(Number.isFinite);
+  if (only && !only.has(n)) continue;
+  const want = floorRate(n), [old, ease0, scale0] = tuning[n - 1];
+  let ease = ease0, scale = scale0, L, need, wins;
+  for (;;) { // si se atasca por falta de sitio (no por piezas), más ayuda: bandeja más generosa, menos bloques y piedra
+    L = makeLevel(n, ease, scale);
+    need = Array.from({ length: T }, (_, t) => trial(L, t)).sort((a, b) => a - b);
+    wins = need.filter(Number.isFinite);
+    if (wins.length / T >= want) break;
+    if (ease < MAX_EASE) ease++;
+    else if (scale > MIN_SCALE) scale = Math.max(MIN_SCALE, Math.round(scale * 0.85 * 100) / 100); // y si aún no, un objetivo algo más corto
+    else break;
+  }
   let q = need[Math.ceil(want * T) - 1];
-  const winNow = need.filter((v) => v <= L.pieces).length / T;
-  if (!Number.isFinite(q)) { // se atasca por sitio, no por piezas: que las piezas no le quiten además las victorias que sí logra
-    console.log(`${String(n).padStart(3)} aviso: el jugador humano gana ${Math.round((wins.length / T) * 100)} % aun con piezas de sobra (suelo ${Math.round(want * 100)} %); se puede, con cuidado o con potenciadores`);
+  if (!Number.isFinite(q)) {
+    console.log(`${String(n).padStart(3)} aviso: con toda la ayuda el jugador humano gana ${Math.round((wins.length / T) * 100)} % (suelo ${Math.round(want * 100)} %)`);
     if (!wins.length) continue;
     q = wins[Math.ceil(want * wins.length) - 1];
   }
-  if (q > L.pieces) {
-    tuning[n - 1][0] = q; changed++;
-    const winNew = need.filter((v) => v <= q).length / T;
-    console.log(`${String(n).padStart(3)} ${L.goals.map((g) => `${g.kind}${g.need}`).join('+').padEnd(16)} piezas ${String(L.pieces).padStart(3)} → ${String(q).padStart(3)}  humano ${String(Math.round(winNow * 100)).padStart(3)} % → ${Math.round(winNew * 100)} % (suelo ${Math.round(want * 100)} %)`);
+  const pieces = Math.min(MAX_PIECES, Math.max(old, q)); // un nivel no debe hacerse eterno
+  if (pieces !== old || ease !== ease0 || scale !== scale0) {
+    tuning[n - 1] = [pieces, ease, scale]; changed++;
+    const win = need.filter((v) => v <= pieces).length / T;
+    console.log(`${String(n).padStart(3)} ${L.goals.map((g) => `${g.kind}${g.need}`).join('+').padEnd(16)} piezas ${String(old).padStart(3)} → ${String(pieces).padStart(3)}  ayuda ${ease0} → ${ease}  escala ${scale0} → ${scale}  humano ${Math.round(win * 100)} % (suelo ${Math.round(want * 100)} %)`);
   }
 }
 console.log(`${changed} niveles con más piezas.`);
