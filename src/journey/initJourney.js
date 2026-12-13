@@ -12,7 +12,8 @@ import { registerNav } from '../ui/nav/navHandlers.js';
 import { padMapNav } from './ui/padMapNav.js';
 import { renderMapHud, renderFuel, renderTramo } from './ui/mapHud.js';
 import { bindBag, pickedBag } from './ui/bagPicker.js';
-import { cardLevel, openLevelCard } from './ui/levelCard.js';
+import { cardLevel, openLevelCard, refreshLevelCard } from './ui/levelCard.js';
+import { bindLevelTerms } from './ui/levelTerms.js';
 import { bindResultPanel, lastResult } from './ui/resultPanel.js';
 import { bindShopPanel } from './ui/shopPanel.js';
 import { bindAtlasPanel } from './ui/atlasPanel.js';
@@ -45,6 +46,7 @@ export function initJourney() {
   };
   onOpen('ov-journey', () => { refreshNodeButtons(map.sel); requestAnimationFrame(() => { resizeMap(); renderMapHud(); runMap(); }); });
   bindBag(getJourney);
+  bindLevelTerms();
   bindResultPanel();
   bindShopPanel();
   bindAtlasPanel();
@@ -57,12 +59,20 @@ export function initJourney() {
   });
   $('jr-continue').addEventListener('click', () => { const r = lastResult(); goMenu(); openJourney({ result: r }); });
   $('jr-again').addEventListener('click', playAgain); // sin combustible, playAgain lleva a la ficha
-  $('jm-calm').addEventListener('click', () => {
+  const setCalm = (on) => {
     const p = getJourney();
-    p.calm = !p.calm;
+    p.calm = on;
     saveJourney();
     renderMapHud();
-    mapToast(p.calm ? 'Modo calma: juega sin combustible, a tu ritmo' : 'Modo piloto: cada despegue usa combustible');
+    mapToast(on ? 'Modo calma: despegar ya no gasta combustible' : 'Modo piloto: cada despegue gasta 1 de combustible (se devuelve si ganas)');
+  };
+  $('jm-calm').addEventListener('click', () => setCalm(!getJourney().calm));
+  $('jc-lock').addEventListener('click', (e) => {
+    if (!e.target.closest('#jc-calm')) return;
+    playSfx('ui');
+    setCalm(true);
+    refreshLevelCard();
+    $('jc-play').focus({ preventScroll: true });
   });
   $('jm-replay').addEventListener('click', () => { playSfx('ui'); if (!replayFlight()) mapToast('La nave aún no ha volado'); });
   $('jm-event').addEventListener('click', () => { playSfx('ui'); openLevelCard(eventOfWeek().level); });

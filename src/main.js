@@ -81,6 +81,7 @@ import { openSharedChallenge } from './ui/challenge/openSharedChallenge.js';
 import { registerServiceWorker } from './pwa/registerServiceWorker.js';
 import { bindInstallPrompt } from './pwa/installPrompt.js';
 import { watchUnlocks } from './arcade/unlock/watchUnlocks.js';
+import { bindGlossary } from './ui/glossary/glossaryPanel.js';
 
 const canvases = { board: $('board'), hold: $('hold'), next: $('next') };
 attachCanvases(canvases);
@@ -135,6 +136,7 @@ bindVersusPanel();
 bindDecorSettings();
 bindMusicPanel();
 bindMyMusicPanel();
+bindGlossary();       // glosario de términos (Controles, mapa y ficha del Viaje)
 loadCustom();          // música propia del jugador (solo en este dispositivo)
 watchSongs();         // canciones: la que toca en cada pantalla
 initDecor();
