@@ -2,8 +2,8 @@
  * Prueba de navegador (no entra en `npm test`): el táctil nunca se queda muerto. En una partida del
  * Viaje (Flecha, el nivel 14, donde las piezas no giran) se pierde a propósito el final de un toque
  * (llega pointerdown pero nunca pointerup ni pointercancel, como en iOS al ir a segundo plano o con
- * un aviso del sistema) y se comprueba que el siguiente deslizamiento sigue moviendo la pieza. Además,
- * tocar para girar donde no se puede avisa con «Aquí las piezas no giran». Lo mismo en Mosaico.
+ * un aviso del sistema) y se comprueba que el siguiente deslizamiento sigue moviendo la pieza. Además
+ * comprueba que tocar para girar gira la pieza en Flecha (nivel 14). Lo mismo en Mosaico (coger pieza).
  * Uso: servir el juego en :8123 y `node tests/e2e/touch-lost.e2e.cjs`. Necesita Playwright.
  */
 const { chromium, devices } = require('playwright');
@@ -26,8 +26,10 @@ const { chromium, devices } = require('playwright');
   let a = await x(); await swipe(-90); if (await x() >= a) bad.push('el deslizamiento no mueve la pieza');
   await lose('#board');
   a = await x(); await swipe(90); if (await x() <= a) bad.push('tras perder el final de un toque, el tablero ya no responde');
-  await p.touchscreen.tap(300, 300); await p.waitForTimeout(500);
-  if (!(await p.evaluate(() => document.getElementById('toasts').textContent.includes('no giran')))) bad.push('tocar para girar en un nivel sin giro no avisa');
+  const rot = () => p.evaluate(async () => (await import('/src/app/state.js')).app.game.cur.rot);
+  for (let k = 0; k < 6 && (await p.evaluate(async () => (await import('/src/app/state.js')).app.game.cur.type)) === 'O'; k++) { await p.keyboard.press('Space'); await p.waitForTimeout(500); }
+  const r0 = await rot(); await p.touchscreen.tap(300, 300); await p.waitForTimeout(300);
+  if ((await rot()) === r0 && (await p.evaluate(async () => (await import('/src/app/state.js')).app.game.cur.type)) !== 'O') bad.push('tocar para girar no gira la pieza en Flecha');
   // Mosaico: un toque perdido en la bandeja no impide arrastrar después
   await p.evaluate(async () => { (await import('/src/mosaico/flow/startMosaico.js')).startMosaico('level', 2); });
   await p.waitForTimeout(800);
