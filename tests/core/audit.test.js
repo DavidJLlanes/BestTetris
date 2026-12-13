@@ -29,12 +29,13 @@ test('dos rótulos a la vez no se pintan uno encima del otro', () => {
   resetEffects();
 });
 
-test('las constelaciones sin girar solo dan piezas de base plana (I O J L)', async () => {
+test('las constelaciones de base plana (I O J L) solo dan esas cuatro piezas', async () => {
   const { ALL_LEVELS } = await import('../../src/journey/catalog.js');
   const { makeLevelMode } = await import('../../src/journey/mode/makeLevelMode.js');
-  for (const level of ALL_LEVELS.filter((l) => l.spec.rules && l.spec.rules.rotate === false)) {
+  for (const level of ALL_LEVELS.filter((l) => l.spec.rules && l.spec.rules.pieces === 'IOJL')) {
     const g = createGame(makeLevelMode(level));
     const seen = new Set(Array.from({ length: 60 }, () => g.next()));
     assert.deepEqual([...seen].sort(), ['I', 'J', 'L', 'O'], level.id);
   }
+  assert.ok(ALL_LEVELS.some((l) => l.spec.rules && l.spec.rules.pieces === 'IOJL'));
 });

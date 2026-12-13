@@ -129,10 +129,12 @@ test('Estrella fugaz: aparece y se atrapa completando su fila', () => {
   assert.equal(g.custom.j.shooting, 1);
 });
 
-test('Reglas raras: sin girar y reserva limitada', () => {
-  const { g } = play('flecha');
+test('Reglas raras: giro apagable por nivel y reserva limitada', () => {
+  const base = getLevel('flecha');
+  const g = createGame(makeLevelMode({ ...base, spec: { ...base.spec, rules: { ...base.spec.rules, rotate: false } } }), { emit() {} });
   spawn(g);
   assert.equal(g.rules.rotate, false);
+  assert.equal(play('flecha').g.rules.rotate, true, 'Flecha gira: sin giro era demasiado duro en el táctil');
   const r = play('cabellera').g;
   assert.equal(r.rules.holdLimit, 1);
 });
