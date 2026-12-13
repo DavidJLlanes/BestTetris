@@ -28,7 +28,7 @@ Cada archivo hace una sola cosa y ninguno pasa de unas 70 líneas. Las dependenc
 | `src/render/` | Dibujo en canvas por capas, gemas pre-renderizadas, movimiento interpolado y cálculo del tamaño |
 | `src/effects/` | Partículas, rótulos, rebotes con muelle y filas que bajan |
 | `src/audio/` | Web Audio: voces, música original por pasos, efectos con sonido estéreo |
-| `src/ui/` | Pantallas superpuestas, menús, marcador, perfil, trofeos, avisos, disposición y orientación |
+| `src/ui/` | Pantallas superpuestas, menús, marcador, perfil, trofeos, avisos, glosario de términos (`glossary/`), disposición y orientación |
 | `src/storage/` | Guardado local, récords, perfil, logros y copia de seguridad versionada (exportar e importar) |
 | `src/share/` | Tarjeta de progreso dibujada en el navegador y compartida con el sistema |
 | `src/tutorial/` | Pasos del tutorial interactivo y pistas según el control usado |
@@ -61,6 +61,7 @@ Cada archivo hace una sola cosa y ninguno pasa de unas 70 líneas. Las dependenc
 - **Fondo o arreglo musical nuevo:** una entrada en `src/progress/themes.js` (y en `src/audio/music/styles.js` si es música).
 - **Adorno nuevo del fondo:** una entrada en `src/config/decor.js` (sale solo en Ajustes > Decoración), su capa en `dev.html` y su CSS en `styles/decor.css` con la clase `.no-<id>` para apagarlo.
 - **Constelación nueva del Viaje:** añade su cielo (estrellas, líneas e historia) a un archivo de `src/journey/sky/` y su nivel (objetivo, tablero, reglas, jefe) al de `src/journey/levels/`; aparece sola en el mapa, el Atlas y la tarjeta. Los tramos y las estrellas que piden están en `src/journey/tramos.js`.
+- **Término nuevo del glosario:** añade una entrada a `src/ui/glossary/terms.js` (con `cell` si es una celda del tablero, para que salga su dibujo) y ponla en una sección de `SECTIONS`. En la ficha del Viaje se explica solo la primera vez si lo usa el objetivo o una etiqueta (`GOAL_TERM` y `CHALLENGE_TERM` en `src/journey/ui/levelTerms.js`, tercer valor de `ruleTags`).
 - **Elemento nuevo del tablero:** su dibujo en `src/render/sprites/cosmic/`, su efecto en `src/journey/elements/` (enganchado en `resolveClear.js`) y, si hace falta, un objetivo en `src/journey/goals/list.js`.
 - **Versión publicada:** se edita `dev.html`, `src/` y `styles/` (dev.html carga los módulos sueltos, para desarrollar y para las pruebas de navegador). Después, `npm install` (una vez) y `npm run build`, que une y minimiza todo en `dist/` con huella en el nombre y escribe `index.html` y la lista del service worker. Una prueba avisa si se olvida.
 - **Ataque a dos jugadores:** la tabla de basura está en `src/config/versus.js`, junto a las teclas de cada jugador.

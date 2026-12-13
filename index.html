@@ -16,10 +16,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="dist/app-QSKUK3UE.css">
-  <link rel="modulepreload" href="dist/c-HX6AOYPG.js">
+  <link rel="stylesheet" href="dist/app-6K6PEHCX.css">
+  <link rel="modulepreload" href="dist/c-LFQBME6S.js">
   <link rel="modulepreload" href="dist/c-5Y5NAZXW.js">
-  <script type="module" src="dist/boot-F3E4FQJ3.js"></script>
+  <script type="module" src="dist/boot-FBZOP4HM.js"></script>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -398,6 +398,7 @@
             </section>
             <p class="tip">* Deshacer solo en Maratón, Zen, Deriva, Viaje y Puzles: cuesta puntos y la partida ya no cuenta para récords. Completa 4 líneas a la vez para un <b>¡Prisma!</b> y encadena limpiezas para multiplicar los puntos.</p>
             <button class="btn primary" id="help-tutorial">Hacer el tutorial</button>
+            <button class="btn" data-glossary>Glosario: qué significa cada cosa</button>
             <button class="btn ghost" data-back>Volver</button>
           </div>
         </div>
@@ -995,8 +996,8 @@
       <canvas class="jm-canvas" id="jm-canvas" aria-label="Mapa del Viaje: arrastra para recorrerlo y toca una constelación"></canvas>
       <div class="jm-top">
         <button class="jm-btn jm-back" data-back aria-label="Volver al menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="jm-title"><small id="jm-tramo">Cielo boreal</small><b id="jm-stars">★ 0</b></div>
-        <div class="jm-res"><span class="jm-dust" id="jm-dust" title="Polvo estelar">✦ 0</span><span class="jm-fuel" id="jm-fuel" title="Combustible"></span></div>
+        <button type="button" class="jm-title" data-glossary="stars" aria-label="Estrellas y tramos: qué son"><small id="jm-tramo">Cielo boreal</small><b id="jm-stars">★ 0</b></button>
+        <button type="button" class="jm-res" data-glossary="fuel" aria-label="Polvo estelar y combustible: qué son"><span class="jm-dust" id="jm-dust" title="Polvo estelar">✦ 0</span><span class="jm-fuel" id="jm-fuel" title="Combustible"></span></button>
       </div>
       <div class="jm-shade top" aria-hidden="true"></div><div class="jm-shade bottom" aria-hidden="true"></div>
       <div class="jm-side">
@@ -1004,6 +1005,7 @@
         <button class="jm-btn" id="jm-replay" aria-label="Repetir el último vuelo" title="Repetir el último vuelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 4.5 5 4.5 8.5L14 15h-4l-2.5-3.5C7.5 8 9 5 12 3z M10 15l-1.5 3.5L10 18m4-3 1.5 3.5L14 18M12 9.2a1.3 1.3 0 1 0 0 .1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 20.5a8 8 0 0 0 4-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
         <button class="jm-btn" data-open="ov-jatlas" aria-label="Atlas del cielo" title="Atlas del cielo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5 9 4l6 2 5-1.5v14L15 20l-6-2-5 1.5z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
         <button class="jm-btn" id="jm-share" aria-label="Compartir mi viaje" title="Compartir mi viaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="jm-btn jm-help" data-glossary="stars" aria-label="Glosario del Viaje" title="Glosario: qué significa cada cosa"><span aria-hidden="true">?</span></button>
         <button class="jm-btn" id="jm-calm" aria-label="Modo calma (sin combustible)" title="Modo calma: sin combustible" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/></svg></button>
       </div>
       <div class="jm-toast" id="jm-toast" role="status" aria-live="polite"></div>
@@ -1019,6 +1021,7 @@
         <div class="jc-goal"><span>Objetivo</span><b id="jc-goal"></b></div>
         <ul class="jc-stars" id="jc-stars"></ul>
         <div class="jc-tags" id="jc-tags"></div>
+        <div class="jc-explain" id="jc-explain" role="status" aria-live="polite" hidden></div>
         <p class="jc-best" id="jc-best"></p>
         <div class="jc-bag" id="jc-bag"></div>
         <p class="jc-lock" id="jc-lock" hidden></p>
@@ -1062,6 +1065,15 @@
         <div class="tabs" id="ja-tabs"><button data-tab="main">Camino</button><button data-tab="hidden">Ocultas</button><button data-tab="events">Lluvias</button></div>
         <div class="ja-grid" id="ja-grid"></div>
         <div class="menu"><button class="btn ghost" data-back>Volver al mapa</button></div>
+      </div>
+    </div>
+
+    <div class="overlay jx jpanel" id="ov-glossary" hidden>
+      <div class="card">
+        <h2>Glosario</h2>
+        <p class="tip">Qué significa cada palabra del juego. En la ficha de una constelación también puedes tocar el objetivo, los retos y las etiquetas.</p>
+        <div class="gl-list" id="gl-list"></div>
+        <div class="menu"><button class="btn ghost" data-back>Volver</button></div>
       </div>
     </div>
   </div>
