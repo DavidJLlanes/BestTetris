@@ -6,7 +6,7 @@
  * SHELL lo escribe `npm run build`. Sube CACHE_VERSION al publicar para empezar con una caché limpia.
  */
 const CACHE_VERSION = 'besttris-v118';
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-5FHFWBTI.css", "./dist/boot-SMZY6ZSX.js", "./dist/c-HAS5SSX3.js", "./dist/c-5Y5NAZXW.js", "./dist/solverWorker.js"];
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/fonts/inter-var.woff2", "./dist/app-QSKUK3UE.css", "./dist/boot-F3E4FQJ3.js", "./dist/c-HX6AOYPG.js", "./dist/c-5Y5NAZXW.js", "./dist/solverWorker.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

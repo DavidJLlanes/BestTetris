@@ -36,7 +36,6 @@ export function startGame(modeOrId, { quick = false } = {}) {
   setBest(bestLabel(mode));
   document.body.dataset.mode = modeId;
   document.body.classList.toggle('no-hold', !app.game.rules.hold);
-  document.body.classList.toggle('no-rotate', app.game.rules.rotate === false); // botones de girar apagados (regla del nivel)
   document.body.classList.toggle('no-level', !app.game.rules.levelUp);
   document.body.classList.toggle('is-arcade', !!mode.arcade); // tablero con toque de recreativa (styles/arcade.css)
   hideOverlays();

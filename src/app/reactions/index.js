@@ -11,7 +11,6 @@ import { powerReactions } from './powerReactions.js';
 import { sparkleReactions } from './sparkleReactions.js';
 import { mixReactions } from './mixReactions.js';
 import { starReactions } from './starReactions.js';
-import { ruleReactions } from './ruleReactions.js';
 import { sceneReactions } from '../../scenes/sceneReactions.js';
 import { seasonReactions } from '../../modes/seasons/seasonReactions.js';
 import { arcadeReactions } from '../../arcade/reactions/arcadeReactions.js';
@@ -32,6 +31,5 @@ export function wireReactions() {
   bombReactions();
   powerReactions();
   arcadeReactions();
-  ruleReactions();
   on('achievement', showToast);
 }

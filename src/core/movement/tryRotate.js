@@ -9,8 +9,7 @@ const NO_SPIN = new Set(['O', 'M', 'B', 'K']); // piezas que no cambian al girar
 export function tryRotate(g, steps) {
   const p = g.cur;
   if (p && g.hooks.onRotate) g.hooks.onRotate(g, p); // aunque no llegue a girar (Invasión dispara)
-  if (p && g.rules.rotate === false) { g.emit('rotateBlocked', { piece: p }); return false; } // regla del nivel: se avisa al jugador
-  if (!p || NO_SPIN.has(p.type)) return false;
+  if (!p || g.rules.rotate === false || NO_SPIN.has(p.type)) return false;
   if (g.rules.noCcw && steps < 0) return false; // guardián de Fortuna: solo hacia la derecha
   const from = p.rot, to = (p.rot + steps + 4) % 4;
   const tests = rotationKicks(p.type, from, to, steps);
